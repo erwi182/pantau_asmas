@@ -836,6 +836,7 @@
       rawData: [],
       filteredData: [],
       ppjuOptions: ['Pemel', 'Slamet', 'Karso', 'Hendra', 'Budi'],
+      jenisPekerjaanOptions: ['Perbaikan', 'Pembangunan', 'Rehabilitasi', 'Pengurasan'],
       activeTab: 'ringkasan',
       activeSubTabs: new Set(['belum_input']),
       searchQuery: '',
@@ -1206,6 +1207,9 @@
             state.dataSource = 'live';
             if (Array.isArray(json.ppjuOptions) && json.ppjuOptions.length > 0) {
               state.ppjuOptions = json.ppjuOptions;
+            }
+            if (Array.isArray(json.jenisPekerjaanOptions) && json.jenisPekerjaanOptions.length > 0) {
+              state.jenisPekerjaanOptions = json.jenisPekerjaanOptions;
             }
             if (json.lastModified) {
               state.lastSync = new Date(json.lastModified);
@@ -1716,6 +1720,12 @@
         : [];
       const basePpjuOptions = [...new Set(state.ppjuOptions)];
 
+      // State sementara multi-select Jenis Pekerjaan (hanya dari DD!C2:C + nilai yg sudah dipilih)
+      const selectedJenisPekerjaan = (d.jenisPekerjaan && d.jenisPekerjaan !== '-')
+        ? [...new Set(d.jenisPekerjaan.split(',').map(s => s.trim()).filter(Boolean))]
+        : [];
+      const baseJenisPekerjaanOptions = [...new Set(state.jenisPekerjaanOptions)];
+
       const helperHint = (origVal) => {
         const v = cleanStr(origVal);
         if (!v || v === '-') return '';
@@ -1726,11 +1736,13 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
           ${fields.map(([k, v]) => {
             if (editActive && k === 'Jenis Pekerjaan') {
-              const initVal = (d.jenisPekerjaan && d.jenisPekerjaan !== '-') ? d.jenisPekerjaan : '';
               return `
                 <div>
-                  <label for="editJenisPekerjaan" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--text-muted);">Jenis Pekerjaan</label>
-                  <input id="editJenisPekerjaan" type="text" class="notion-input w-full px-3 py-1.5 text-sm" value="${escapeHtml(initVal)}" placeholder="${escapeHtml(initVal || 'Isi jenis pekerjaan...')}" />
+                  <label for="editJenisPekerjaanSelect" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--text-muted);">Jenis Pekerjaan</label>
+                  <div id="editJenisPekerjaanChips" class="flex flex-wrap gap-1.5 mb-1.5"></div>
+                  <select id="editJenisPekerjaanSelect" class="notion-select w-full">
+                    <option value="">+ Tambah Jenis Pekerjaan...</option>
+                  </select>
                   ${helperHint(d.jenisPekerjaan)}
                 </div>
               `;
@@ -1799,6 +1811,38 @@
       modal.classList.add('flex');
 
       if (editActive) {
+        const jpChipsEl = document.getElementById('editJenisPekerjaanChips');
+        const jpSelectEl = document.getElementById('editJenisPekerjaanSelect');
+
+        function renderJenisPekerjaanPicker() {
+          jpChipsEl.innerHTML = selectedJenisPekerjaan.map((name, i) => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" style="background-color: var(--b-progress-bg); color: var(--b-progress-text);">
+              ${escapeHtml(name)}
+              <button type="button" data-remove-jp="${i}" class="leading-none opacity-80 hover:opacity-100" aria-label="Hapus ${escapeHtml(name)}">&times;</button>
+            </span>
+          `).join('');
+
+          const remaining = baseJenisPekerjaanOptions.filter(o => !selectedJenisPekerjaan.includes(o));
+          jpSelectEl.innerHTML = `<option value="">+ Tambah Jenis Pekerjaan...</option>` +
+            remaining.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+
+          jpChipsEl.querySelectorAll('[data-remove-jp]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectedJenisPekerjaan.splice(Number(btn.dataset.removeJp), 1);
+              renderJenisPekerjaanPicker();
+            });
+          });
+        }
+
+        jpSelectEl.addEventListener('change', () => {
+          const val = jpSelectEl.value;
+          if (val && !selectedJenisPekerjaan.includes(val)) {
+            selectedJenisPekerjaan.push(val);
+            renderJenisPekerjaanPicker();
+          }
+          jpSelectEl.value = '';
+        });
+
         const chipsEl = document.getElementById('editPpjuChips');
         const selectEl = document.getElementById('editPpjuSelect');
 
@@ -1830,15 +1874,15 @@
           }
           selectEl.value = '';
         });
-
+        renderJenisPekerjaanPicker();
         renderPpjuPicker();
-        headerSaveBtn.onclick = () => saveRecordChanges(d, selectedPpju);
+        headerSaveBtn.onclick = () => saveRecordChanges(d, selectedPpju, selectedJenisPekerjaan);
       }
     }
 
-    async function saveRecordChanges(d, selectedPpju = []) {
+    async function saveRecordChanges(d, selectedPpju = [], selectedJenisPekerjaan = []) {
       const btn = document.getElementById('modalHeaderSaveBtn');
-      const newJenisPekerjaan = document.getElementById('editJenisPekerjaan').value.trim();
+      const newJenisPekerjaan = selectedJenisPekerjaan.join(', ');
       const newPpju = selectedPpju.join(', ');
       const newStart = fromInputDateValue(document.getElementById('editStart').value);
       const newEnd = fromInputDateValue(document.getElementById('editEnd').value);
