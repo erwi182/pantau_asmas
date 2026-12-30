@@ -502,6 +502,15 @@
       <div class="flex items-start justify-between gap-4">
         <div class="text-4xl sm:text-5xl leading-none select-none mb-3" aria-hidden="true">🔭</div>
         <div class="flex items-center gap-2 shrink-0">
+          <!-- Indikator Role Aktif (Viewer / Admin) -->
+          <span id="roleBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full" style="background-color: var(--card); border: 1px solid var(--border); color: var(--text-muted);" title="Status akses saat ini">Viewer</span>
+          <!-- Admin Login Button -->
+          <button id="adminLoginBtn" class="icon-btn" title="Login Admin untuk edit data" aria-label="Login Admin">
+            <svg id="lockIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </button>
           <!-- Refresh Button -->
           <button id="refreshBtn" class="icon-btn" title="Muat ulang data dari Google Sheets" aria-label="Muat ulang data">
             <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -559,9 +568,15 @@
     </section>
 
     <!-- Primary Tab Navigation -->
-    <nav class="flex items-center gap-1.5 mb-5" aria-label="Navigasi utama">
-      <button id="tabRingkasan" class="tab-btn active" type="button">Ringkasan</button>
-      <button id="tabTindakLanjut" class="tab-btn" type="button">Detail Data</button>
+    <nav class="flex flex-col items-start gap-2 mb-5" aria-label="Navigasi utama">
+      <button id="tabRingkasan" class="tab-btn active inline-flex items-center gap-2 text-base px-4 py-2" type="button" title="Ringkasan (Beranda)" aria-label="Ringkasan (Beranda)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Beranda</span>
+      </button>
+      <button id="tabTindakLanjut" class="tab-btn text-sm" type="button">Lihat Detail Data</button>
     </nav>
 
     <div class="divider mb-7"></div>
@@ -723,10 +738,49 @@
     </div>
   </div>
 
+  <!-- ============================
+       ADMIN LOGIN MODAL
+       ============================ -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-panel w-full max-w-sm p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="loginModalTitle" class="text-base font-semibold">Login Admin</h3>
+        <button id="closeLoginBtn" class="icon-btn" aria-label="Tutup login">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form Login Admin -->
+      <div id="loginFormArea" class="space-y-3">
+        <p class="text-xs" style="color: var(--text-muted);">Masukkan email yang terdaftar di sheet <strong>DD kolom N</strong> untuk mengedit <strong>PPJU</strong>, <strong>Tanggal Mulai</strong>, dan <strong>Tanggal Selesai</strong>.</p>
+        <div>
+          <label for="adminEmailInput" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Email Admin</label>
+          <input id="adminEmailInput" type="email" class="notion-input w-full px-3 py-2 text-sm" placeholder="nama@email.com" />
+        </div>
+        <div>
+          <label for="adminPinInput" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">PIN Akses</label>
+          <input id="adminPinInput" type="password" class="notion-input w-full px-3 py-2 text-sm" placeholder="••••••" />
+        </div>
+        <div id="loginErrorMsg" class="text-xs text-red-400 hidden"></div>
+        <button id="submitLoginBtn" type="button" class="w-full py-2 rounded-lg text-sm font-semibold text-white transition" style="background-color: var(--c-selesai);">Masuk</button>
+      </div>
+
+      <!-- Info Admin Aktif -->
+      <div id="loggedInArea" class="hidden space-y-3">
+        <div class="p-3 rounded-lg text-xs" style="background-color: var(--card); border: 1px solid var(--border);">
+          Login sebagai Admin: <strong id="loggedInEmail"></strong>
+        </div>
+        <button id="logoutAdminBtn" type="button" class="w-full py-2 rounded-lg text-sm font-semibold transition" style="background-color: var(--b-ditolak-bg); color: var(--b-ditolak-text);">Keluar (Kembali ke Viewer)</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* ================================================================
        KONFIGURASI KONEKSI LIVE GOOGLE SHEETS
-       Ubah nilai di bawah bila spreadsheet dipindah atau memakai Web App.
        ================================================================ */
     const CONFIG = {
       SPREADSHEET_ID: '1irxArQKutqdGhCkrmNtl5vLJG6PSX1keZI9jbNfsrRs',
@@ -740,16 +794,19 @@
     const state = {
       rawData: [],
       filteredData: [],
+      ppjuOptions: ['Pemel', 'Slamet', 'Karso', 'Hendra', 'Budi'],
       activeTab: 'ringkasan',
-      activeSubTabs: new Set(['belum_input']), // Multi-select filter status
+      activeSubTabs: new Set(['belum_input']),
       searchQuery: '',
       filters: {
         sumber: 'ALL',
         tahun: 'ALL',
         kelurahan: 'ALL'
       },
-      dataSource: 'live', // 'live' | 'fallback'
-      lastSync: null
+      dataSource: 'live',
+      lastSync: null,
+      syncLabel: 'Update terakhir',
+      admin: null // { email, pin } jika sudah login
     };
 
     /* ================================================================
@@ -796,7 +853,6 @@
     function formatShortDate(val) {
       const s = cleanStr(val);
       if (!s || s === '-') return '-';
-      // Ubah dd/mm/yyyy atau dd-mm-yyyy menjadi dd/mm/yy
       const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
       if (m) {
         return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}/${m[3].slice(-2)}`;
@@ -809,7 +865,7 @@
       if (cat === 'progress') return { label: 'Berjalan', cls: 'badge-progress', color: 'var(--c-progress)' };
       if (cat === 'ditolak') return { label: 'Ditolak', cls: 'badge-ditolak', color: 'var(--c-ditolak)' };
       if (!cleanStr(rawStatus) || cleanStr(rawStatus) === '-') {
-        return { label: 'Belum lengkap', cls: 'badge-kosong', color: 'var(--c-kosong)' };
+        return { label: 'Data Tidak Lengkap', cls: 'badge-kosong', color: 'var(--c-kosong)' };
       }
       return { label: 'Belum Dikerjakan', cls: 'badge-belum', color: 'var(--c-belum)' };
     }
@@ -827,7 +883,6 @@
       return value.toFixed(1).replace('.', ',') + '%';
     }
 
-    // Format waktu sinkronisasi secara adaptif sesuai rentang dari hari ini
     function formatSmartSyncTime(date) {
       const now = new Date();
       const sameYear = date.getFullYear() === now.getFullYear();
@@ -835,9 +890,7 @@
       const sameDay = sameMonth && date.getDate() === now.getDate();
 
       const timeStr = date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      if (sameDay) {
-        return timeStr;
-      }
+      if (sameDay) return timeStr;
       if (sameYear) {
         const dayMonth = date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
         return `${dayMonth}, ${timeStr}`;
@@ -856,7 +909,7 @@
     }
 
     /* ================================================================
-       CSV PARSER (Mendukung tanda kutip, koma & newline di dalam sel)
+       CSV PARSER
        ================================================================ */
     function parseCSV(text) {
       const rows = [];
@@ -906,16 +959,8 @@
       return rows;
     }
 
-    /* Mapping baris sheet emonev (Header di baris 3 [idx 2], nomor kolom di baris 4 [idx 3], data mulai baris 5 [idx 4])
-       A(0)=ID, C(2)=Input E Monev, D(3)=Thn, E(4)=Tracking Code, F(5)=Tindak Lanjut,
-       G(6)=Kelurahan, H(7)=Rt, I(8)=Rw, J(9)=Alamat, K(10)=P, L(11)=L, M(12)=T,
-       N(13)=Jenis Saluran, O(14)=Jenis Pekerjaan, P(15)=Start, Q(16)=End,
-       R(17)=Status, S(18)=Days, T(19)=PPJU, U(20)=Nama Partai/Fraksi,
-       V(21)=Nama Anggota Dewan, W(22)=Permasalahan, X(23)=Permintaan Pekerjaan,
-       Y(24)=Note & Keterangan, Z(25)=TIPE */
     function mapSheetRows(rows) {
       const result = [];
-      // Data aktual mulai baris ke-5 (indeks 4)
       for (let i = 4; i < rows.length; i++) {
         const r = rows[i];
         if (!r || r.length === 0) continue;
@@ -930,6 +975,7 @@
         const tahun = cleanStr(r[3]) || '-';
 
         result.push({
+          rowIndex: i + 1,
           id,
           inputEmonev: normalizeBool(r[2]),
           tahun,
@@ -962,8 +1008,7 @@
     }
 
     /* ================================================================
-       DATASET CADANGAN (Sesuai distribusi asli: 332 total, 210 Selesai,
-       6 On Progress, 80 Belum Dikerjakan, 36 Ditolak, 88 sudah diinput)
+       DATASET CADANGAN
        ================================================================ */
     function generateFallbackData() {
       const data = [];
@@ -990,19 +1035,13 @@
         'Jl. Percetakan Negara VI'
       ];
 
-      // Target distribusi status total 332:
-      // Selesai: 210 (88 sudah diinput, 122 belum)
-      // On Progress: 6
-      // Belum Dikerjakan: 80
-      // Ditolak: 36
       const statuses = [
         ...Array(210).fill({ cat: 'selesai', raw: 'Selesai' }),
-        ...Array(6).fill({ cat: 'progress', raw: 'On Progress' }),
+        ...Array(6).fill({ cat: 'progress', raw: 'Berjalan' }),
         ...Array(80).fill({ cat: 'belum', raw: 'Belum Dikerjakan' }),
         ...Array(36).fill({ cat: 'ditolak', raw: 'Ditolak' })
       ];
 
-      // Target kelurahan: CP Barat 153, CP Timur 79, Rawasari 98, Tidak Tahu 2
       const kelurahanPool = [
         ...Array(153).fill('CP Barat'),
         ...Array(79).fill('CP Timur'),
@@ -1010,7 +1049,6 @@
         ...Array(2).fill('Tidak Tahu')
       ];
 
-      // Target sumber: MUSRENBANG 235, RESES 79, USLA 18
       const sumberPool = [
         ...Array(235).fill('MUSRENBANG'),
         ...Array(79).fill('RESES'),
@@ -1051,9 +1089,9 @@
           rt,
           rw: kel === 'Tidak Tahu' ? '' : rw,
           alamat,
-          p: String(15 + (i % 60)),
-          l: '0.8',
-          t: '1.0',
+          p: `${15 + (i % 60)} m`,
+          l: '80 cm',
+          t: '100 cm',
           jenisSaluran: i % 2 === 0 ? 'Saluran Tertutup (U-Ditch)' : 'Saluran Terbuka',
           jenisPekerjaan: i % 3 === 0 ? 'Rehabilitasi Saluran' : 'Pembangunan Saluran',
           start: startDate,
@@ -1082,8 +1120,6 @@
       setStatusIndicator('loading', 'Menyinkronkan data dari sheet emonev...');
 
       try {
-        let rows = null;
-
         if (CONFIG.APPS_SCRIPT_URL) {
           const res = await fetch(CONFIG.APPS_SCRIPT_URL, { cache: 'no-store' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1094,6 +1130,9 @@
           } else if (json && Array.isArray(json.data)) {
             state.rawData = json.data;
             state.dataSource = 'live';
+            if (Array.isArray(json.ppjuOptions) && json.ppjuOptions.length > 0) {
+              state.ppjuOptions = json.ppjuOptions;
+            }
             if (json.lastModified) {
               state.lastSync = new Date(json.lastModified);
               state.syncLabel = 'Update terakhir';
@@ -1106,7 +1145,6 @@
           const res = await fetch(url, { cache: 'no-store' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
 
-          // Coba baca header Last-Modified dari sheet (jika diizinkan oleh CORS)
           const lastModHeader = res.headers.get('last-modified');
           if (lastModHeader) {
             const parsedDate = new Date(lastModHeader);
@@ -1117,7 +1155,7 @@
           }
 
           const csvText = await res.text();
-          rows = parseCSV(csvText);
+          const rows = parseCSV(csvText);
           const mapped = mapSheetRows(rows);
           if (mapped.length === 0) throw new Error('Baris data kosong');
           state.rawData = mapped;
@@ -1136,7 +1174,7 @@
         state.lastSync = new Date();
         setStatusIndicator(
           'fallback',
-          'Data Cadangan · Sheet emonev belum dapat diakses langsung (pastikan akses "Siapa saja memiliki link")'
+          'Data Cadangan · Sheet emonev belum dapat diakses langsung'
         );
       } finally {
         refreshIcon.classList.remove('spin');
@@ -1163,7 +1201,7 @@
     }
 
     /* ================================================================
-       POPULATE FILTER DROPDOWNS (Urutan: Sumber, Tahun, Kelurahan)
+       POPULATE FILTER DROPDOWNS
        ================================================================ */
     function populateFilterOptions() {
       const sumberSelect = document.getElementById('filterSumber');
@@ -1240,26 +1278,6 @@
         .join('');
     }
 
-    function buildBreakdownLegendHTML(counts, total) {
-      if (total === 0) return '';
-      const defs = [
-        { key: 'selesai', label: 'Selesai', color: 'var(--c-selesai)' },
-        { key: 'progress', label: 'Berjalan', color: 'var(--c-progress)' },
-        { key: 'belum', label: 'Belum Dikerjakan', color: 'var(--c-belum)' },
-        { key: 'ditolak', label: 'Ditolak', color: 'var(--c-ditolak)' }
-      ];
-      return defs.map(seg => {
-        const val = counts[seg.key] || 0;
-        const pct = (val / total) * 100;
-        return `
-          <span class="inline-flex items-center gap-1.5 tabular-nums">
-            <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color:${seg.color};"></span>
-            <span>${seg.label} <strong style="color:var(--text);font-weight:600;">${formatPercent(pct)}</strong></span>
-          </span>
-        `;
-      }).join('');
-    }
-
     /* ================================================================
        RENDER TAB 1: RINGKASAN
        ================================================================ */
@@ -1282,7 +1300,6 @@
       const emonevBar = document.getElementById('emonevBar');
       emonevBar.style.width = `${emonevPct.toFixed(2)}%`;
 
-      // Gradasi warna dinamis mengikuti persentase progres (0% merah → 50% amber → 100% hijau)
       if (emonevPct < 40) {
         emonevBar.style.background = 'linear-gradient(90deg, #c97373, #d4a359)';
       } else if (emonevPct < 75) {
@@ -1353,7 +1370,6 @@
         `;
       }
 
-      // Per Kelurahan
       const kelOrder = ['CP Barat', 'CP Timur', 'Rawasari', 'Tidak Tahu'];
       const kelMap = new Map();
       kelOrder.forEach(k => kelMap.set(k, []));
@@ -1363,7 +1379,6 @@
       });
       document.getElementById('perKelurahanList').innerHTML = buildSummaryMatrixHTML(Array.from(kelMap.entries()), 'Kelurahan');
 
-      // Per Sumber Usulan
       const sumberOrder = ['MUSRENBANG', 'RESES', 'USLA'];
       const sumberMap = new Map();
       sumberOrder.forEach(s => sumberMap.set(s, []));
@@ -1389,11 +1404,11 @@
     }
 
     function getRowIndicatorColor(d) {
-      if (d.inputEmonev) return '#3f9c68'; // Sudah Input
-      if (d.statusCat === 'selesai') return '#9bbf67'; // Belum Input (Selesai)
-      if (d.statusCat === 'progress') return 'var(--c-progress)'; // Berjalan
-      if (d.statusCat === 'ditolak') return 'var(--c-ditolak)'; // Ditolak
-      if (d.statusCat === 'belum') return 'var(--c-belum)'; // Menunggu
+      if (d.inputEmonev) return '#3f9c68';
+      if (d.statusCat === 'selesai') return '#9bbf67';
+      if (d.statusCat === 'progress') return 'var(--c-progress)';
+      if (d.statusCat === 'ditolak') return 'var(--c-ditolak)';
+      if (d.statusCat === 'belum') return 'var(--c-belum)';
       return 'var(--c-kosong)';
     }
 
@@ -1458,7 +1473,6 @@
       const q = state.searchQuery.toLowerCase().trim();
       const activeKeys = Array.from(state.activeSubTabs);
       const activeList = state.filteredData.filter(d => {
-        // Jika tidak ada chip yang dipilih, tampilkan semua
         const matchStatus = activeKeys.length === 0 || activeKeys.some(k => matchesStatusKey(d, k));
         if (!matchStatus) return false;
         if (!q) return true;
@@ -1515,7 +1529,6 @@
         `;
       }).join('');
 
-      // Mobile Cards (zero horizontal scrolling)
       mobileList.innerHTML = activeList.map((d, idx) => {
         const indicator = getRowIndicatorColor(d);
         const rowBgClass = getRowBgClass(d);
@@ -1546,7 +1559,6 @@
         `;
       }).join('');
 
-      // Attach click handler to open detail modal (desktop & mobile)
       tbody.querySelectorAll('tr[data-row-idx]').forEach(tr => {
         tr.addEventListener('click', () => {
           const item = activeList[Number(tr.dataset.rowIdx)];
@@ -1599,15 +1611,53 @@
         ['Anggota Dewan / Fraksi', dewan]
       ];
 
+      const isAdmin = !!state.admin && !!d.rowIndex;
+
       document.getElementById('modalBody').innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-          ${fields.map(([k, v]) => `
-            <div>
-              <div class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">${escapeHtml(k)}</div>
-              <div class="font-medium">${escapeHtml(v)}</div>
-            </div>
-          `).join('')}
+          ${fields.map(([k, v]) => {
+            if (isAdmin && k === 'PPJU') {
+              const opts = [...new Set([...state.ppjuOptions, ...(d.ppju && d.ppju !== '-' ? [d.ppju] : [])])];
+              return `
+                <div>
+                  <label for="editPpju" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--c-progress);">PPJU (Edit)</label>
+                  <select id="editPpju" class="notion-select w-full">
+                    <option value="">-</option>
+                    ${opts.map(o => `<option value="${escapeHtml(o)}" ${o === d.ppju ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+                  </select>
+                </div>
+              `;
+            }
+            if (isAdmin && k === 'Tanggal Mulai') {
+              return `
+                <div>
+                  <label for="editStart" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--c-progress);">Tanggal Mulai (Edit)</label>
+                  <input id="editStart" type="text" class="notion-input w-full px-3 py-1.5 text-sm" value="${escapeHtml(d.start === '-' ? '' : d.start)}" placeholder="dd/mm/yyyy" />
+                </div>
+              `;
+            }
+            if (isAdmin && k === 'Tanggal Selesai') {
+              return `
+                <div>
+                  <label for="editEnd" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--c-progress);">Tanggal Selesai (Edit)</label>
+                  <input id="editEnd" type="text" class="notion-input w-full px-3 py-1.5 text-sm" value="${escapeHtml(d.end === '-' ? '' : d.end)}" placeholder="dd/mm/yyyy" />
+                </div>
+              `;
+            }
+            return `
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">${escapeHtml(k)}</div>
+                <div class="font-medium">${escapeHtml(v)}</div>
+              </div>
+            `;
+          }).join('')}
         </div>
+        ${isAdmin ? `
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <span id="saveEditStatus" class="text-xs" style="color: var(--text-muted);"></span>
+            <button id="saveEditBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold text-white transition" style="background-color: var(--c-progress);">Simpan Perubahan</button>
+          </div>
+        ` : ''}
         <div class="divider pt-3 space-y-3">
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Permasalahan</div>
@@ -1626,6 +1676,89 @@
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+
+      if (isAdmin) {
+        document.getElementById('saveEditBtn').addEventListener('click', () => saveRecordChanges(d));
+      }
+    }
+
+    async function saveRecordChanges(d) {
+      const btn = document.getElementById('saveEditBtn');
+      const statusEl = document.getElementById('saveEditStatus');
+      const newPpju = document.getElementById('editPpju').value.trim();
+      const newStart = document.getElementById('editStart').value.trim();
+      const newEnd = document.getElementById('editEnd').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      statusEl.textContent = '';
+
+      try {
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'update',
+            email: state.admin.email,
+            pin: state.admin.pin,
+            rowIndex: d.rowIndex,
+            ppju: newPpju,
+            start: newStart,
+            end: newEnd
+          })
+        });
+        const result = await res.json();
+        if (!result.success) throw new Error(result.error || 'Gagal menyimpan');
+
+        d.ppju = newPpju || '-';
+        d.start = newStart;
+        d.end = newEnd;
+        if (result.lastModified) {
+          state.lastSync = new Date(result.lastModified);
+          setStatusIndicator('live', 'Live · Terhubung ke sheet emonev', `· Update terakhir ${formatSmartSyncTime(state.lastSync)}`);
+        }
+        statusEl.style.color = 'var(--c-selesai)';
+        statusEl.textContent = 'Tersimpan!';
+        applyFiltersAndRender();
+      } catch (err) {
+        statusEl.style.color = 'var(--c-ditolak)';
+        statusEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Perubahan';
+      }
+    }
+
+    function updateAdminButtonUI() {
+      const btn = document.getElementById('adminLoginBtn');
+      const roleBadge = document.getElementById('roleBadge');
+      const isAdmin = !!state.admin;
+      btn.style.borderColor = isAdmin ? 'var(--c-selesai)' : 'var(--border)';
+      btn.style.color = isAdmin ? 'var(--c-selesai)' : 'var(--text)';
+      btn.title = isAdmin ? `Admin: ${state.admin.email}` : 'Login Admin';
+      if (roleBadge) {
+        roleBadge.textContent = isAdmin ? 'Admin' : 'Viewer';
+        roleBadge.style.backgroundColor = isAdmin ? 'var(--b-selesai-bg)' : 'var(--card)';
+        roleBadge.style.color = isAdmin ? 'var(--b-selesai-text)' : 'var(--text-muted)';
+        roleBadge.style.borderColor = isAdmin ? 'var(--c-selesai)' : 'var(--border)';
+      }
+      document.getElementById('loginFormArea').classList.toggle('hidden', isAdmin);
+      document.getElementById('loggedInArea').classList.toggle('hidden', !isAdmin);
+      if (isAdmin) document.getElementById('loggedInEmail').textContent = state.admin.email;
+    }
+
+    function openLoginModal() {
+      updateAdminButtonUI();
+      document.getElementById('loginErrorMsg').classList.add('hidden');
+      const m = document.getElementById('loginModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeLoginModal() {
+      const m = document.getElementById('loginModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     function closeDetailModal() {
@@ -1635,7 +1768,7 @@
     }
 
     /* ================================================================
-       THEME TOGGLE (Default: Dark Mode, persisted in localStorage)
+       THEME TOGGLE
        ================================================================ */
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
@@ -1666,6 +1799,56 @@
 
       document.getElementById('refreshBtn').addEventListener('click', () => {
         loadData();
+      });
+
+      // Admin Login events
+      document.getElementById('adminLoginBtn').addEventListener('click', openLoginModal);
+      document.getElementById('closeLoginBtn').addEventListener('click', closeLoginModal);
+      document.getElementById('loginModal').addEventListener('click', (e) => {
+        if (e.target.id === 'loginModal') closeLoginModal();
+      });
+
+      document.getElementById('submitLoginBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('submitLoginBtn');
+        const errEl = document.getElementById('loginErrorMsg');
+        const email = document.getElementById('adminEmailInput').value.trim().toLowerCase();
+        const pin = document.getElementById('adminPinInput').value.trim();
+
+        errEl.classList.add('hidden');
+        if (!email || !pin) {
+          errEl.textContent = 'Email dan PIN wajib diisi.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Memeriksa...';
+
+        try {
+          const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'login', email, pin })
+          });
+          const result = await res.json();
+          if (!result.success) throw new Error(result.error || 'Login gagal');
+          state.admin = { email, pin };
+          updateAdminButtonUI();
+          closeLoginModal();
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Masuk';
+        }
+      });
+
+      document.getElementById('logoutAdminBtn').addEventListener('click', () => {
+        state.admin = null;
+        document.getElementById('adminPinInput').value = '';
+        updateAdminButtonUI();
+        closeLoginModal();
       });
 
       // Filters
@@ -1704,7 +1887,7 @@
         viewRingkasan.classList.add('hidden');
       });
 
-      // KPI Shortcut Cards -> langsung ke tab Detail Data dengan filter status terkait
+      // KPI Shortcut Cards
       document.querySelectorAll('[data-kpi-filter]').forEach(card => {
         card.addEventListener('click', () => {
           const targetFilter = card.dataset.kpiFilter;
