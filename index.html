@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantau ASMAS SDA Cempaka Putih</title>
+  <!-- Load Google Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ============================
+       Notion-inspired Design Tokens
+       ============================ */
+    :root {
+      --bg: #ffffff;
+      --card: #f7f6f3;
+      --card-hover: #efefeb;
+      --border: #e9e9e7;
+      --text: #37352f;
+      --text-muted: #787774;
+      --pill-active-bg: #37352f;
+      --pill-active-text: #ffffff;
+      --input-bg: #ffffff;
+      --table-header-bg: #f7f6f3;
+      --table-row-hover: #f7f6f3;
+      --track-bg: #e9e9e7;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+      /* Pastel Status Colors */
+      --c-selesai: #689f7c;
+      --c-progress: #5b92c2;
+      --c-belum: #d4a359;
+      --c-ditolak: #c97373;
+      --c-kosong: #9b9a97;
+
+      /* Badge Tints (Light Mode) */
+      --b-selesai-bg: #dbeddb;
+      --b-selesai-text: #1c3829;
+      --b-progress-bg: #d3e5ef;
+      --b-progress-text: #183347;
+      --b-belum-bg: #fdecc8;
+      --b-belum-text: #402c1b;
+      --b-ditolak-bg: #ffe2dd;
+      --b-ditolak-text: #5d1715;
+      --b-kosong-bg: #ececeb;
+      --b-kosong-text: #4a4843;
+
+      --modal-overlay: rgba(15, 15, 15, 0.45);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #191919;
+      --card: #212121;
+      --card-hover: #282828;
+      --border: #2f2f2f;
+      --text: #ebebea;
+      --text-muted: #9b9a97;
+      --pill-active-bg: #2f2f2f;
+      --pill-active-text: #ebebea;
+      --input-bg: #1f1f1f;
+      --table-header-bg: #212121;
+      --table-row-hover: #252525;
+      --track-bg: #2a2a2a;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+
+      /* Badge Tints (Dark Mode) */
+      --b-selesai-bg: rgba(104, 159, 124, 0.18);
+      --b-selesai-text: #8ec9a3;
+      --b-progress-bg: rgba(91, 146, 194, 0.18);
+      --b-progress-text: #8ac0ef;
+      --b-belum-bg: rgba(212, 163, 89, 0.18);
+      --b-belum-text: #ecc280;
+      --b-ditolak-bg: rgba(201, 115, 115, 0.18);
+      --b-ditolak-text: #ea9c9c;
+      --b-kosong-bg: rgba(155, 154, 151, 0.16);
+      --b-kosong-text: #bdbcb9;
+
+      --modal-overlay: rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .notion-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .notion-card:hover {
+      background-color: var(--card-hover);
+    }
+
+    .notion-select {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 0.42rem 2rem 0.42rem 0.7rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9a97' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.6rem center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .notion-select:hover,
+    .notion-select:focus {
+      outline: none;
+      border-color: var(--text-muted);
+    }
+
+    .notion-input {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .notion-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .notion-input:focus {
+      outline: none;
+      border-color: var(--text-muted);
+    }
+
+    .tab-btn {
+      padding: 0.42rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background-color: var(--card);
+    }
+
+    .tab-btn.active {
+      color: var(--pill-active-text);
+      background-color: var(--pill-active-bg);
+      font-weight: 600;
+    }
+
+    .subpill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .subpill-btn:hover {
+      opacity: 0.92;
+      filter: brightness(1.05);
+    }
+
+    .subpill-btn.active {
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px currentColor;
+    }
+
+    /* Colored Status Filter Chips */
+    .subpill-btn[data-subtab="belum_input"] { background-color: rgba(155, 191, 103, 0.16); color: #546e2b; border-color: rgba(155, 191, 103, 0.4); }
+    html[data-theme="dark"] .subpill-btn[data-subtab="belum_input"] { background-color: rgba(155, 191, 103, 0.18); color: #c7e29a; border-color: rgba(155, 191, 103, 0.45); }
+
+    .subpill-btn[data-subtab="sudah_input"] { background-color: rgba(63, 156, 104, 0.16); color: #2a784c; border-color: rgba(63, 156, 104, 0.4); }
+    html[data-theme="dark"] .subpill-btn[data-subtab="sudah_input"] { background-color: rgba(63, 156, 104, 0.2); color: #8ad6a9; border-color: rgba(63, 156, 104, 0.45); }
+
+    .subpill-btn[data-subtab="selesai"] { background-color: var(--b-selesai-bg); color: var(--b-selesai-text); border-color: rgba(104, 159, 124, 0.45); }
+    .subpill-btn[data-subtab="berjalan"] { background-color: var(--b-progress-bg); color: var(--b-progress-text); border-color: rgba(91, 146, 194, 0.45); }
+    .subpill-btn[data-subtab="menunggu"] { background-color: var(--b-belum-bg); color: var(--b-belum-text); border-color: rgba(212, 163, 89, 0.45); }
+    .subpill-btn[data-subtab="ditolak"] { background-color: var(--b-ditolak-bg); color: var(--b-ditolak-text); border-color: rgba(201, 115, 115, 0.45); }
+    .subpill-btn[data-subtab="tidak_lengkap"] { background-color: var(--b-kosong-bg); color: var(--b-kosong-text); border-color: rgba(155, 154, 151, 0.45); }
+
+    .subpill-btn:not(.active) {
+      opacity: 0.65;
+    }
+
+    .status-row-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .badge-selesai { background-color: var(--b-selesai-bg); color: var(--b-selesai-text); }
+    .badge-selesai .badge-dot { background-color: var(--c-selesai); }
+
+    .badge-progress { background-color: var(--b-progress-bg); color: var(--b-progress-text); }
+    .badge-progress .badge-dot { background-color: var(--c-progress); }
+
+    .badge-belum { background-color: var(--b-belum-bg); color: var(--b-belum-text); }
+    .badge-belum .badge-dot { background-color: var(--c-belum); }
+
+    .badge-ditolak { background-color: var(--b-ditolak-bg); color: var(--b-ditolak-text); }
+    .badge-ditolak .badge-dot { background-color: var(--c-ditolak); }
+
+    .badge-kosong { background-color: var(--b-kosong-bg); color: var(--b-kosong-text); }
+    .badge-kosong .badge-dot { background-color: var(--c-kosong); }
+
+    /* Filled Status Badge (Block/Fill) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .badge-sudah-input { background-color: rgba(63, 156, 104, 0.22); color: #2a784c; }
+    .badge-sudah-input .badge-dot { background-color: #3f9c68; }
+    html[data-theme="dark"] .badge-sudah-input { background-color: rgba(63, 156, 104, 0.24); color: #8ad6a9; }
+
+    .badge-belum-input { background-color: rgba(155, 191, 103, 0.22); color: #546e2b; }
+    .badge-belum-input .badge-dot { background-color: #9bbf67; }
+    html[data-theme="dark"] .badge-belum-input { background-color: rgba(155, 191, 103, 0.22); color: #c7e29a; }
+
+    /* Table styling */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      max-height: 540px;
+      background-color: var(--bg);
+    }
+
+    .notion-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+    }
+
+    .notion-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background-color: var(--table-header-bg);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 0.6rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .notion-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.14s ease, filter 0.14s ease;
+    }
+
+    .notion-table tbody tr:hover {
+      filter: brightness(1.06);
+    }
+
+    html:not([data-theme="dark"]) .notion-table tbody tr:hover {
+      filter: brightness(0.96);
+    }
+
+    /* Full-row soft color block indicators */
+    .row-sudah-input { background-color: rgba(63, 156, 104, 0.12); }
+    .row-belum-input { background-color: rgba(155, 191, 103, 0.12); }
+    .row-berjalan    { background-color: rgba(91, 146, 194, 0.13); }
+    .row-menunggu    { background-color: rgba(212, 163, 89, 0.13); }
+    .row-ditolak     { background-color: rgba(201, 115, 115, 0.14); }
+    .row-kosong      { background-color: rgba(155, 154, 151, 0.10); }
+
+    .notion-table tbody td {
+      padding: 0.55rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .notion-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Subtle custom scrollbar */
+    .table-wrap::-webkit-scrollbar,
+    .modal-body::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb,
+    .modal-body::-webkit-scrollbar-thumb {
+      background-color: var(--border);
+      border-radius: 999px;
+    }
+
+    /* Floating tooltip */
+    #chartTooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.12s ease;
+      background-color: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      border-radius: 8px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    /* Tab fade transition */
+    .fade-in {
+      animation: fadeIn 0.22s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modal animation */
+    .modal-backdrop {
+      background-color: var(--modal-overlay);
+      backdrop-filter: blur(2px);
+      transition: opacity 0.2s ease;
+    }
+    .modal-panel {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .spin {
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .icon-btn:hover {
+      background-color: var(--card-hover);
+      border-color: var(--text-muted);
+    }
+
+    /* Progress bar & divider styles */
+    .bar-track {
+      display: flex;
+      width: 100%;
+      background-color: var(--track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-seg {
+      height: 100%;
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+    .divider {
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Compact summary matrix table (Per Kelurahan / Per Sumber) */
+    .summary-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--bg);
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .summary-table thead th {
+      background-color: var(--table-header-bg);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      text-align: right;
+    }
+    .summary-table thead th:first-child,
+    .summary-table thead th.col-bar {
+      text-align: left;
+    }
+    .summary-table tbody td {
+      padding: 0.65rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .summary-table tbody td:first-child {
+      text-align: left;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .summary-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Tooltip for Stacked Bars -->
+  <div id="chartTooltip"></div>
+
+  <!-- Main Centered Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Header Section -->
+    <header class="mb-6">
+      <div class="flex items-start justify-between gap-4">
+        <div class="text-4xl sm:text-5xl leading-none select-none mb-3" aria-hidden="true">🔭</div>
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Refresh Button -->
+          <button id="refreshBtn" class="icon-btn" title="Muat ulang data dari Google Sheets" aria-label="Muat ulang data">
+            <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+          <!-- Theme Toggle Button -->
+          <button id="themeToggle" class="icon-btn" title="Ganti Dark / Light Mode" aria-label="Ganti tema">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2">
+        Pantau ASMAS SDA Cempaka Putih
+      </h1>
+
+      <!-- Live Connection Status Subtitle -->
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm" style="color: var(--text-muted);">
+        <span id="statusDot" class="inline-block w-2 h-2 rounded-full bg-yellow-400"></span>
+        <span id="statusText">Monitoring progres usulan &amp; input e-Monev Kecamatan Cempaka Putih</span>
+        <span id="syncTime" class="opacity-80"></span>
+      </div>
+    </header>
+
+    <!-- Filter Bar (MANDATORY ORDER: Sumber, Tahun, Kelurahan) -->
+    <section class="flex flex-wrap items-end gap-3 mb-5" aria-label="Filter data">
+      <div class="flex flex-col gap-1">
+        <label for="filterSumber" class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Sumber Data</label>
+        <select id="filterSumber" class="notion-select" aria-label="Filter Sumber Data">
+          <option value="ALL">Semua</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="filterTahun" class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Tahun Anggaran</label>
+        <select id="filterTahun" class="notion-select" aria-label="Filter Tahun Anggaran">
+          <option value="ALL">Semua</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="filterKelurahan" class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Kelurahan</label>
+        <select id="filterKelurahan" class="notion-select" aria-label="Filter Kelurahan">
+          <option value="ALL">Semua</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="flex items-center gap-1.5 mb-5" aria-label="Navigasi utama">
+      <button id="tabRingkasan" class="tab-btn active" type="button">Ringkasan</button>
+      <button id="tabTindakLanjut" class="tab-btn" type="button">Detail Data</button>
+    </nav>
+
+    <div class="divider mb-7"></div>
+
+    <!-- ============================
+         TAB 1: RINGKASAN
+         ============================ -->
+    <section id="viewRingkasan" class="fade-in">
+      <!-- Total & Stacked Bar -->
+      <div class="mb-8">
+        <h2 id="summaryHeadline" class="text-lg font-semibold mb-3">0 Usulan, Sampai di Mana?</h2>
+        <div id="mainStackedBar" class="bar-track mb-4" style="height: 10px;"></div>
+
+        <!-- 4 KPI Cards (2 cols mobile, 4 cols desktop) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="notion-card p-4 sm:p-5">
+            <div id="kpiSelesai" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
+            <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Selesai</div>
+            <div class="w-8 h-1 rounded-full" style="background-color: var(--c-selesai);"></div>
+          </div>
+          <div class="notion-card p-4 sm:p-5">
+            <div id="kpiProgress" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
+            <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Berjalan</div>
+            <div class="w-8 h-1 rounded-full" style="background-color: var(--c-progress);"></div>
+          </div>
+          <div class="notion-card p-4 sm:p-5">
+            <div id="kpiBelum" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
+            <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Belum Dikerjakan</div>
+            <div class="w-8 h-1 rounded-full" style="background-color: var(--c-belum);"></div>
+          </div>
+          <div class="notion-card p-4 sm:p-5">
+            <div id="kpiDitolak" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
+            <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Ditolak</div>
+            <div class="w-8 h-1 rounded-full" style="background-color: var(--c-ditolak);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider mb-7"></div>
+
+      <!-- Input e-Monev Section -->
+      <div class="mb-8">
+        <h2 id="emonevHeadline" class="text-base sm:text-lg font-semibold mb-3">Input e-Monev: 0%</h2>
+        <div class="bar-track mb-2.5" style="height: 8px;">
+          <div id="emonevBar" class="bar-seg" style="width: 0%; background-color: var(--c-selesai);"></div>
+        </div>
+        <p id="emonevSubtext" class="text-xs sm:text-sm" style="color: var(--text-muted);">0 sudah diinput, 0 belum.</p>
+      </div>
+
+      <div class="divider mb-7"></div>
+
+      <!-- Per Kelurahan Section -->
+      <div class="mb-8">
+        <h2 class="text-base sm:text-lg font-semibold mb-4">Per Kelurahan</h2>
+        <div id="perKelurahanList" class="space-y-3.5"></div>
+      </div>
+
+      <div class="divider mb-7"></div>
+
+      <!-- Per Sumber Usulan Section -->
+      <div class="mb-6">
+        <h2 class="text-base sm:text-lg font-semibold mb-4">Per Sumber Usulan</h2>
+        <div id="perSumberList" class="space-y-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ============================
+         TAB 2: DETAIL DATA
+         ============================ -->
+    <section id="viewTindakLanjut" class="hidden fade-in">
+      <!-- Multi-Select Status Filter Chips -->
+      <div id="subTabBar" class="flex flex-wrap items-center gap-1.5 pb-2 mb-3">
+        <button class="subpill-btn active" data-subtab="belum_input" type="button">
+          <span class="status-row-dot" style="background-color: #9bbf67;"></span>Belum Input (0)
+        </button>
+        <button class="subpill-btn" data-subtab="sudah_input" type="button">
+          <span class="status-row-dot" style="background-color: #3f9c68;"></span>Sudah Input (0)
+        </button>
+        <button class="subpill-btn" data-subtab="selesai" type="button">
+          <span class="status-row-dot" style="background-color: var(--c-selesai);"></span>Selesai (0)
+        </button>
+        <button class="subpill-btn" data-subtab="berjalan" type="button">
+          <span class="status-row-dot" style="background-color: var(--c-progress);"></span>Berjalan (0)
+        </button>
+        <button class="subpill-btn" data-subtab="menunggu" type="button">
+          <span class="status-row-dot" style="background-color: var(--c-belum);"></span>Menunggu (0)
+        </button>
+        <button class="subpill-btn" data-subtab="ditolak" type="button">
+          <span class="status-row-dot" style="background-color: var(--c-ditolak);"></span>Ditolak (0)
+        </button>
+        <button class="subpill-btn" data-subtab="tidak_lengkap" type="button">
+          <span class="status-row-dot" style="background-color: var(--c-kosong);"></span>Data Tidak Lengkap (0)
+        </button>
+      </div>
+
+      <!-- Search Box -->
+      <div class="mb-3">
+        <input
+          id="searchInput"
+          type="search"
+          class="notion-input w-full px-3.5 py-2.5 text-sm"
+          placeholder="Cari: kode, lokasi, sumber data (reses, musrenbang, usla)"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Count Label -->
+      <div id="tableCountLabel" class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">0 Usulan</div>
+
+      <!-- Responsive Scrollable Table (Desktop & Tablet) -->
+      <div class="table-wrap hidden md:block">
+        <table class="notion-table">
+          <thead>
+            <tr>
+              <th>KODE</th>
+              <th>SUMBER</th>
+              <th>THN</th>
+              <th style="min-width: 180px;">LOKASI</th>
+              <th>KEL/RW</th>
+              <th>MULAI</th>
+              <th>SELESAI</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Card List View (No horizontal swipe!) -->
+      <div id="mobileCardList" class="md:hidden space-y-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- ============================
+       DETAIL MODAL (Notion Style)
+       ============================ -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 px-5 sm:px-6 pt-5 pb-4" style="border-bottom: 1px solid var(--border);">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalCode" class="text-xs font-mono px-2 py-0.5 rounded" style="background-color: var(--card); color: var(--text-muted); border: 1px solid var(--border);"></span>
+            <span id="modalStatusBadge"></span>
+            <span id="modalEmonevBadge"></span>
+          </div>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-semibold leading-snug">Detail Usulan</h3>
+        </div>
+        <button id="closeModalBtn" class="icon-btn shrink-0" aria-label="Tutup detail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modalBody" class="modal-body px-5 sm:px-6 py-4 overflow-y-auto space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ================================================================
+       KONFIGURASI KONEKSI LIVE GOOGLE SHEETS
+       Ubah nilai di bawah bila spreadsheet dipindah atau memakai Web App.
+       ================================================================ */
+    const CONFIG = {
+      SPREADSHEET_ID: '1irxArQKutqdGhCkrmNtl5vLJG6PSX1keZI9jbNfsrRs',
+      SHEET_NAME: 'emonev',
+      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyVcY1TTTFjOJFcfRmY47j42TSL2h69dlsFpHxwRvVP8V7HdTz_alzJ8Gg1-TmCLVWr/exec'
+    };
+
+    /* ================================================================
+       STATE APLIKASI
+       ================================================================ */
+    const state = {
+      rawData: [],
+      filteredData: [],
+      activeTab: 'ringkasan',
+      activeSubTabs: new Set(['belum_input']), // Multi-select filter status
+      searchQuery: '',
+      filters: {
+        sumber: 'ALL',
+        tahun: 'ALL',
+        kelurahan: 'ALL'
+      },
+      dataSource: 'live', // 'live' | 'fallback'
+      lastSync: null
+    };
+
+    /* ================================================================
+       UTILITAS PEMROSESAN DATA & FORMAT
+       ================================================================ */
+    function cleanStr(val) {
+      return (val === null || val === undefined) ? '' : String(val).trim();
+    }
+
+    function normalizeBool(val) {
+      const s = cleanStr(val).toUpperCase();
+      return s === 'TRUE' || s === 'YES' || s === 'YA' || s === '1' || s === 'DONE' || s === 'SUDAH';
+    }
+
+    function normalizeKelurahan(val) {
+      const s = cleanStr(val);
+      if (!s || s === '-') return 'Tidak Tahu';
+      const lower = s.toLowerCase();
+      if (lower.includes('barat')) return 'CP Barat';
+      if (lower.includes('timur')) return 'CP Timur';
+      if (lower.includes('rawasari')) return 'Rawasari';
+      return s;
+    }
+
+    function normalizeSumber(val) {
+      const s = cleanStr(val).toUpperCase();
+      if (!s || s === '-') return 'LAINNYA';
+      if (s.includes('MUSREN')) return 'MUSRENBANG';
+      if (s.includes('RESES')) return 'RESES';
+      if (s.includes('USLA')) return 'USLA';
+      return s;
+    }
+
+    function classifyStatus(rawStatus) {
+      const s = cleanStr(rawStatus).toLowerCase();
+      if (!s || s === '-') return 'belum';
+      if (s.includes('belum')) return 'belum';
+      if (s.includes('tolak') || s.includes('batal') || s.includes('tidak dapat') || s.includes('cancel')) return 'ditolak';
+      if (s.includes('selesai') || s.includes('done') || s.includes('rampung')) return 'selesai';
+      if (s.includes('progress') || s.includes('progres') || s.includes('jalan')) return 'progress';
+      return 'belum';
+    }
+
+    function formatShortDate(val) {
+      const s = cleanStr(val);
+      if (!s || s === '-') return '-';
+      // Ubah dd/mm/yyyy atau dd-mm-yyyy menjadi dd/mm/yy
+      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (m) {
+        return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}/${m[3].slice(-2)}`;
+      }
+      return s;
+    }
+
+    function statusMeta(cat, rawStatus) {
+      if (cat === 'selesai') return { label: 'Selesai', cls: 'badge-selesai', color: 'var(--c-selesai)' };
+      if (cat === 'progress') return { label: 'Berjalan', cls: 'badge-progress', color: 'var(--c-progress)' };
+      if (cat === 'ditolak') return { label: 'Ditolak', cls: 'badge-ditolak', color: 'var(--c-ditolak)' };
+      if (!cleanStr(rawStatus) || cleanStr(rawStatus) === '-') {
+        return { label: 'Belum lengkap', cls: 'badge-kosong', color: 'var(--c-kosong)' };
+      }
+      return { label: 'Belum Dikerjakan', cls: 'badge-belum', color: 'var(--c-belum)' };
+    }
+
+    function isIncompleteRecord(row) {
+      return (
+        !row.kelurahan || row.kelurahan === 'Tidak Tahu' ||
+        !row.alamat || row.alamat === '-' ||
+        !row.statusRaw || row.statusRaw === '-' ||
+        !row.tahun || row.tahun === '-'
+      );
+    }
+
+    function formatPercent(value) {
+      return value.toFixed(1).replace('.', ',') + '%';
+    }
+
+    // Format waktu sinkronisasi secara adaptif sesuai rentang dari hari ini
+    function formatSmartSyncTime(date) {
+      const now = new Date();
+      const sameYear = date.getFullYear() === now.getFullYear();
+      const sameMonth = sameYear && date.getMonth() === now.getMonth();
+      const sameDay = sameMonth && date.getDate() === now.getDate();
+
+      const timeStr = date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      if (sameDay) {
+        return timeStr;
+      }
+      if (sameYear) {
+        const dayMonth = date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+        return `${dayMonth}, ${timeStr}`;
+      }
+      const fullDate = date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      return `${fullDate}, ${timeStr}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* ================================================================
+       CSV PARSER (Mendukung tanda kutip, koma & newline di dalam sel)
+       ================================================================ */
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cell);
+            cell = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    /* Mapping baris sheet emonev (Header di baris 3 [idx 2], nomor kolom di baris 4 [idx 3], data mulai baris 5 [idx 4])
+       A(0)=ID, C(2)=Input E Monev, D(3)=Thn, E(4)=Tracking Code, F(5)=Tindak Lanjut,
+       G(6)=Kelurahan, H(7)=Rt, I(8)=Rw, J(9)=Alamat, K(10)=P, L(11)=L, M(12)=T,
+       N(13)=Jenis Saluran, O(14)=Jenis Pekerjaan, P(15)=Start, Q(16)=End,
+       R(17)=Status, S(18)=Days, T(19)=PPJU, U(20)=Nama Partai/Fraksi,
+       V(21)=Nama Anggota Dewan, W(22)=Permasalahan, X(23)=Permintaan Pekerjaan,
+       Y(24)=Note & Keterangan, Z(25)=TIPE */
+    function mapSheetRows(rows) {
+      const result = [];
+      // Data aktual mulai baris ke-5 (indeks 4)
+      for (let i = 4; i < rows.length; i++) {
+        const r = rows[i];
+        if (!r || r.length === 0) continue;
+
+        const id = cleanStr(r[0]);
+        const kode = cleanStr(r[4]);
+        const alamat = cleanStr(r[9]);
+        if (!id && !kode && !alamat) continue;
+
+        const statusRaw = cleanStr(r[17]);
+        const statusCat = classifyStatus(statusRaw);
+        const tahun = cleanStr(r[3]) || '-';
+
+        result.push({
+          id,
+          inputEmonev: normalizeBool(r[2]),
+          tahun,
+          kode: kode || '-',
+          tindakLanjut: cleanStr(r[5]),
+          kelurahan: normalizeKelurahan(r[6]),
+          rt: cleanStr(r[7]),
+          rw: cleanStr(r[8]),
+          alamat: alamat || '-',
+          p: cleanStr(r[10]),
+          l: cleanStr(r[11]),
+          t: cleanStr(r[12]),
+          jenisSaluran: cleanStr(r[13]),
+          jenisPekerjaan: cleanStr(r[14]),
+          start: cleanStr(r[15]),
+          end: cleanStr(r[16]),
+          statusRaw,
+          statusCat,
+          days: cleanStr(r[18]),
+          ppju: cleanStr(r[19]) || '-',
+          fraksi: cleanStr(r[20]),
+          anggotaDewan: cleanStr(r[21]),
+          permasalahan: cleanStr(r[22]),
+          permintaan: cleanStr(r[23]),
+          note: cleanStr(r[24]),
+          sumber: normalizeSumber(r[25])
+        });
+      }
+      return result;
+    }
+
+    /* ================================================================
+       DATASET CADANGAN (Sesuai distribusi asli: 332 total, 210 Selesai,
+       6 On Progress, 80 Belum Dikerjakan, 36 Ditolak, 88 sudah diinput)
+       ================================================================ */
+    function generateFallbackData() {
+      const data = [];
+      const ppjuList = ['Pemel', 'Slamet', 'Karso', 'Hendra', 'Budi'];
+      const jalanBarat = [
+        'Jl. Cempaka Putih Barat 3',
+        'Jl. Cempaka Putih Barat 2B',
+        'Jl. Cempaka Putih Barat 2G',
+        'Jl. Cempaka Putih Barat 5',
+        'Jl. Cempaka Putih Barat XIV C',
+        'Jl. Mardani Raya Gang X',
+        'Jl. Percetakan Negara II'
+      ];
+      const jalanTimur = [
+        'Jl. Cempaka Putih Timur XVII',
+        'Jl. Cempaka Putih Timur IX',
+        'Jl. Cempaka Putih Raya No. 12',
+        'Jl. Letjen Suprapto Gang II'
+      ];
+      const jalanRawasari = [
+        'Jl. Rawasari Selatan',
+        'Jl. Rawasari Barat',
+        'Jl. Rawasari Timur',
+        'Jl. Percetakan Negara VI'
+      ];
+
+      // Target distribusi status total 332:
+      // Selesai: 210 (88 sudah diinput, 122 belum)
+      // On Progress: 6
+      // Belum Dikerjakan: 80
+      // Ditolak: 36
+      const statuses = [
+        ...Array(210).fill({ cat: 'selesai', raw: 'Selesai' }),
+        ...Array(6).fill({ cat: 'progress', raw: 'On Progress' }),
+        ...Array(80).fill({ cat: 'belum', raw: 'Belum Dikerjakan' }),
+        ...Array(36).fill({ cat: 'ditolak', raw: 'Ditolak' })
+      ];
+
+      // Target kelurahan: CP Barat 153, CP Timur 79, Rawasari 98, Tidak Tahu 2
+      const kelurahanPool = [
+        ...Array(153).fill('CP Barat'),
+        ...Array(79).fill('CP Timur'),
+        ...Array(98).fill('Rawasari'),
+        ...Array(2).fill('Tidak Tahu')
+      ];
+
+      // Target sumber: MUSRENBANG 235, RESES 79, USLA 18
+      const sumberPool = [
+        ...Array(235).fill('MUSRENBANG'),
+        ...Array(79).fill('RESES'),
+        ...Array(18).fill('USLA')
+      ];
+
+      const tahunPool = ['2022', '2023', '2024', '2025', '2026'];
+
+      for (let i = 0; i < 332; i++) {
+        const st = statuses[i];
+        const kel = kelurahanPool[(i * 7) % kelurahanPool.length];
+        const sumber = sumberPool[(i * 11) % sumberPool.length];
+        const tahun = tahunPool[(i * 3) % tahunPool.length];
+        const ppju = ppjuList[i % ppjuList.length];
+        const rw = String((i % 12) + 1);
+        const rt = String(((i * 3) % 10) + 1).padStart(3, '0');
+
+        let alamat = '-';
+        if (kel === 'CP Barat') alamat = jalanBarat[i % jalanBarat.length];
+        else if (kel === 'CP Timur') alamat = jalanTimur[i % jalanTimur.length];
+        else if (kel === 'Rawasari') alamat = jalanRawasari[i % jalanRawasari.length];
+
+        const doneInput = st.cat === 'selesai' && i < 88;
+        const m = String((i % 12) + 1).padStart(2, '0');
+        const dStart = String(((i * 2) % 20) + 1).padStart(2, '0');
+        const dEnd = String(((i * 2) % 20) + 8).padStart(2, '0');
+
+        const startDate = (st.cat === 'selesai' || st.cat === 'progress') ? `${dStart}/${m}/${tahun}` : '';
+        const endDate = st.cat === 'selesai' ? `${dEnd}/${m}/${tahun}` : '';
+
+        data.push({
+          id: String(i + 1),
+          inputEmonev: doneInput,
+          tahun: kel === 'Tidak Tahu' ? '-' : tahun,
+          kode: `JP${tahun.slice(-2) || '25'}${String(107900 + i)}`,
+          tindakLanjut: st.cat === 'selesai' ? 'Sudah ditindaklanjuti' : '',
+          kelurahan: kel,
+          rt,
+          rw: kel === 'Tidak Tahu' ? '' : rw,
+          alamat,
+          p: String(15 + (i % 60)),
+          l: '0.8',
+          t: '1.0',
+          jenisSaluran: i % 2 === 0 ? 'Saluran Tertutup (U-Ditch)' : 'Saluran Terbuka',
+          jenisPekerjaan: i % 3 === 0 ? 'Rehabilitasi Saluran' : 'Pembangunan Saluran',
+          start: startDate,
+          end: endDate,
+          statusRaw: kel === 'Tidak Tahu' ? '' : st.raw,
+          statusCat: st.cat,
+          days: st.cat === 'selesai' ? '7' : '',
+          ppju: kel === 'Tidak Tahu' ? '-' : ppju,
+          fraksi: sumber === 'RESES' ? 'Fraksi Contoh' : '-',
+          anggotaDewan: sumber === 'RESES' ? 'Anggota Dewan' : '-',
+          permasalahan: 'Saluran mengalami sedimentasi dan perlu perbaikan struktur.',
+          permintaan: 'Perbaikan dan pengurasan saluran lingkungan.',
+          note: st.cat === 'ditolak' ? 'Lokasi berada di lahan privat / kewenangan instansi lain.' : '-',
+          sumber
+        });
+      }
+      return data;
+    }
+
+    /* ================================================================
+       FETCH DATA LIVE DARI GOOGLE SHEETS
+       ================================================================ */
+    async function loadData() {
+      const refreshIcon = document.getElementById('refreshIcon');
+      refreshIcon.classList.add('spin');
+      setStatusIndicator('loading', 'Menyinkronkan data dari sheet emonev...');
+
+      try {
+        let rows = null;
+
+        if (CONFIG.APPS_SCRIPT_URL) {
+          const res = await fetch(CONFIG.APPS_SCRIPT_URL, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          if (Array.isArray(json)) {
+            state.rawData = json;
+            state.dataSource = 'live';
+          } else if (json && Array.isArray(json.data)) {
+            state.rawData = json.data;
+            state.dataSource = 'live';
+            if (json.lastModified) {
+              state.lastSync = new Date(json.lastModified);
+              state.syncLabel = 'Diubah';
+            }
+          } else {
+            throw new Error('Format JSON tidak sesuai');
+          }
+        } else {
+          const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CONFIG.SHEET_NAME)}`;
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          // Coba baca header Last-Modified dari sheet (jika diizinkan oleh CORS)
+          const lastModHeader = res.headers.get('last-modified');
+          if (lastModHeader) {
+            const parsedDate = new Date(lastModHeader);
+            if (!isNaN(parsedDate.getTime())) {
+              state.lastSync = parsedDate;
+              state.syncLabel = 'Diubah';
+            }
+          }
+
+          const csvText = await res.text();
+          rows = parseCSV(csvText);
+          const mapped = mapSheetRows(rows);
+          if (mapped.length === 0) throw new Error('Baris data kosong');
+          state.rawData = mapped;
+          state.dataSource = 'live';
+        }
+
+        if (!state.lastSync) {
+          state.lastSync = new Date();
+          state.syncLabel = 'Disinkronkan';
+        }
+        setStatusIndicator('live', 'Live · Terhubung ke sheet emonev', `· ${state.syncLabel} ${formatSmartSyncTime(state.lastSync)}`);
+      } catch (err) {
+        console.warn('Koneksi live gagal, menggunakan dataset cadangan:', err);
+        state.rawData = generateFallbackData();
+        state.dataSource = 'fallback';
+        state.lastSync = new Date();
+        setStatusIndicator(
+          'fallback',
+          'Data Cadangan · Sheet emonev belum dapat diakses langsung (pastikan akses "Siapa saja memiliki link")'
+        );
+      } finally {
+        refreshIcon.classList.remove('spin');
+        populateFilterOptions();
+        applyFiltersAndRender();
+      }
+    }
+
+    function setStatusIndicator(mode, text, timeStr = '') {
+      const dot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+      const syncTime = document.getElementById('syncTime');
+
+      dot.className = 'inline-block w-2 h-2 rounded-full';
+      if (mode === 'live') {
+        dot.style.backgroundColor = '#689f7c';
+      } else if (mode === 'loading') {
+        dot.style.backgroundColor = '#5b92c2';
+      } else {
+        dot.style.backgroundColor = '#d4a359';
+      }
+      statusText.textContent = text;
+      syncTime.textContent = timeStr;
+    }
+
+    /* ================================================================
+       POPULATE FILTER DROPDOWNS (Urutan: Sumber, Tahun, Kelurahan)
+       ================================================================ */
+    function populateFilterOptions() {
+      const sumberSelect = document.getElementById('filterSumber');
+      const tahunSelect = document.getElementById('filterTahun');
+      const kelSelect = document.getElementById('filterKelurahan');
+
+      const sumbers = ['MUSRENBANG', 'RESES', 'USLA'];
+      const extraSumbers = [...new Set(state.rawData.map(d => d.sumber))].filter(s => !sumbers.includes(s) && s !== 'LAINNYA');
+      const allSumbers = [...sumbers, ...extraSumbers];
+
+      const tahuns = [...new Set(state.rawData.map(d => d.tahun).filter(Boolean))].sort((a, b) => {
+        if (a === '-') return 1;
+        if (b === '-') return -1;
+        return a.localeCompare(b);
+      });
+
+      const baseKels = ['CP Barat', 'CP Timur', 'Rawasari', 'Tidak Tahu'];
+      const extraKels = [...new Set(state.rawData.map(d => d.kelurahan))].filter(k => !baseKels.includes(k));
+      const allKels = [...baseKels, ...extraKels];
+
+      sumberSelect.innerHTML = `<option value="ALL">Semua</option>` +
+        allSumbers.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+
+      tahunSelect.innerHTML = `<option value="ALL">Semua</option>` +
+        tahuns.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+
+      kelSelect.innerHTML = `<option value="ALL">Semua</option>` +
+        allKels.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+
+      sumberSelect.value = state.filters.sumber;
+      tahunSelect.value = state.filters.tahun;
+      kelSelect.value = state.filters.kelurahan;
+    }
+
+    function applyFiltersAndRender() {
+      state.filteredData = state.rawData.filter(d => {
+        if (state.filters.sumber !== 'ALL' && d.sumber !== state.filters.sumber) return false;
+        if (state.filters.tahun !== 'ALL' && d.tahun !== state.filters.tahun) return false;
+        if (state.filters.kelurahan !== 'ALL' && d.kelurahan !== state.filters.kelurahan) return false;
+        return true;
+      });
+
+      renderRingkasan();
+      renderTindakLanjut();
+    }
+
+    /* ================================================================
+       HELPER STACKED BAR & TOOLTIP
+       ================================================================ */
+    function countStatuses(items) {
+      const counts = { selesai: 0, progress: 0, belum: 0, ditolak: 0, doneInput: 0 };
+      items.forEach(d => {
+        counts[d.statusCat] = (counts[d.statusCat] || 0) + 1;
+        if (d.inputEmonev) counts.doneInput++;
+      });
+      return counts;
+    }
+
+    function buildStackedSegmentsHTML(counts, total) {
+      if (total === 0) return '';
+      const defs = [
+        { key: 'selesai', label: 'Selesai', color: 'var(--c-selesai)' },
+        { key: 'progress', label: 'Berjalan', color: 'var(--c-progress)' },
+        { key: 'belum', label: 'Belum Dikerjakan', color: 'var(--c-belum)' },
+        { key: 'ditolak', label: 'Ditolak', color: 'var(--c-ditolak)' }
+      ];
+      return defs
+        .filter(seg => counts[seg.key] > 0)
+        .map(seg => {
+          const val = counts[seg.key];
+          const pct = (val / total) * 100;
+          return `<div class="bar-seg" style="width:${pct.toFixed(2)}%;background-color:${seg.color};" data-tip="${seg.label}: ${val} (${formatPercent(pct)})"></div>`;
+        })
+        .join('');
+    }
+
+    function buildBreakdownLegendHTML(counts, total) {
+      if (total === 0) return '';
+      const defs = [
+        { key: 'selesai', label: 'Selesai', color: 'var(--c-selesai)' },
+        { key: 'progress', label: 'Berjalan', color: 'var(--c-progress)' },
+        { key: 'belum', label: 'Belum Dikerjakan', color: 'var(--c-belum)' },
+        { key: 'ditolak', label: 'Ditolak', color: 'var(--c-ditolak)' }
+      ];
+      return defs.map(seg => {
+        const val = counts[seg.key] || 0;
+        const pct = (val / total) * 100;
+        return `
+          <span class="inline-flex items-center gap-1.5 tabular-nums">
+            <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color:${seg.color};"></span>
+            <span>${seg.label} <strong style="color:var(--text);font-weight:600;">${formatPercent(pct)}</strong></span>
+          </span>
+        `;
+      }).join('');
+    }
+
+    /* ================================================================
+       RENDER TAB 1: RINGKASAN
+       ================================================================ */
+    function renderRingkasan() {
+      const data = state.filteredData;
+      const total = data.length;
+      const counts = countStatuses(data);
+
+      document.getElementById('summaryHeadline').textContent = `${total} Usulan, Sampai di Mana?`;
+      document.getElementById('mainStackedBar').innerHTML = buildStackedSegmentsHTML(counts, total);
+
+      document.getElementById('kpiSelesai').textContent = counts.selesai;
+      document.getElementById('kpiProgress').textContent = counts.progress;
+      document.getElementById('kpiBelum').textContent = counts.belum;
+      document.getElementById('kpiDitolak').textContent = counts.ditolak;
+
+      const emonevPct = total > 0 ? (counts.doneInput / total) * 100 : 0;
+      const undoneCount = total - counts.doneInput;
+      document.getElementById('emonevHeadline').textContent = `Input e-Monev: ${formatPercent(emonevPct)}`;
+      const emonevBar = document.getElementById('emonevBar');
+      emonevBar.style.width = `${emonevPct.toFixed(2)}%`;
+
+      // Gradasi warna dinamis mengikuti persentase progres (0% merah → 50% amber → 100% hijau)
+      if (emonevPct < 40) {
+        emonevBar.style.background = 'linear-gradient(90deg, #c97373, #d4a359)';
+      } else if (emonevPct < 75) {
+        emonevBar.style.background = 'linear-gradient(90deg, #d4a359, #9bbf67)';
+      } else {
+        emonevBar.style.background = 'linear-gradient(90deg, #9bbf67, #689f7c)';
+      }
+
+      emonevBar.dataset.tip = `Sudah diinput: ${counts.doneInput} (${formatPercent(emonevPct)})`;
+      document.getElementById('emonevSubtext').textContent = `${counts.doneInput} sudah diinput, ${undoneCount} belum.`;
+
+      function buildSummaryMatrixHTML(entries, firstColLabel) {
+        const rows = entries.filter(([, arr]) => arr.length > 0);
+        if (rows.length === 0) {
+          return `<p class="text-sm" style="color: var(--text-muted);">Tidak ada data untuk filter ini.</p>`;
+        }
+        return `
+          <div class="summary-table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>${escapeHtml(firstColLabel)}</th>
+                  <th class="col-bar hidden sm:table-cell w-full">Distribusi</th>
+                  <th>
+                    <span class="inline-flex items-center justify-end gap-1.5">
+                      <span class="w-2 h-2 rounded-full" style="background-color: var(--c-selesai);"></span>Selesai
+                    </span>
+                  </th>
+                  <th>
+                    <span class="inline-flex items-center justify-end gap-1.5">
+                      <span class="w-2 h-2 rounded-full" style="background-color: var(--c-progress);"></span>Berjalan
+                    </span>
+                  </th>
+                  <th>
+                    <span class="inline-flex items-center justify-end gap-1.5">
+                      <span class="w-2 h-2 rounded-full" style="background-color: var(--c-belum);"></span>Belum
+                    </span>
+                  </th>
+                  <th>
+                    <span class="inline-flex items-center justify-end gap-1.5">
+                      <span class="w-2 h-2 rounded-full" style="background-color: var(--c-ditolak);"></span>Ditolak
+                    </span>
+                  </th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(([label, arr]) => {
+                  const c = countStatuses(arr);
+                  const pct = v => formatPercent((v / arr.length) * 100);
+                  return `
+                    <tr>
+                      <td>${escapeHtml(label)}</td>
+                      <td class="hidden sm:table-cell">
+                        <div class="bar-track" style="height: 8px; min-width: 120px;">${buildStackedSegmentsHTML(c, arr.length)}</div>
+                      </td>
+                      <td class="font-semibold tabular-nums" style="color: var(--c-selesai);">${pct(c.selesai)}</td>
+                      <td class="font-semibold tabular-nums" style="color: var(--c-progress);">${pct(c.progress)}</td>
+                      <td class="font-semibold tabular-nums" style="color: var(--c-belum);">${pct(c.belum)}</td>
+                      <td class="font-semibold tabular-nums" style="color: var(--c-ditolak);">${pct(c.ditolak)}</td>
+                      <td class="font-semibold tabular-nums" style="color: var(--text);">${arr.length}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // Per Kelurahan
+      const kelOrder = ['CP Barat', 'CP Timur', 'Rawasari', 'Tidak Tahu'];
+      const kelMap = new Map();
+      kelOrder.forEach(k => kelMap.set(k, []));
+      data.forEach(d => {
+        if (!kelMap.has(d.kelurahan)) kelMap.set(d.kelurahan, []);
+        kelMap.get(d.kelurahan).push(d);
+      });
+      document.getElementById('perKelurahanList').innerHTML = buildSummaryMatrixHTML(Array.from(kelMap.entries()), 'Kelurahan');
+
+      // Per Sumber Usulan
+      const sumberOrder = ['MUSRENBANG', 'RESES', 'USLA'];
+      const sumberMap = new Map();
+      sumberOrder.forEach(s => sumberMap.set(s, []));
+      data.forEach(d => {
+        if (!sumberMap.has(d.sumber)) sumberMap.set(d.sumber, []);
+        sumberMap.get(d.sumber).push(d);
+      });
+      document.getElementById('perSumberList').innerHTML = buildSummaryMatrixHTML(Array.from(sumberMap.entries()), 'Sumber');
+    }
+
+    /* ================================================================
+       RENDER TAB 2: DETAIL DATA (MULTI-FILTER STATUS)
+       ================================================================ */
+    function matchesStatusKey(d, key) {
+      if (key === 'sudah_input') return d.inputEmonev === true;
+      if (key === 'belum_input') return d.statusCat === 'selesai' && !d.inputEmonev;
+      if (key === 'selesai') return d.statusCat === 'selesai';
+      if (key === 'berjalan') return d.statusCat === 'progress';
+      if (key === 'menunggu') return d.statusCat === 'belum';
+      if (key === 'ditolak') return d.statusCat === 'ditolak';
+      if (key === 'tidak_lengkap') return isIncompleteRecord(d);
+      return false;
+    }
+
+    function getRowIndicatorColor(d) {
+      if (d.inputEmonev) return '#3f9c68'; // Sudah Input
+      if (d.statusCat === 'selesai') return '#9bbf67'; // Belum Input (Selesai)
+      if (d.statusCat === 'progress') return 'var(--c-progress)'; // Berjalan
+      if (d.statusCat === 'ditolak') return 'var(--c-ditolak)'; // Ditolak
+      if (d.statusCat === 'belum') return 'var(--c-belum)'; // Menunggu
+      return 'var(--c-kosong)';
+    }
+
+    function getRowBgClass(d) {
+      if (d.inputEmonev) return 'row-sudah-input';
+      if (d.statusCat === 'selesai') return 'row-belum-input';
+      if (d.statusCat === 'progress') return 'row-berjalan';
+      if (d.statusCat === 'ditolak') return 'row-ditolak';
+      if (d.statusCat === 'belum') return 'row-menunggu';
+      return 'row-kosong';
+    }
+
+    function getStatusDisplayBadge(d) {
+      if (d.inputEmonev) return { label: 'Sudah Input', cls: 'badge-sudah-input' };
+      if (d.statusCat === 'selesai') return { label: 'Belum Input', cls: 'badge-belum-input' };
+      if (d.statusCat === 'progress') return { label: 'Berjalan', cls: 'badge-progress' };
+      if (d.statusCat === 'ditolak') return { label: 'Ditolak', cls: 'badge-ditolak' };
+      if (d.statusCat === 'belum') return { label: 'Menunggu', cls: 'badge-belum' };
+      return { label: 'Data Tidak Lengkap', cls: 'badge-kosong' };
+    }
+
+    function getSubTabDatasets() {
+      const data = state.filteredData;
+      return {
+        sudah_input: data.filter(d => matchesStatusKey(d, 'sudah_input')),
+        belum_input: data.filter(d => matchesStatusKey(d, 'belum_input')),
+        selesai: data.filter(d => matchesStatusKey(d, 'selesai')),
+        berjalan: data.filter(d => matchesStatusKey(d, 'berjalan')),
+        menunggu: data.filter(d => matchesStatusKey(d, 'menunggu')),
+        ditolak: data.filter(d => matchesStatusKey(d, 'ditolak')),
+        tidak_lengkap: data.filter(d => matchesStatusKey(d, 'tidak_lengkap'))
+      };
+    }
+
+    function renderTindakLanjut() {
+      const sets = getSubTabDatasets();
+      const labels = {
+        sudah_input: 'Sudah Input',
+        belum_input: 'Belum Input',
+        selesai: 'Selesai',
+        berjalan: 'Berjalan',
+        menunggu: 'Menunggu',
+        ditolak: 'Ditolak',
+        tidak_lengkap: 'Data Tidak Lengkap'
+      };
+      const dotColors = {
+        sudah_input: '#3f9c68',
+        belum_input: '#9bbf67',
+        selesai: 'var(--c-selesai)',
+        berjalan: 'var(--c-progress)',
+        menunggu: 'var(--c-belum)',
+        ditolak: 'var(--c-ditolak)',
+        tidak_lengkap: 'var(--c-kosong)'
+      };
+
+      document.querySelectorAll('#subTabBar .subpill-btn').forEach(btn => {
+        const key = btn.dataset.subtab;
+        btn.innerHTML = `<span class="status-row-dot" style="background-color: ${dotColors[key]};"></span>${labels[key]} (${sets[key].length})`;
+        btn.classList.toggle('active', state.activeSubTabs.has(key));
+      });
+
+      const q = state.searchQuery.toLowerCase().trim();
+      const activeKeys = Array.from(state.activeSubTabs);
+      const activeList = state.filteredData.filter(d => {
+        // Jika tidak ada chip yang dipilih, tampilkan semua
+        const matchStatus = activeKeys.length === 0 || activeKeys.some(k => matchesStatusKey(d, k));
+        if (!matchStatus) return false;
+        if (!q) return true;
+        return (
+          d.kode.toLowerCase().includes(q) ||
+          d.alamat.toLowerCase().includes(q) ||
+          d.sumber.toLowerCase().includes(q) ||
+          d.ppju.toLowerCase().includes(q) ||
+          d.kelurahan.toLowerCase().includes(q)
+        );
+      });
+
+      document.getElementById('tableCountLabel').textContent = `${activeList.length} Usulan`;
+
+      const tbody = document.getElementById('tableBody');
+      const mobileList = document.getElementById('mobileCardList');
+
+      if (activeList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="text-center py-10" style="color: var(--text-muted);">
+              Tidak ada usulan yang cocok dengan filter atau pencarian.
+            </td>
+          </tr>
+        `;
+        mobileList.innerHTML = `
+          <div class="notion-card p-6 text-center text-sm" style="color: var(--text-muted);">
+            Tidak ada usulan yang cocok dengan filter atau pencarian.
+          </div>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = activeList.map((d, idx) => {
+        const indicator = getRowIndicatorColor(d);
+        const rowBgClass = getRowBgClass(d);
+        const kelRw = d.rw ? `${d.kelurahan} / ${d.rw}` : d.kelurahan;
+        const badge = getStatusDisplayBadge(d);
+        return `
+          <tr class="${rowBgClass}" data-row-idx="${idx}" title="Status: ${escapeHtml(badge.label)}">
+            <td class="font-mono text-xs whitespace-nowrap" style="border-left: 5px solid ${indicator};">
+              <span class="inline-flex items-center gap-2">
+                <span class="status-row-dot" style="background-color: ${indicator};"></span>
+                ${escapeHtml(d.kode)}
+              </span>
+            </td>
+            <td class="whitespace-nowrap text-xs font-medium">${escapeHtml(d.sumber)}</td>
+            <td class="whitespace-nowrap tabular-nums text-xs">${escapeHtml(d.tahun)}</td>
+            <td class="max-w-[260px] truncate" title="${escapeHtml(d.alamat)}">${escapeHtml(d.alamat)}</td>
+            <td class="whitespace-nowrap text-xs">${escapeHtml(kelRw)}</td>
+            <td class="whitespace-nowrap tabular-nums text-xs" style="color: var(--text-muted);">${escapeHtml(formatShortDate(d.start))}</td>
+            <td class="whitespace-nowrap tabular-nums text-xs" style="color: var(--text-muted);">${escapeHtml(formatShortDate(d.end))}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Mobile Cards (zero horizontal scrolling)
+      mobileList.innerHTML = activeList.map((d, idx) => {
+        const indicator = getRowIndicatorColor(d);
+        const rowBgClass = getRowBgClass(d);
+        const kelRw = d.rw ? `${d.kelurahan} / RW ${d.rw}` : d.kelurahan;
+        const badge = getStatusDisplayBadge(d);
+        const tglMulai = formatShortDate(d.start);
+        const tglSelesai = formatShortDate(d.end);
+        const rentangTgl = (tglMulai === '-' && tglSelesai === '-') ? '-' : `${tglMulai} → ${tglSelesai}`;
+        return `
+          <div
+            class="rounded-xl p-3.5 cursor-pointer transition active:scale-[0.99] ${rowBgClass}"
+            style="border: 1px solid var(--border); border-left: 4px solid ${indicator};"
+            data-row-idx="${idx}"
+          >
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-mono text-xs font-semibold">${escapeHtml(d.kode)}</span>
+              <span class="badge ${badge.cls}">
+                <span class="badge-dot"></span>${escapeHtml(badge.label)}
+              </span>
+            </div>
+            <div class="text-sm font-medium leading-snug mb-2">${escapeHtml(d.alamat)}</div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs" style="color: var(--text-muted);">
+              <span class="font-medium" style="color: var(--text);">${escapeHtml(d.sumber)} · ${escapeHtml(d.tahun)}</span>
+              <span>${escapeHtml(kelRw)}</span>
+              <span class="tabular-nums">${escapeHtml(rentangTgl)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Attach click handler to open detail modal (desktop & mobile)
+      tbody.querySelectorAll('tr[data-row-idx]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const item = activeList[Number(tr.dataset.rowIdx)];
+          if (item) openDetailModal(item);
+        });
+      });
+      mobileList.querySelectorAll('[data-row-idx]').forEach(card => {
+        card.addEventListener('click', () => {
+          const item = activeList[Number(card.dataset.rowIdx)];
+          if (item) openDetailModal(item);
+        });
+      });
+    }
+
+    /* ================================================================
+       MODAL DETAIL (Notion Style)
+       ================================================================ */
+    function openDetailModal(d) {
+      const modal = document.getElementById('detailModal');
+      const meta = statusMeta(d.statusCat, d.statusRaw);
+
+      document.getElementById('modalCode').textContent = d.kode || '-';
+      document.getElementById('modalTitle').textContent = d.alamat || 'Detail Usulan';
+      document.getElementById('modalStatusBadge').innerHTML =
+        `<span class="badge ${meta.cls}"><span class="badge-dot"></span>${escapeHtml(meta.label)}</span>`;
+      document.getElementById('modalEmonevBadge').innerHTML = d.inputEmonev
+        ? `<span class="badge badge-selesai"><span class="badge-dot"></span>e-Monev: Sudah Diinput</span>`
+        : `<span class="badge badge-kosong"><span class="badge-dot"></span>e-Monev: Belum Diinput</span>`;
+
+      const dimensi = [
+        d.p ? `P: ${d.p}` : '',
+        d.l ? `L: ${d.l}` : '',
+        d.t ? `T: ${d.t}` : ''
+      ].filter(Boolean).join(' · ') || '-';
+      const rtRw = [d.rt ? `RT ${d.rt}` : '', d.rw ? `RW ${d.rw}` : ''].filter(Boolean).join(' / ') || '-';
+      const dewan = [d.anggotaDewan, d.fraksi].filter(v => v && v !== '-').join(' — ') || '-';
+
+      const fields = [
+        ['Sumber Usulan (TIPE)', d.sumber],
+        ['Tahun', d.tahun],
+        ['Kelurahan', d.kelurahan],
+        ['RT / RW', rtRw],
+        ['Dimensi (P / L / T)', dimensi],
+        ['Jenis Saluran', d.jenisSaluran || '-'],
+        ['Jenis Pekerjaan', d.jenisPekerjaan || '-'],
+        ['PPJU', d.ppju || '-'],
+        ['Tanggal Mulai', d.start || '-'],
+        ['Tanggal Selesai', d.end || '-'],
+        ['Durasi (Hari)', d.days || '-'],
+        ['Anggota Dewan / Fraksi', dewan]
+      ];
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+          ${fields.map(([k, v]) => `
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">${escapeHtml(k)}</div>
+              <div class="font-medium">${escapeHtml(v)}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="divider pt-3 space-y-3">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Permasalahan</div>
+            <div class="p-3 rounded-lg" style="background-color: var(--card); border: 1px solid var(--border);">${escapeHtml(d.permasalahan || '-')}</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Permintaan Pekerjaan</div>
+            <div class="p-3 rounded-lg" style="background-color: var(--card); border: 1px solid var(--border);">${escapeHtml(d.permintaan || '-')}</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Note &amp; Keterangan</div>
+            <div class="p-3 rounded-lg" style="background-color: var(--card); border: 1px solid var(--border);">${escapeHtml(d.note || '-')}</div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ================================================================
+       THEME TOGGLE (Default: Dark Mode, persisted in localStorage)
+       ================================================================ */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+      try {
+        localStorage.setItem('asmas_theme', theme);
+      } catch (_) {}
+    }
+
+    function initTheme() {
+      let saved = 'dark';
+      try {
+        saved = localStorage.getItem('asmas_theme') || 'dark';
+      } catch (_) {}
+      applyTheme(saved);
+    }
+
+    /* ================================================================
+       EVENT LISTENERS
+       ================================================================ */
+    function setupEvents() {
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', () => {
+        loadData();
+      });
+
+      // Filters
+      document.getElementById('filterSumber').addEventListener('change', (e) => {
+        state.filters.sumber = e.target.value;
+        applyFiltersAndRender();
+      });
+      document.getElementById('filterTahun').addEventListener('change', (e) => {
+        state.filters.tahun = e.target.value;
+        applyFiltersAndRender();
+      });
+      document.getElementById('filterKelurahan').addEventListener('change', (e) => {
+        state.filters.kelurahan = e.target.value;
+        applyFiltersAndRender();
+      });
+
+      // Primary Tabs
+      const tabRingkasan = document.getElementById('tabRingkasan');
+      const tabTindakLanjut = document.getElementById('tabTindakLanjut');
+      const viewRingkasan = document.getElementById('viewRingkasan');
+      const viewTindakLanjut = document.getElementById('viewTindakLanjut');
+
+      tabRingkasan.addEventListener('click', () => {
+        state.activeTab = 'ringkasan';
+        tabRingkasan.classList.add('active');
+        tabTindakLanjut.classList.remove('active');
+        viewRingkasan.classList.remove('hidden');
+        viewTindakLanjut.classList.add('hidden');
+      });
+
+      tabTindakLanjut.addEventListener('click', () => {
+        state.activeTab = 'tindak_lanjut';
+        tabTindakLanjut.classList.add('active');
+        tabRingkasan.classList.remove('active');
+        viewTindakLanjut.classList.remove('hidden');
+        viewRingkasan.classList.add('hidden');
+      });
+
+      // Multi-select Status Filter Chips
+      document.querySelectorAll('#subTabBar .subpill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.subtab;
+          if (state.activeSubTabs.has(key)) {
+            state.activeSubTabs.delete(key);
+          } else {
+            state.activeSubTabs.add(key);
+          }
+          renderTindakLanjut();
+        });
+      });
+
+      // Search
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderTindakLanjut();
+      });
+
+      // Modal close
+      document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDetailModal();
+      });
+
+      // Tooltip for stacked progress bars
+      const tooltip = document.getElementById('chartTooltip');
+      document.addEventListener('mousemove', (e) => {
+        const seg = e.target.closest('[data-tip]');
+        if (!seg) {
+          tooltip.style.opacity = '0';
+          return;
+        }
+        tooltip.textContent = seg.dataset.tip;
+        tooltip.style.left = `${e.clientX}px`;
+        tooltip.style.top = `${e.clientY - 10}px`;
+        tooltip.style.opacity = '1';
+      });
+    }
+
+    // Inisialisasi aplikasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      setupEvents();
+      loadData();
+    });
+  </script>
+</body>
+</html>
