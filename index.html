@@ -107,20 +107,39 @@
       background-color: var(--card-hover);
     }
 
+    .kpi-shortcut {
+      cursor: pointer;
+    }
+
+    .kpi-shortcut:hover {
+      transform: translateY(-2px);
+      border-color: var(--text-muted);
+    }
+
+    .kpi-shortcut:active {
+      transform: translateY(0);
+    }
+
     .notion-select {
-      background-color: var(--input-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 7px;
-      padding: 0.42rem 2rem 0.42rem 0.7rem;
-      font-size: 0.875rem;
-      line-height: 1.25rem;
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9a97' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.6rem center;
+      -webkit-appearance: none;
+      background-color: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 2.1rem 0.45rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 500;
       cursor: pointer;
       transition: border-color 0.18s ease, background-color 0.18s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239b9a97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+    }
+
+    .notion-select option {
+      background-color: var(--card);
+      color: var(--text);
     }
 
     .notion-select:hover,
@@ -139,6 +158,7 @@
 
     .notion-input::placeholder {
       color: var(--text-muted);
+      font-style: italic;
     }
 
     .notion-input:focus {
@@ -557,26 +577,26 @@
 
         <!-- 4 KPI Cards (2 cols mobile, 4 cols desktop) -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="notion-card p-4 sm:p-5">
+          <button type="button" class="notion-card kpi-shortcut p-4 sm:p-5 text-left" data-kpi-filter="selesai" title="Lihat daftar lokasi Selesai">
             <div id="kpiSelesai" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
             <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Selesai</div>
             <div class="w-8 h-1 rounded-full" style="background-color: var(--c-selesai);"></div>
-          </div>
-          <div class="notion-card p-4 sm:p-5">
+          </button>
+          <button type="button" class="notion-card kpi-shortcut p-4 sm:p-5 text-left" data-kpi-filter="berjalan" title="Lihat daftar lokasi Berjalan">
             <div id="kpiProgress" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
             <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Berjalan</div>
             <div class="w-8 h-1 rounded-full" style="background-color: var(--c-progress);"></div>
-          </div>
-          <div class="notion-card p-4 sm:p-5">
+          </button>
+          <button type="button" class="notion-card kpi-shortcut p-4 sm:p-5 text-left" data-kpi-filter="menunggu" title="Lihat daftar lokasi Belum Dikerjakan">
             <div id="kpiBelum" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
             <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Belum Dikerjakan</div>
             <div class="w-8 h-1 rounded-full" style="background-color: var(--c-belum);"></div>
-          </div>
-          <div class="notion-card p-4 sm:p-5">
+          </button>
+          <button type="button" class="notion-card kpi-shortcut p-4 sm:p-5 text-left" data-kpi-filter="ditolak" title="Lihat daftar lokasi Ditolak">
             <div id="kpiDitolak" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
             <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Ditolak</div>
             <div class="w-8 h-1 rounded-full" style="background-color: var(--c-ditolak);"></div>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -643,7 +663,7 @@
           id="searchInput"
           type="search"
           class="notion-input w-full px-3.5 py-2.5 text-sm"
-          placeholder="Cari: kode, lokasi, sumber data (reses, musrenbang, usla)"
+          placeholder="Cari..."
           autocomplete="off"
         />
       </div>
@@ -1076,7 +1096,7 @@
             state.dataSource = 'live';
             if (json.lastModified) {
               state.lastSync = new Date(json.lastModified);
-              state.syncLabel = 'Diubah';
+              state.syncLabel = 'Update terakhir';
             }
           } else {
             throw new Error('Format JSON tidak sesuai');
@@ -1092,7 +1112,7 @@
             const parsedDate = new Date(lastModHeader);
             if (!isNaN(parsedDate.getTime())) {
               state.lastSync = parsedDate;
-              state.syncLabel = 'Diubah';
+              state.syncLabel = 'Update terakhir';
             }
           }
 
@@ -1682,6 +1702,25 @@
         tabRingkasan.classList.remove('active');
         viewTindakLanjut.classList.remove('hidden');
         viewRingkasan.classList.add('hidden');
+      });
+
+      // KPI Shortcut Cards -> langsung ke tab Detail Data dengan filter status terkait
+      document.querySelectorAll('[data-kpi-filter]').forEach(card => {
+        card.addEventListener('click', () => {
+          const targetFilter = card.dataset.kpiFilter;
+          state.activeSubTabs = new Set([targetFilter]);
+          state.searchQuery = '';
+          document.getElementById('searchInput').value = '';
+
+          state.activeTab = 'tindak_lanjut';
+          tabTindakLanjut.classList.add('active');
+          tabRingkasan.classList.remove('active');
+          viewTindakLanjut.classList.remove('hidden');
+          viewRingkasan.classList.add('hidden');
+
+          renderTindakLanjut();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       });
 
       // Multi-select Status Filter Chips
