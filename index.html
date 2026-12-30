@@ -765,6 +765,7 @@
             </svg>
           </button>
           <button id="modalHeaderSaveBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition whitespace-nowrap" style="background-color: var(--c-progress);">Simpan</button>
+          <button id="modalHeaderCancelBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap" style="background-color: var(--card); color: var(--text); border: 1px solid var(--border);">Batal</button>
           <button id="closeModalBtn" class="icon-btn shrink-0" aria-label="Tutup detail">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -897,7 +898,13 @@
       if (!s || s === '-') return '-';
       const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
       if (m) {
-        return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}/${m[3].slice(-2)}`;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+        const day = Number(m[1]);
+        const monthIdx = Number(m[2]) - 1;
+        const yearShort = m[3].slice(-2);
+        if (monthIdx >= 0 && monthIdx < 12) {
+          return `${day} ${months[monthIdx]} ${yearShort}`;
+        }
       }
       return s;
     }
@@ -1665,12 +1672,13 @@
       document.getElementById('modalStatusBadge').innerHTML =
         `<span class="badge ${meta.cls}"><span class="badge-dot"></span>${escapeHtml(meta.label)}</span>`;
       document.getElementById('modalEmonevBadge').innerHTML = d.inputEmonev
-        ? `<span class="badge badge-selesai"><span class="badge-dot"></span>e-Monev: Sudah Diinput</span>`
+        ? `<span class="badge badge-sudah-input"><span class="badge-dot"></span>e-Monev: Sudah Diinput</span>`
         : `<span class="badge badge-kosong"><span class="badge-dot"></span>e-Monev: Belum Diinput</span>`;
 
-      // Atur tombol Edit & Simpan di header modal
+      // Atur tombol Edit, Simpan & Batal di header modal
       const editToggleBtn = document.getElementById('modalEditToggleBtn');
       const headerSaveBtn = document.getElementById('modalHeaderSaveBtn');
+      const headerCancelBtn = document.getElementById('modalHeaderCancelBtn');
       if (canEdit) {
         editToggleBtn.classList.remove('hidden');
         editToggleBtn.style.borderColor = editActive ? 'var(--c-progress)' : 'var(--border)';
@@ -1686,9 +1694,13 @@
         headerSaveBtn.classList.remove('hidden');
         headerSaveBtn.disabled = false;
         headerSaveBtn.textContent = 'Simpan';
+        headerCancelBtn.classList.remove('hidden');
+        headerCancelBtn.onclick = () => openDetailModal(d, false);
       } else {
         headerSaveBtn.classList.add('hidden');
         headerSaveBtn.onclick = null;
+        headerCancelBtn.classList.add('hidden');
+        headerCancelBtn.onclick = null;
       }
 
       const dimensi = [
@@ -1773,6 +1785,7 @@
                 <div>
                   <label for="editEnd" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--text-muted);">Tanggal Selesai</label>
                   <input id="editEnd" type="date" class="notion-input w-full px-3 py-1.5 text-sm" value="${escapeHtml(toInputDateValue(d.end))}" />
+                  <div id="editEndError" class="text-[11px] mt-1 hidden" style="color: var(--c-ditolak);">Tanggal selesai tidak boleh sebelum tanggal mulai.</div>
                   ${helperHint(d.end)}
                 </div>
               `;
@@ -1876,7 +1889,54 @@
         });
         renderJenisPekerjaanPicker();
         renderPpjuPicker();
-        headerSaveBtn.onclick = () => saveRecordChanges(d, selectedPpju, selectedJenisPekerjaan);
+
+        // Sinkronisasi batas minimal (min) & indikasi merah real-time untuk Tanggal Selesai
+        const startInputEl = document.getElementById('editStart');
+        const endInputEl = document.getElementById('editEnd');
+        const endErrorEl = document.getElementById('editEndError');
+
+        function validateDateRangeUI() {
+          if (!startInputEl || !endInputEl) return true;
+          const sVal = startInputEl.value;
+          const eVal = endInputEl.value;
+
+          if (sVal) {
+            endInputEl.setAttribute('min', sVal);
+          } else {
+            endInputEl.removeAttribute('min');
+          }
+
+          const isInvalid = Boolean(sVal && eVal && eVal < sVal);
+          if (isInvalid) {
+            endInputEl.style.borderColor = 'var(--c-ditolak)';
+            endInputEl.style.boxShadow = '0 0 0 1px var(--c-ditolak)';
+            if (endErrorEl) endErrorEl.classList.remove('hidden');
+            headerSaveBtn.disabled = true;
+            headerSaveBtn.style.opacity = '0.5';
+            headerSaveBtn.style.cursor = 'not-allowed';
+          } else {
+            endInputEl.style.borderColor = '';
+            endInputEl.style.boxShadow = '';
+            if (endErrorEl) endErrorEl.classList.add('hidden');
+            headerSaveBtn.disabled = false;
+            headerSaveBtn.style.opacity = '';
+            headerSaveBtn.style.cursor = '';
+          }
+          return !isInvalid;
+        }
+
+        if (startInputEl && endInputEl) {
+          ['change', 'input', 'keyup', 'blur'].forEach(evt => {
+            startInputEl.addEventListener(evt, validateDateRangeUI);
+            endInputEl.addEventListener(evt, validateDateRangeUI);
+          });
+          validateDateRangeUI();
+        }
+
+        headerSaveBtn.onclick = () => {
+          if (!validateDateRangeUI()) return;
+          saveRecordChanges(d, selectedPpju, selectedJenisPekerjaan);
+        };
       }
     }
 
@@ -1884,8 +1944,17 @@
       const btn = document.getElementById('modalHeaderSaveBtn');
       const newJenisPekerjaan = selectedJenisPekerjaan.join(', ');
       const newPpju = selectedPpju.join(', ');
-      const newStart = fromInputDateValue(document.getElementById('editStart').value);
-      const newEnd = fromInputDateValue(document.getElementById('editEnd').value);
+      const rawStartInput = document.getElementById('editStart').value;
+      const rawEndInput = document.getElementById('editEnd').value;
+
+      // Validasi: Tanggal Selesai tidak boleh sebelum Tanggal Mulai
+      if (rawStartInput && rawEndInput && rawEndInput < rawStartInput) {
+        showToast('Tanggal selesai tidak boleh sebelum tanggal mulai.', true);
+        return;
+      }
+
+      const newStart = fromInputDateValue(rawStartInput);
+      const newEnd = fromInputDateValue(rawEndInput);
       const newNote = document.getElementById('editNote').value.trim();
 
       btn.disabled = true;
