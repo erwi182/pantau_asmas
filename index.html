@@ -603,18 +603,10 @@
           </button>
         </div>
 
-        <!-- Baris: Jumlah Usulan + Filter RT (multi) + Filter RW (multi) + Reset -->
+        <!-- Baris: Jumlah Usulan + Filter RW (multi) + Filter RT (multi) + Reset -->
         <div class="flex items-center justify-between gap-2 pb-2">
           <div id="tableCountLabel" class="text-[11px] sm:text-xs font-medium whitespace-nowrap" style="color: var(--text-muted);">0 Usulan</div>
           <div class="flex items-center gap-1.5">
-            <div class="multi-dd" id="ddRtWrap">
-              <button type="button" id="ddRtBtn" class="multi-dd-btn is-placeholder" aria-label="Filter RT">
-                <span id="ddRtLabel">RT</span>
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </button>
-              <div id="ddRtMenu" class="multi-dd-menu"></div>
-            </div>
-
             <div class="multi-dd" id="ddRwWrap">
               <button type="button" id="ddRwBtn" class="multi-dd-btn is-placeholder" aria-label="Filter RW">
                 <span id="ddRwLabel">RW</span>
@@ -623,7 +615,15 @@
               <div id="ddRwMenu" class="multi-dd-menu"></div>
             </div>
 
-            <button id="resetLocationBtn" type="button" class="reset-filter-btn !w-7 !h-7" disabled title="Tidak ada filter RT/RW aktif" aria-label="Reset filter RT dan RW">
+            <div class="multi-dd" id="ddRtWrap">
+              <button type="button" id="ddRtBtn" class="multi-dd-btn is-placeholder" aria-label="Filter RT">
+                <span id="ddRtLabel">RT</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="ddRtMenu" class="multi-dd-menu"></div>
+            </div>
+
+            <button id="resetLocationBtn" type="button" class="reset-filter-btn !w-7 !h-7" disabled title="Tidak ada filter RW/RT aktif" aria-label="Reset filter RW dan RT">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="1 4 1 10 7 10"></polyline>
                 <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
@@ -1052,7 +1052,7 @@
         const checked = set.has(num) ? 'checked' : '';
         return `<label class="multi-dd-item">
           <input type="checkbox" value="${escapeHtml(num)}" ${checked} />
-          <span>${prefix} ${escapeHtml(num)}</span>
+          <span>${escapeHtml(num)}</span>
         </label>`;
       }).join('');
 
@@ -1066,14 +1066,25 @@
     }
 
     function populateRwRtOptions(baseData) {
-      const rtSet = new Set();
+      // Opsi RW disaring berdasarkan RT yang sedang dipilih (jika ada)
+      const dataForRw = state.filters.rt.size > 0
+        ? baseData.filter(d => matchesMultiNumFilter(d.rt, state.filters.rt))
+        : baseData;
       const rwSet = new Set();
-      baseData.forEach(d => {
-        extractExactNumbers(d.rt).forEach(n => rtSet.add(n));
+      dataForRw.forEach(d => {
         extractExactNumbers(d.rw).forEach(n => rwSet.add(n));
       });
-      renderMultiNumDropdown('rt', [...rtSet].sort(sortNum));
       renderMultiNumDropdown('rw', [...rwSet].sort(sortNum));
+
+      // Opsi RT disaring berdasarkan RW yang sedang dipilih (jika ada)
+      const dataForRt = state.filters.rw.size > 0
+        ? baseData.filter(d => matchesMultiNumFilter(d.rw, state.filters.rw))
+        : baseData;
+      const rtSet = new Set();
+      dataForRt.forEach(d => {
+        extractExactNumbers(d.rt).forEach(n => rtSet.add(n));
+      });
+      renderMultiNumDropdown('rt', [...rtSet].sort(sortNum));
     }
 
     function updateResetFilterButtonUI() {
