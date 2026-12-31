@@ -4,523 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pantau ASMAS</title>
-  <!-- Load Google Font Inter -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
   <style>
-    /* ============================
-       Notion-inspired Design Tokens
-       ============================ */
     :root {
-      --bg: #ffffff;
-      --card: #f7f6f3;
-      --card-hover: #efefeb;
-      --border: #e9e9e7;
-      --text: #37352f;
-      --text-muted: #787774;
-      --pill-active-bg: #37352f;
-      --pill-active-text: #ffffff;
-      --input-bg: #ffffff;
-      --table-header-bg: #f7f6f3;
-      --table-row-hover: #f7f6f3;
-      --track-bg: #e9e9e7;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-
-      /* Pastel Status Colors */
-      --c-selesai: #689f7c;
-      --c-progress: #5b92c2;
-      --c-belum: #d4a359;
-      --c-ditolak: #c97373;
-      --c-kosong: #9b9a97;
-
-      /* Badge Tints (Light Mode) */
-      --b-selesai-bg: #dbeddb;
-      --b-selesai-text: #1c3829;
-      --b-progress-bg: #d3e5ef;
-      --b-progress-text: #183347;
-      --b-belum-bg: #fdecc8;
-      --b-belum-text: #402c1b;
-      --b-ditolak-bg: #ffe2dd;
-      --b-ditolak-text: #5d1715;
-      --b-kosong-bg: #ececeb;
-      --b-kosong-text: #4a4843;
-
-      --modal-overlay: rgba(15, 15, 15, 0.45);
+      --bg: #141414;
+      --bg-elevated: #1c1c1c;
+      --bg-hover: #252525;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #ededed;
+      --text-muted: #9b9b9b;
+      --c-selesai: #529e72;
+      --c-progress: #527da5;
+      --c-belum: #c4914a;
+      --c-ditolak: #b86060;
+      --c-sudah-input: #3b9c6e;
+      --c-belum-input: #8da64c;
+      --c-incomplete: #8a8a8a;
     }
 
-    html[data-theme="dark"] {
-      --bg: #191919;
-      --card: #212121;
-      --card-hover: #282828;
-      --border: #2f2f2f;
-      --text: #ebebea;
-      --text-muted: #9b9a97;
-      --pill-active-bg: #2f2f2f;
-      --pill-active-text: #ebebea;
-      --input-bg: #1f1f1f;
-      --table-header-bg: #212121;
-      --table-row-hover: #252525;
-      --track-bg: #2a2a2a;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
-
-      /* Badge Tints (Dark Mode) */
-      --b-selesai-bg: rgba(104, 159, 124, 0.18);
-      --b-selesai-text: #8ec9a3;
-      --b-progress-bg: rgba(91, 146, 194, 0.18);
-      --b-progress-text: #8ac0ef;
-      --b-belum-bg: rgba(212, 163, 89, 0.18);
-      --b-belum-text: #ecc280;
-      --b-ditolak-bg: rgba(201, 115, 115, 0.18);
-      --b-ditolak-text: #ea9c9c;
-      --b-kosong-bg: rgba(155, 154, 151, 0.16);
-      --b-kosong-text: #bdbcb9;
-
-      --modal-overlay: rgba(0, 0, 0, 0.65);
+    html[data-theme="light"] {
+      --bg: #f7f6f3;
+      --bg-elevated: #ffffff;
+      --bg-hover: #efefec;
+      --border: rgba(0, 0, 0, 0.09);
+      --border-strong: rgba(0, 0, 0, 0.18);
+      --text: #202020;
+      --text-muted: #666666;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       max-width: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background-color 0.22s ease, color 0.22s ease;
       -webkit-font-smoothing: antialiased;
     }
 
-    .notion-card {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
-    }
-
-    .notion-card:hover {
-      background-color: var(--card-hover);
-    }
-
-    .kpi-shortcut {
-      cursor: pointer;
-    }
-
-    .kpi-shortcut:hover {
-      transform: translateY(-2px);
-      border-color: var(--text-muted);
-    }
-
-    .kpi-shortcut:active {
-      transform: translateY(0);
-    }
-
-    .notion-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background-color: var(--input-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 2.1rem 0.45rem 0.75rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239b9a97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.65rem center;
-    }
-
-    .notion-select option {
-      background-color: var(--card);
-      color: var(--text);
-    }
-
-    .notion-select:hover,
-    .notion-select:focus {
-      outline: none;
-      border-color: var(--text-muted);
-    }
-
-    .notion-input {
-      background-color: var(--input-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .notion-input::placeholder {
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    .notion-input:focus {
-      outline: none;
-      border-color: var(--text-muted);
-    }
-
-    .tab-btn {
-      padding: 0.42rem 0.85rem;
-      border-radius: 7px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: transparent;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-      background-color: var(--card);
-    }
-
-    .tab-btn.active {
-      color: var(--pill-active-text);
-      background-color: var(--pill-active-bg);
-      font-weight: 600;
-    }
-
-    .subpill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.38rem 0.78rem;
-      border-radius: 7px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: transparent;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
-    }
-
-    .subpill-btn:hover {
-      opacity: 0.92;
-      filter: brightness(1.05);
-    }
-
-    .subpill-btn.active {
-      font-weight: 600;
-      box-shadow: inset 0 0 0 1px currentColor;
-    }
-
-    /* Colored Status Filter Chips */
-    .subpill-btn[data-subtab="belum_input"] { background-color: rgba(155, 191, 103, 0.16); color: #546e2b; border-color: rgba(155, 191, 103, 0.4); }
-    html[data-theme="dark"] .subpill-btn[data-subtab="belum_input"] { background-color: rgba(155, 191, 103, 0.18); color: #c7e29a; border-color: rgba(155, 191, 103, 0.45); }
-
-    .subpill-btn[data-subtab="sudah_input"] { background-color: rgba(63, 156, 104, 0.16); color: #2a784c; border-color: rgba(63, 156, 104, 0.4); }
-    html[data-theme="dark"] .subpill-btn[data-subtab="sudah_input"] { background-color: rgba(63, 156, 104, 0.2); color: #8ad6a9; border-color: rgba(63, 156, 104, 0.45); }
-
-    .subpill-btn[data-subtab="selesai"] { background-color: var(--b-selesai-bg); color: var(--b-selesai-text); border-color: rgba(104, 159, 124, 0.45); }
-    .subpill-btn[data-subtab="berjalan"] { background-color: var(--b-progress-bg); color: var(--b-progress-text); border-color: rgba(91, 146, 194, 0.45); }
-    .subpill-btn[data-subtab="menunggu"] { background-color: var(--b-belum-bg); color: var(--b-belum-text); border-color: rgba(212, 163, 89, 0.45); }
-    .subpill-btn[data-subtab="ditolak"] { background-color: var(--b-ditolak-bg); color: var(--b-ditolak-text); border-color: rgba(201, 115, 115, 0.45); }
-    .subpill-btn[data-subtab="tidak_lengkap"] { background-color: var(--b-kosong-bg); color: var(--b-kosong-text); border-color: rgba(155, 154, 151, 0.45); }
-
-    .subpill-btn:not(.active) {
-      opacity: 0.65;
-    }
-
-    .status-row-dot {
-      display: inline-block;
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .badge-selesai { background-color: var(--b-selesai-bg); color: var(--b-selesai-text); }
-    .badge-selesai .badge-dot { background-color: var(--c-selesai); }
-
-    .badge-progress { background-color: var(--b-progress-bg); color: var(--b-progress-text); }
-    .badge-progress .badge-dot { background-color: var(--c-progress); }
-
-    .badge-belum { background-color: var(--b-belum-bg); color: var(--b-belum-text); }
-    .badge-belum .badge-dot { background-color: var(--c-belum); }
-
-    .badge-ditolak { background-color: var(--b-ditolak-bg); color: var(--b-ditolak-text); }
-    .badge-ditolak .badge-dot { background-color: var(--c-ditolak); }
-
-    .badge-kosong { background-color: var(--b-kosong-bg); color: var(--b-kosong-text); }
-    .badge-kosong .badge-dot { background-color: var(--c-kosong); }
-
-    /* Filled Status Badge (Block/Fill) */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      padding: 0.22rem 0.6rem;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    .badge-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .badge-sudah-input { background-color: rgba(63, 156, 104, 0.22); color: #2a784c; }
-    .badge-sudah-input .badge-dot { background-color: #3f9c68; }
-    html[data-theme="dark"] .badge-sudah-input { background-color: rgba(63, 156, 104, 0.24); color: #8ad6a9; }
-
-    .badge-belum-input { background-color: rgba(155, 191, 103, 0.22); color: #546e2b; }
-    .badge-belum-input .badge-dot { background-color: #9bbf67; }
-    html[data-theme="dark"] .badge-belum-input { background-color: rgba(155, 191, 103, 0.22); color: #c7e29a; }
-
-    /* Table styling */
-    .table-wrap {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: auto;
-      max-height: 540px;
-      background-color: var(--bg);
-    }
-
-    .notion-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 0.84rem;
-    }
-
-    .notion-table thead th {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background-color: var(--table-header-bg);
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      text-align: left;
-      padding: 0.6rem 0.55rem;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .notion-table tbody tr {
-      cursor: pointer;
-      transition: background-color 0.14s ease, filter 0.14s ease;
-    }
-
-    .notion-table tbody tr:hover {
-      filter: brightness(1.06);
-    }
-
-    html:not([data-theme="dark"]) .notion-table tbody tr:hover {
-      filter: brightness(0.96);
-    }
-
-    /* Full-row soft color block indicators */
-    .row-sudah-input { background-color: rgba(63, 156, 104, 0.12); }
-    .row-belum-input { background-color: rgba(155, 191, 103, 0.12); }
-    .row-berjalan    { background-color: rgba(91, 146, 194, 0.13); }
-    .row-menunggu    { background-color: rgba(212, 163, 89, 0.13); }
-    .row-ditolak     { background-color: rgba(201, 115, 115, 0.14); }
-    .row-kosong      { background-color: rgba(155, 154, 151, 0.10); }
-
-    .notion-table tbody td {
-      padding: 0.55rem 0.55rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    .notion-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Subtle custom scrollbar */
-    .table-wrap::-webkit-scrollbar,
-    .modal-body::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    .table-wrap::-webkit-scrollbar-thumb,
-    .modal-body::-webkit-scrollbar-thumb {
-      background-color: var(--border);
-      border-radius: 999px;
-    }
-
-    /* Floating tooltip */
-    #chartTooltip {
-      position: fixed;
-      z-index: 60;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate(-50%, -115%);
-      transition: opacity 0.12s ease;
-      background-color: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      border-radius: 8px;
-      padding: 0.35rem 0.6rem;
-      font-size: 0.76rem;
-      white-space: nowrap;
-    }
-
-    /* Tab fade transition */
-    .fade-in {
-      animation: fadeIn 0.22s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Modal animation */
-    .modal-backdrop {
-      background-color: var(--modal-overlay);
-      backdrop-filter: blur(2px);
-      transition: opacity 0.2s ease;
-    }
-    .modal-panel {
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.97) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    /* Passive Toast Notification */
-    #toastNotif {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      z-index: 80;
-      padding: 0.65rem 1rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      background-color: var(--card);
-      color: var(--text);
-      border: 1px solid var(--c-selesai);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-    #toastNotif.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    /* Match native date picker icon color in dark mode */
-    html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.85);
-      cursor: pointer;
-    }
-
-    .spin {
-      animation: spin 0.9s linear infinite;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
-    }
-    .icon-btn:hover {
-      background-color: var(--card-hover);
-      border-color: var(--text-muted);
-    }
-
-    /* Progress bar & divider styles */
-    .bar-track {
-      display: flex;
-      width: 100%;
-      background-color: var(--track-bg);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-seg {
-      height: 100%;
-      transition: width 0.35s ease, background 0.35s ease;
-    }
-    .divider {
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* Compact summary matrix table (Per Kelurahan / Per Sumber) */
-    .summary-table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background-color: var(--bg);
-    }
-    .summary-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    .summary-table thead th {
-      background-color: var(--table-header-bg);
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.6rem 0.7rem;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-      text-align: right;
-    }
-    .summary-table thead th:first-child,
-    .summary-table thead th.col-bar {
-      text-align: left;
-    }
-    .summary-table tbody td {
-      padding: 0.65rem 0.7rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-      white-space: nowrap;
-      text-align: right;
-    }
-    .summary-table tbody td:first-child {
-      text-align: left;
-      font-weight: 500;
-      color: var(--text);
-    }
-    .summary-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Sticky Freeze Container & Compact Mobile Controls */
     .sticky-freeze-area {
       position: -webkit-sticky;
       position: sticky;
@@ -530,23 +58,312 @@
       max-width: 100%;
       background-color: var(--bg);
       border-bottom: 1px solid var(--border);
-      padding-top: 0.65rem;
-      padding-bottom: 0.5rem;
-      box-sizing: border-box;
+      padding-top: 0.75rem;
+      padding-bottom: 0.65rem;
     }
 
-    .content-safe-x {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
+    .notion-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
 
-    .no-scrollbar {
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+    .notion-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.4rem 1.75rem 0.4rem 0.65rem;
+      font-size: 0.8rem;
+      line-height: 1.25;
+      height: 36px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9b9b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem center;
+      background-size: 12px 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    .no-scrollbar::-webkit-scrollbar {
+    .notion-select:focus {
+      outline: none;
+      border-color: var(--text-muted);
+    }
+    .notion-select.is-placeholder {
+      color: rgba(237, 237, 237, 0.45);
+    }
+    html[data-theme="light"] .notion-select.is-placeholder {
+      color: rgba(32, 32, 32, 0.45);
+    }
+
+    .multi-dd {
+      position: relative;
+      display: inline-block;
+    }
+    .multi-dd-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      height: 28px;
+      padding: 0 0.5rem;
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease;
+    }
+    .multi-dd-btn.is-placeholder {
+      color: rgba(237, 237, 237, 0.45);
+    }
+    html[data-theme="light"] .multi-dd-btn.is-placeholder {
+      color: rgba(32, 32, 32, 0.45);
+    }
+    .multi-dd-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 50;
+      min-width: 120px;
+      max-height: 200px;
+      overflow-y: auto;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
       display: none;
+    }
+    .multi-dd-menu.open {
+      display: block;
+    }
+    .multi-dd-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .multi-dd-item:hover {
+      background-color: var(--bg-hover);
+    }
+    .multi-dd-item input[type="checkbox"] {
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+    .notion-input {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .notion-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+    .notion-input:focus {
+      outline: none;
+      border-color: var(--text-muted);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+    html[data-theme="light"] .notion-input:focus {
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    .seg-bar {
+      position: relative;
+      display: flex;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 9999px;
+      background-color: var(--bg-hover);
+    }
+    .seg-item {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .seg-item:hover {
+      opacity: 0.8;
+    }
+    .progress-tooltip {
+      position: fixed;
+      z-index: 95;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -110%);
+      transition: opacity 0.12s ease;
+      white-space: nowrap;
+    }
+    .progress-tooltip.show {
+      opacity: 1;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      color: var(--text);
+      background-color: var(--bg-hover);
+    }
+
+    .reset-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      opacity: 0.45;
+      cursor: not-allowed;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .reset-filter-btn.is-active {
+      opacity: 1;
+      cursor: pointer;
+      color: #e07b7b;
+      border-color: rgba(184, 96, 96, 0.55);
+      background-color: rgba(184, 96, 96, 0.14);
+    }
+    .reset-filter-btn.is-active:hover {
+      background-color: rgba(184, 96, 96, 0.24);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background-color: var(--bg-hover);
+    }
+    .tab-btn.active {
+      color: var(--text);
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    .subtab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      opacity: 0.72;
+    }
+    .subtab-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .subtab-chip.active {
+      opacity: 1;
+      color: var(--text);
+      border-color: var(--chip-color, var(--border-strong));
+      background-color: var(--chip-bg, var(--bg-hover));
+      font-weight: 600;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 90;
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @media (max-width: 640px) {
@@ -556,1789 +373,1044 @@
       }
       .compact-filter-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1.05fr) auto;
         gap: 0.35rem;
         width: 100%;
-        align-items: end;
+        align-items: center;
       }
       .compact-filter-grid .notion-select {
         width: 100%;
         min-width: 0;
-        padding: 0.35rem 1.35rem 0.35rem 0.45rem;
+        height: 34px;
+        padding: 0.3rem 1.25rem 0.3rem 0.45rem;
         font-size: 0.72rem;
-        background-position: right 0.35rem center;
+        background-position: right 0.3rem center;
+        background-size: 11px 11px;
       }
-      .compact-subtabs {
-        display: flex;
-        flex-wrap: wrap;
-        width: 100%;
-        max-width: 100%;
-        gap: 0.3rem;
-        padding-bottom: 0.25rem;
+      .compact-filter-grid .reset-filter-btn {
+        width: 34px;
+        height: 34px;
       }
-      .compact-subtabs .subpill-btn {
-        flex: 0 0 auto;
-        padding: 0.24rem 0.5rem;
-        font-size: 0.68rem;
-      }
-    }
-
-    /* Reset Filter Button State */
-    .reset-filter-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: var(--card);
-      color: var(--text-muted);
-      opacity: 0.45;
-      cursor: not-allowed;
-      flex-shrink: 0;
-      transition: all 0.18s ease;
-    }
-    .reset-filter-btn.is-active {
-      opacity: 1;
-      cursor: pointer;
-      background-color: var(--b-ditolak-bg);
-      color: var(--b-ditolak-text);
-      border-color: rgba(201, 115, 115, 0.55);
-    }
-    .reset-filter-btn.is-active:hover {
-      filter: brightness(1.06);
-    }
-    @media (max-width: 640px) {
-      .reset-filter-btn {
-        width: 28px;
-        height: 28px;
+      .subtab-chip {
+        padding: 0.22rem 0.5rem;
+        font-size: 0.67rem;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Floating Tooltip for Stacked Bars -->
-  <div id="chartTooltip"></div>
-  <!-- Passive Toast Notification -->
-  <div id="toastNotif" role="status" aria-live="polite"></div>
-
-  <!-- Main Centered Container -->
-  <main class="w-full max-w-5xl mx-auto px-3 sm:px-6 pb-8 sm:pb-12">
-
-    <!-- Sticky Freeze Wrapper (Header sampai Kotak Cari) -->
-    <div id="stickyTopArea" class="sticky-freeze-area mb-4">
-      <!-- Header Section -->
-      <header class="mb-2.5 sm:mb-4">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <div class="text-2xl sm:text-4xl leading-none select-none shrink-0" aria-hidden="true">🔭</div>
-            <div class="min-w-0">
-              <h1 class="text-base sm:text-3xl font-bold tracking-tight truncate">
-                Pantau ASMAS
-              </h1>
-              <!-- Live Connection Status Subtitle -->
-              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] sm:text-xs" style="color: var(--text-muted);">
-                <span id="statusDot" class="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-yellow-400"></span>
-                <span id="statusText" class="truncate">Monitoring progres usulan &amp; e-Monev</span>
-                <span id="syncTime" class="opacity-80 hidden sm:inline"></span>
-              </div>
+  <main class="w-full max-w-5xl mx-auto px-3 sm:px-6 pb-16">
+    <!-- =====================================
+         STICKY HEADER, FILTERS & SEARCH AREA
+         ===================================== -->
+    <div id="stickyTopArea" class="sticky-freeze-area">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3 min-w-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">🔭</span>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-lg font-bold tracking-tight truncate">Pantau ASMAS</h1>
+            <div class="flex items-center gap-1.5 text-[10px] sm:text-xs truncate" style="color: var(--text-muted);">
+              <span id="statusDot" class="inline-block w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--c-sudah-input);"></span>
+              <span id="statusText" class="truncate">Menghubungkan ke sheet emonev...</span>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <!-- Indikator Role Aktif (Viewer / Admin) -->
-            <span id="roleBadge" class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full" style="background-color: var(--card); border: 1px solid var(--border); color: var(--text-muted);" title="Status akses saat ini">Viewer</span>
-            <!-- Admin Login Button -->
-            <button id="adminLoginBtn" class="icon-btn w-8 h-8 sm:w-[34px] sm:h-[34px]" title="Login Admin untuk edit data" aria-label="Login Admin">
-              <svg id="lockIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-            </button>
-            <!-- Refresh Button -->
-            <button id="refreshBtn" class="icon-btn w-8 h-8 sm:w-[34px] sm:h-[34px]" title="Muat ulang data dari Google Sheets" aria-label="Muat ulang data">
-              <svg id="refreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-                <polyline points="21 3 21 9 15 9" />
-              </svg>
-            </button>
-            <!-- Theme Toggle Button -->
-            <button id="themeToggle" class="icon-btn w-8 h-8 sm:w-[34px] sm:h-[34px]" title="Ganti Dark / Light Mode" aria-label="Ganti tema">
-              <!-- Sun Icon (shown in dark mode) -->
-              <svg id="sunIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-              <!-- Moon Icon (shown in light mode) -->
-              <svg id="moonIcon" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-            </button>
-          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="roleBadge" class="text-[10px] sm:text-xs font-medium px-2 py-1 rounded-full border" style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-muted);">Viewer</span>
+          <button id="authToggleBtn" type="button" class="icon-btn" title="Login Admin" aria-label="Login Admin">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </button>
+          <button id="refreshBtn" type="button" class="icon-btn" title="Muat ulang data" aria-label="Muat ulang data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+          <button id="themeToggle" type="button" class="icon-btn" title="Ganti tema" aria-label="Ganti tema">
+            <svg id="sunIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="moonIcon" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
         </div>
       </header>
 
-      <!-- Filter Bar (Compact 3 columns + Reset on mobile, flex on desktop) -->
-      <section class="compact-filter-grid sm:flex sm:flex-wrap sm:items-end sm:gap-3 mb-2.5 sm:mb-4" aria-label="Filter data">
-        <div class="flex flex-col gap-0.5 sm:gap-1 min-w-0">
-          <label for="filterSumber" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider truncate" style="color: var(--text-muted);">Sumber</label>
-          <select id="filterSumber" class="notion-select" aria-label="Filter Sumber Data">
-            <option value="ALL">Semua</option>
-          </select>
-        </div>
-        <div class="flex flex-col gap-0.5 sm:gap-1 min-w-0">
-          <label for="filterTahun" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider truncate" style="color: var(--text-muted);">Tahun</label>
-          <select id="filterTahun" class="notion-select" aria-label="Filter Tahun Anggaran">
-            <option value="ALL">Semua</option>
-          </select>
-        </div>
-        <div class="flex flex-col gap-0.5 sm:gap-1 min-w-0">
-          <label for="filterKelurahan" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider truncate" style="color: var(--text-muted);">Kelurahan</label>
-          <select id="filterKelurahan" class="notion-select" aria-label="Filter Kelurahan">
-            <option value="ALL">Semua</option>
-          </select>
-        </div>
-        <button id="resetFilterBtn" type="button" class="reset-filter-btn" disabled title="Tidak ada filter aktif" aria-label="Reset filter Sumber, Tahun, dan Kelurahan">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Global Filter Bar: Sumber, Tahun, Kelurahan + Reset (tanpa label di atas) -->
+      <section class="compact-filter-grid sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 mb-2.5 sm:mb-3" aria-label="Filter global">
+        <select id="filterSumber" class="notion-select is-placeholder" aria-label="Filter Sumber Data">
+          <option value="ALL">Sumber</option>
+        </select>
+        <select id="filterTahun" class="notion-select is-placeholder" aria-label="Filter Tahun Anggaran">
+          <option value="ALL">Tahun</option>
+        </select>
+        <select id="filterKelurahan" class="notion-select is-placeholder" aria-label="Filter Kelurahan">
+          <option value="ALL">Kelurahan</option>
+        </select>
+        <button id="resetFilterBtn" type="button" class="reset-filter-btn" disabled title="Tidak ada filter aktif" aria-label="Reset filter Sumber, Tahun & Kelurahan">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="1 4 1 10 7 10"></polyline>
             <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
           </svg>
         </button>
       </section>
 
-      <!-- Primary Tab Navigation (Compact 1 row) -->
-      <nav class="flex flex-row items-center justify-between gap-2 mb-1 sm:mb-2" aria-label="Navigasi utama">
-        <div class="flex flex-row items-center gap-2 min-w-0">
-          <button id="tabRingkasan" class="tab-btn active inline-flex items-center gap-1.5 text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2" type="button" title="Ringkasan (Beranda)" aria-label="Ringkasan (Beranda)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-              <polyline points="9 22 9 12 15 12 15 22"></polyline>
-            </svg>
-            <span>Beranda</span>
-          </button>
-          <button id="tabTindakLanjut" class="tab-btn text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2" type="button">Lihat Detail Data</button>
-        </div>
+      <!-- Primary Tab Navigation -->
+      <nav class="flex items-center gap-1.5" aria-label="Navigasi utama">
+        <button id="tabRingkasan" type="button" class="tab-btn active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Beranda</span>
+        </button>
+        <button id="tabDetail" type="button" class="tab-btn">
+          <span>Lihat Detail Data</span>
+        </button>
       </nav>
 
-      <!-- Sticky Detail Controls (Status Chips + Search Input) -->
-      <div id="detailStickyControls" class="hidden pt-2 mt-1" style="border-top: 1px solid var(--border);">
-        <!-- Multi-Select Status Filter Chips (Wrap all visible on mobile) -->
-        <div class="flex items-start justify-between gap-2 mb-1.5">
-          <div id="subTabBar" class="compact-subtabs flex flex-wrap items-center gap-1.5 pb-1.5 flex-1 min-w-0">
-            <button class="subpill-btn active" data-subtab="belum_input" type="button">
-              <span class="status-row-dot" style="background-color: #9bbf67;"></span>Belum Input (0)
-            </button>
-            <button class="subpill-btn" data-subtab="sudah_input" type="button">
-              <span class="status-row-dot" style="background-color: #3f9c68;"></span>Sudah Input (0)
-            </button>
-            <button class="subpill-btn" data-subtab="selesai" type="button">
-              <span class="status-row-dot" style="background-color: var(--c-selesai);"></span>Selesai (0)
-            </button>
-            <button class="subpill-btn" data-subtab="berjalan" type="button">
-              <span class="status-row-dot" style="background-color: var(--c-progress);"></span>Berjalan (0)
-            </button>
-            <button class="subpill-btn" data-subtab="menunggu" type="button">
-              <span class="status-row-dot" style="background-color: var(--c-belum);"></span>Menunggu (0)
-            </button>
-            <button class="subpill-btn" data-subtab="ditolak" type="button">
-              <span class="status-row-dot" style="background-color: var(--c-ditolak);"></span>Ditolak (0)
-            </button>
-            <button class="subpill-btn" data-subtab="tidak_lengkap" type="button">
-              <span class="status-row-dot" style="background-color: var(--c-kosong);"></span>Data Tidak Lengkap (0)
-            </button>
-          </div>
-          <button id="resetDetailFiltersBtn" type="button" class="reset-filter-btn" disabled title="Reset filter status & pencarian" aria-label="Reset filter status & pencarian">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Detail-Only Sticky Controls (Chips + Count/RT/RW/Reset + Search di bawah) -->
+      <div id="detailStickyControls" class="hidden mt-2.5 pt-2 border-t" style="border-color: var(--border);">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div id="subTabContainer" class="flex flex-wrap gap-1.5 min-w-0 flex-1"></div>
+          <button id="resetDetailFiltersBtn" type="button" class="reset-filter-btn !w-7 !h-7" disabled title="Reset filter status & pencarian" aria-label="Reset filter status dan pencarian">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="1 4 1 10 7 10"></polyline>
               <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
             </svg>
           </button>
         </div>
 
-        <!-- Search Box -->
-        <div>
-          <input
-            id="searchInput"
-            type="search"
-            class="notion-input w-full px-3 py-1.5 sm:py-2 text-xs sm:text-sm"
-            placeholder="Cari kode, lokasi, kelurahan..."
-            autocomplete="off"
-          />
+        <!-- Baris: Jumlah Usulan + Filter RT (multi) + Filter RW (multi) + Reset -->
+        <div class="flex items-center justify-between gap-2 pb-2">
+          <div id="tableCountLabel" class="text-[11px] sm:text-xs font-medium whitespace-nowrap" style="color: var(--text-muted);">0 Usulan</div>
+          <div class="flex items-center gap-1.5">
+            <div class="multi-dd" id="ddRtWrap">
+              <button type="button" id="ddRtBtn" class="multi-dd-btn is-placeholder" aria-label="Filter RT">
+                <span id="ddRtLabel">RT</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="ddRtMenu" class="multi-dd-menu"></div>
+            </div>
+
+            <div class="multi-dd" id="ddRwWrap">
+              <button type="button" id="ddRwBtn" class="multi-dd-btn is-placeholder" aria-label="Filter RW">
+                <span id="ddRwLabel">RW</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="ddRwMenu" class="multi-dd-menu"></div>
+            </div>
+
+            <button id="resetLocationBtn" type="button" class="reset-filter-btn !w-7 !h-7" disabled title="Tidak ada filter RT/RW aktif" aria-label="Reset filter RT dan RW">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+            </button>
+          </div>
         </div>
+
+        <input
+          id="searchInput"
+          type="search"
+          class="notion-input w-full px-3 py-1.5 sm:py-2 text-xs sm:text-sm"
+          placeholder="Cari..."
+          autocomplete="off"
+        />
       </div>
     </div>
 
     <!-- ============================
-         TAB 1: RINGKASAN
+         VIEW: BERANDA (RINGKASAN)
          ============================ -->
-    <section id="viewRingkasan" class="fade-in content-safe-x">
-      <!-- Total & Stacked Bar -->
-      <div class="mb-8">
-        <h2 id="summaryHeadline" class="text-lg font-semibold mb-3">0 Usulan, Sampai di Mana?</h2>
-        <div id="mainStackedBar" class="bar-track mb-4" style="height: 10px;"></div>
+    <section id="viewRingkasan" class="mt-4 space-y-4 overflow-x-hidden">
+      <div class="notion-card p-4">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h2 id="summaryHeadline" class="text-sm sm:text-base font-bold">0 Usulan, Sampai di Mana?</h2>
+        </div>
+        <div class="seg-bar h-2 mb-3.5" id="headlineBar"></div>
+        <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </div>
 
-        <!-- 4 KPI Cards (2 cols mobile, 4 cols desktop) -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <button type="button" class="notion-card kpi-shortcut p-4 sm:p-5 text-left" data-kpi-filter="selesai" title="Lihat daftar lokasi Selesai">
-            <div id="kpiSelesai" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
-            <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Selesai</div>
-            <div class="w-8 h-1 rounded-full" style="background-color: var(--c-selesai);"></div>
-          </button>
-          <button type="button" class="notion-card kpi-shortcut p-4 sm:p-5 text-left" data-kpi-filter="berjalan" title="Lihat daftar lokasi Berjalan">
-            <div id="kpiProgress" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
-            <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Berjalan</div>
-            <div class="w-8 h-1 rounded-full" style="background-color: var(--c-progress);"></div>
-          </button>
-          <button type="button" class="notion-card kpi-shortcut p-4 sm:p-5 text-left" data-kpi-filter="menunggu" title="Lihat daftar lokasi Belum Dikerjakan">
-            <div id="kpiBelum" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
-            <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Belum Dikerjakan</div>
-            <div class="w-8 h-1 rounded-full" style="background-color: var(--c-belum);"></div>
-          </button>
-          <button type="button" class="notion-card kpi-shortcut p-4 sm:p-5 text-left" data-kpi-filter="ditolak" title="Lihat daftar lokasi Ditolak">
-            <div id="kpiDitolak" class="text-3xl font-bold tracking-tight leading-none mb-2">0</div>
-            <div class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">Ditolak</div>
-            <div class="w-8 h-1 rounded-full" style="background-color: var(--c-ditolak);"></div>
-          </button>
+      <div class="notion-card p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-sm font-semibold">Input e-Monev</h3>
+          <span id="emonevPctLabel" class="text-sm font-bold">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full overflow-hidden mb-2" style="background-color: var(--bg-hover);">
+          <div id="emonevBarFill" class="h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <p id="emonevSubLabel" class="text-xs" style="color: var(--text-muted);">0 sudah diinput, 0 belum.</p>
+      </div>
+
+      <div class="notion-card p-4">
+        <h3 class="text-sm font-semibold mb-3">Per Kelurahan</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
+                <th class="py-2 pr-2 font-semibold">Kelurahan</th>
+                <th class="py-2 px-2 font-semibold">Distribusi</th>
+                <th class="py-2 pl-2 font-semibold text-right" style="color: var(--c-selesai);">Selesai</th>
+              </tr>
+            </thead>
+            <tbody id="kelurahanTableBody"></tbody>
+          </table>
         </div>
       </div>
 
-      <div class="divider mb-7"></div>
-
-      <!-- Input e-Monev Section -->
-      <div class="mb-8">
-        <h2 id="emonevHeadline" class="text-base sm:text-lg font-semibold mb-3">Input e-Monev: 0%</h2>
-        <div class="bar-track mb-2.5" style="height: 8px;">
-          <div id="emonevBar" class="bar-seg" style="width: 0%; background-color: var(--c-selesai);"></div>
+      <div class="notion-card p-4">
+        <h3 class="text-sm font-semibold mb-3">Per Sumber Usulan</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
+                <th class="py-2 pr-2 font-semibold">Sumber</th>
+                <th class="py-2 px-2 font-semibold">Distribusi</th>
+                <th class="py-2 pl-2 font-semibold text-right" style="color: var(--c-selesai);">Selesai</th>
+              </tr>
+            </thead>
+            <tbody id="sumberTableBody"></tbody>
+          </table>
         </div>
-        <p id="emonevSubtext" class="text-xs sm:text-sm" style="color: var(--text-muted);">0 sudah diinput, 0 belum.</p>
-      </div>
-
-      <div class="divider mb-7"></div>
-
-      <!-- Per Kelurahan Section -->
-      <div class="mb-8">
-        <h2 class="text-base sm:text-lg font-semibold mb-4">Per Kelurahan</h2>
-        <div id="perKelurahanList" class="space-y-3.5"></div>
-      </div>
-
-      <div class="divider mb-7"></div>
-
-      <!-- Per Sumber Usulan Section -->
-      <div class="mb-6">
-        <h2 class="text-base sm:text-lg font-semibold mb-4">Per Sumber Usulan</h2>
-        <div id="perSumberList" class="space-y-3.5"></div>
       </div>
     </section>
 
     <!-- ============================
-         TAB 2: DETAIL DATA
+         VIEW: DETAIL DATA
          ============================ -->
-    <section id="viewTindakLanjut" class="hidden fade-in content-safe-x">
-      <!-- Count Label -->
-      <div id="tableCountLabel" class="text-xs sm:text-sm mb-2.5" style="color: var(--text-muted);">0 Usulan</div>
-
-      <!-- Responsive Scrollable Table (Desktop & Tablet) -->
-      <div class="table-wrap hidden md:block">
-        <table class="notion-table">
-          <thead>
-            <tr>
-              <th>KODE</th>
-              <th>SUMBER</th>
-              <th>THN</th>
-              <th style="min-width: 180px;">LOKASI</th>
-              <th>KEL/RW</th>
-              <th>MULAI</th>
-              <th>SELESAI</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-
-      <!-- Mobile Card List View (No horizontal swipe!) -->
-      <div id="mobileCardList" class="md:hidden space-y-2.5"></div>
+    <section id="viewTindakLanjut" class="hidden mt-3 overflow-x-hidden">
+      <div id="detailList" class="space-y-2"></div>
     </section>
-
   </main>
 
-  <!-- ============================
-       DETAIL MODAL (Notion Style)
-       ============================ -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden mx-auto">
-      <!-- Modal Header -->
-      <div class="flex items-start justify-between gap-3 sm:gap-4 px-4 sm:px-6 pt-4 sm:pt-5 pb-3 sm:pb-4" style="border-bottom: 1px solid var(--border);">
+  <!-- Modal Detail & Edit -->
+  <div id="detailModal" class="modal-backdrop px-3 sm:px-6 py-4">
+    <div class="notion-card w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-2 px-4 sm:px-6 py-3.5 border-b" style="border-color: var(--border);">
         <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5">
-            <span id="modalCode" class="text-xs font-mono px-2 py-0.5 rounded" style="background-color: var(--card); color: var(--text-muted); border: 1px solid var(--border);"></span>
-            <span id="modalStatusBadge"></span>
-            <span id="modalEmonevBadge"></span>
+          <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+            <span id="modalKode" class="text-[11px] font-semibold px-2 py-0.5 rounded-md border" style="border-color: var(--border-strong); background-color: var(--bg-hover);"></span>
+            <span id="modalStatusBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full"></span>
+            <span id="modalEmonevBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full"></span>
           </div>
-          <h3 id="modalTitle" class="text-base sm:text-lg font-semibold leading-snug break-words">Detail Usulan</h3>
+          <h3 id="modalAlamat" class="text-sm sm:text-base font-semibold break-words"></h3>
         </div>
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <!-- Tombol Edit & Simpan khusus Admin di header modal -->
-          <button id="modalEditToggleBtn" class="icon-btn hidden" title="Aktifkan mode edit" aria-label="Edit data">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="modalEditBtn" type="button" class="icon-btn hidden" title="Edit data" aria-label="Edit data">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20h9"></path>
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
             </svg>
           </button>
-          <button id="modalHeaderSaveBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition whitespace-nowrap" style="background-color: var(--c-progress);">Simpan</button>
-          <button id="modalHeaderCancelBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap" style="background-color: var(--card); color: var(--text); border: 1px solid var(--border);">Batal</button>
-          <button id="closeModalBtn" class="icon-btn shrink-0" aria-label="Tutup detail">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button id="modalSaveBtn" type="button" class="hidden px-3 h-[34px] rounded-lg text-xs font-semibold text-white" style="background-color: #2563eb;">Simpan</button>
+          <button id="modalCancelBtn" type="button" class="hidden px-2.5 h-[34px] rounded-lg text-xs font-medium border" style="border-color: var(--border-strong); color: var(--text-muted);">Batal</button>
+          <button id="modalCloseBtn" type="button" class="icon-btn" title="Tutup" aria-label="Tutup">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
           </button>
         </div>
       </div>
-
-      <!-- Modal Body -->
-      <div id="modalBody" class="modal-body px-4 sm:px-6 py-4 overflow-y-auto space-y-4 text-sm"></div>
+      <div id="modalBody" class="px-4 sm:px-6 py-4 overflow-y-auto space-y-3 text-xs sm:text-sm"></div>
     </div>
   </div>
 
-  <!-- ============================
-       ADMIN LOGIN MODAL
-       ============================ -->
-  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="modal-panel w-full max-w-sm p-4 sm:p-6 mx-auto">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="loginModalTitle" class="text-base font-semibold">Login Admin</h3>
-        <button id="closeLoginBtn" class="icon-btn" aria-label="Tutup login">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Modal Login Admin -->
+  <div id="loginModal" class="modal-backdrop px-3 sm:px-6 py-4">
+    <div class="notion-card w-full max-w-sm overflow-hidden">
+      <div class="flex items-center justify-between px-4 sm:px-5 py-3 border-b" style="border-color: var(--border);">
+        <h3 class="text-sm font-semibold">Akses Admin</h3>
+        <button id="loginCloseBtn" type="button" class="icon-btn !w-7 !h-7" aria-label="Tutup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
-
-      <!-- Form Login Admin -->
-      <div id="loginFormArea" class="space-y-3">
-        <p class="text-xs" style="color: var(--text-muted);">Masukkan email yang terdaftar di sheet <strong>DD kolom N</strong> untuk mengedit <strong>PPJU</strong>, <strong>Tanggal Mulai</strong>, dan <strong>Tanggal Selesai</strong>.</p>
-        <div>
-          <label for="adminEmailInput" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Email Admin</label>
-          <input id="adminEmailInput" type="email" class="notion-input w-full px-3 py-2 text-sm" placeholder="nama@email.com" />
+      <div class="px-4 sm:px-5 py-4 space-y-3">
+        <div id="loginFormWrap" class="space-y-3">
+          <div>
+            <label for="adminEmailInput" class="block text-[11px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Email Admin</label>
+            <input id="adminEmailInput" type="email" class="notion-input w-full px-3 py-2 text-xs sm:text-sm" placeholder="nama@email.com" />
+          </div>
+          <div>
+            <label for="adminPinInput" class="block text-[11px] font-semibold uppercase mb-1" style="color: var(--text-muted);">PIN</label>
+            <input id="adminPinInput" type="password" class="notion-input w-full px-3 py-2 text-xs sm:text-sm" placeholder="Masukkan PIN" />
+          </div>
+          <p id="loginErrorMsg" class="hidden text-xs" style="color: var(--c-ditolak);"></p>
+          <button id="loginSubmitBtn" type="button" class="w-full py-2 rounded-lg text-xs sm:text-sm font-semibold text-white" style="background-color: #2563eb;">Masuk sebagai Admin</button>
         </div>
-        <div>
-          <label for="adminPinInput" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">PIN Akses</label>
-          <input id="adminPinInput" type="password" class="notion-input w-full px-3 py-2 text-sm" placeholder="••••••" />
+        <div id="logoutWrap" class="hidden space-y-3">
+          <p class="text-xs" style="color: var(--text-muted);">Login aktif sebagai:<br><strong id="activeAdminEmail" class="text-sm" style="color: var(--text);"></strong></p>
+          <button id="logoutBtn" type="button" class="w-full py-2 rounded-lg text-xs sm:text-sm font-semibold border" style="border-color: rgba(184,96,96,0.6); color: #e07b7b; background-color: rgba(184,96,96,0.12);">Logout</button>
         </div>
-        <div id="loginErrorMsg" class="text-xs text-red-400 hidden"></div>
-        <button id="submitLoginBtn" type="button" class="w-full py-2 rounded-lg text-sm font-semibold text-white transition" style="background-color: var(--c-selesai);">Masuk</button>
-      </div>
-
-      <!-- Info Admin Aktif -->
-      <div id="loggedInArea" class="hidden space-y-3">
-        <div class="p-3 rounded-lg text-xs" style="background-color: var(--card); border: 1px solid var(--border);">
-          Login sebagai Admin: <strong id="loggedInEmail"></strong>
-        </div>
-        <button id="logoutAdminBtn" type="button" class="w-full py-2 rounded-lg text-sm font-semibold transition" style="background-color: var(--b-ditolak-bg); color: var(--b-ditolak-text);">Keluar (Kembali ke Viewer)</button>
       </div>
     </div>
   </div>
 
+  <div id="toast" class="toast"></div>
+  <div id="progressTooltip" class="progress-tooltip"></div>
+
   <script>
-    /* ================================================================
-       KONFIGURASI KONEKSI LIVE GOOGLE SHEETS
-       ================================================================ */
     const CONFIG = {
-      SPREADSHEET_ID: '1irxArQKutqdGhCkrmNtl5vLJG6PSX1keZI9jbNfsrRs',
-      SHEET_NAME: 'emonev',
-      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxbz24fWquJprHHsrCycEDm3uYDBjomSGEJwOXxD6a8JtZrL-s5J3mHLTHpNK368zuR/exec'
+      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxbz24fWquJprHHsrCycEDm3uYDBjomSGEJwOXxD6a8JtZrL-s5J3mHLTHpNK368zuR/exec',
+      SESSION_KEY: 'asmas_admin_session_v1',
+      THEME_KEY: 'asmas_theme_v1'
     };
 
-    /* ================================================================
-       STATE APLIKASI
-       ================================================================ */
+    const SUBTABS = [
+      { key: 'belum_input', label: 'Belum Input', color: '#8da64c', bg: 'rgba(141, 166, 76, 0.16)' },
+      { key: 'sudah_input', label: 'Sudah Input', color: '#3b9c6e', bg: 'rgba(59, 156, 110, 0.16)' },
+      { key: 'selesai', label: 'Selesai', color: '#529e72', bg: 'rgba(82, 158, 114, 0.16)' },
+      { key: 'berjalan', label: 'Berjalan', color: '#527da5', bg: 'rgba(82, 125, 165, 0.16)' },
+      { key: 'menunggu', label: 'Menunggu', color: '#c4914a', bg: 'rgba(196, 145, 74, 0.16)' },
+      { key: 'ditolak', label: 'Ditolak', color: '#b86060', bg: 'rgba(184, 96, 96, 0.16)' },
+      { key: 'incomplete', label: 'Data Tidak Lengkap', color: '#8a8a8a', bg: 'rgba(138, 138, 138, 0.16)' }
+    ];
+
     const state = {
       rawData: [],
-      filteredData: [],
-      ppjuOptions: ['Pemel', 'Slamet', 'Karso', 'Hendra', 'Budi'],
-      jenisPekerjaanOptions: ['Perbaikan', 'Pembangunan', 'Rehabilitasi', 'Pengurasan'],
-      activeTab: 'ringkasan',
-      activeSubTabs: new Set(['belum_input']),
-      searchQuery: '',
+      ppjuOptions: [],
+      jenisPekerjaanOptions: [],
       filters: {
         sumber: 'ALL',
         tahun: 'ALL',
-        kelurahan: 'ALL'
+        kelurahan: 'ALL',
+        rt: new Set(),
+        rw: new Set(),
+        search: ''
       },
-      dataSource: 'live',
-      lastSync: null,
-      syncLabel: 'Update terakhir',
-      admin: null // { email, token } jika sudah login
+      activeSubTabs: new Set(),
+      activeTab: 'ringkasan',
+      admin: { loggedIn: false, email: '', token: '' },
+      activeItem: null,
+      isEditing: false,
+      editDraft: { jenis: [], ppju: [], start: '', end: '', note: '' }
     };
 
-    const ADMIN_SESSION_KEY = 'asmas_admin_session_v1';
+    function cleanStr(v) {
+      return v === null || v === undefined ? '' : String(v).trim();
+    }
 
-    function saveAdminSession(email, token, ttlSeconds = 60 * 60 * 24 * 7) {
-      try {
-        localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
-          email,
-          token,
-          exp: Date.now() + ttlSeconds * 1000
-        }));
-      } catch (_) {}
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function showProgressTooltip(text, clientX, clientY) {
+      const tip = document.getElementById('progressTooltip');
+      if (!tip) return;
+      tip.textContent = text;
+      const clampedX = Math.max(70, Math.min(window.innerWidth - 70, clientX));
+      const clampedY = Math.max(36, clientY - 8);
+      tip.style.left = `${clampedX}px`;
+      tip.style.top = `${clampedY}px`;
+      tip.classList.add('show');
+      clearTimeout(showProgressTooltip._timer);
+      showProgressTooltip._timer = setTimeout(() => tip.classList.remove('show'), 2200);
+    }
+
+    function hideProgressTooltip() {
+      const tip = document.getElementById('progressTooltip');
+      if (tip) tip.classList.remove('show');
+    }
+
+    function bindSegmentTooltips(container) {
+      if (!container) return;
+      container.querySelectorAll('.seg-item').forEach(el => {
+        const label = el.dataset.tip || '';
+        if (!label) return;
+        el.addEventListener('mouseenter', e => showProgressTooltip(label, e.clientX, e.clientY));
+        el.addEventListener('mousemove', e => showProgressTooltip(label, e.clientX, e.clientY));
+        el.addEventListener('mouseleave', hideProgressTooltip);
+        el.addEventListener('touchstart', e => {
+          const t = e.touches && e.touches[0];
+          if (t) showProgressTooltip(label, t.clientX, t.clientY);
+        }, { passive: true });
+        el.addEventListener('click', e => {
+          const r = el.getBoundingClientRect();
+          showProgressTooltip(label, r.left + r.width / 2, r.top);
+          e.stopPropagation();
+        });
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const sun = document.getElementById('sunIcon');
+      const moon = document.getElementById('moonIcon');
+      if (sun && moon) {
+        if (theme === 'dark') {
+          sun.classList.remove('hidden');
+          moon.classList.add('hidden');
+        } else {
+          sun.classList.add('hidden');
+          moon.classList.remove('hidden');
+        }
+      }
+      localStorage.setItem(CONFIG.THEME_KEY, theme);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(CONFIG.THEME_KEY);
+      applyTheme(saved === 'light' ? 'light' : 'dark');
+    }
+
+    function saveAdminSession(email, token) {
+      localStorage.setItem(CONFIG.SESSION_KEY, JSON.stringify({
+        email,
+        token,
+        exp: Date.now() + 7 * 24 * 60 * 60 * 1000
+      }));
     }
 
     function loadAdminSession() {
       try {
-        const raw = localStorage.getItem(ADMIN_SESSION_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.email || !parsed.token || (parsed.exp && Date.now() > parsed.exp)) {
-          localStorage.removeItem(ADMIN_SESSION_KEY);
+        const raw = JSON.parse(localStorage.getItem(CONFIG.SESSION_KEY) || 'null');
+        if (!raw || !raw.token || (raw.exp && Date.now() > raw.exp)) {
+          localStorage.removeItem(CONFIG.SESSION_KEY);
           return null;
         }
-        return { email: parsed.email, token: parsed.token };
+        return raw;
       } catch (_) {
         return null;
       }
     }
 
     function clearAdminSession() {
-      try {
-        localStorage.removeItem(ADMIN_SESSION_KEY);
-      } catch (_) {}
+      localStorage.removeItem(CONFIG.SESSION_KEY);
     }
 
-    /* ================================================================
-       UTILITAS PEMROSESAN DATA & FORMAT
-       ================================================================ */
-    function cleanStr(val) {
-      return (val === null || val === undefined) ? '' : String(val).trim();
-    }
+    function updateAuthUI() {
+      const badge = document.getElementById('roleBadge');
+      const authBtn = document.getElementById('authToggleBtn');
+      const formWrap = document.getElementById('loginFormWrap');
+      const logoutWrap = document.getElementById('logoutWrap');
+      const activeEmailEl = document.getElementById('activeAdminEmail');
 
-    function normalizeBool(val) {
-      const s = cleanStr(val).toUpperCase();
-      return s === 'TRUE' || s === 'YES' || s === 'YA' || s === '1' || s === 'DONE' || s === 'SUDAH';
-    }
-
-    function normalizeKelurahan(val) {
-      const s = cleanStr(val);
-      if (!s || s === '-') return 'Tidak Tahu';
-      const lower = s.toLowerCase();
-      if (lower.includes('barat')) return 'CP Barat';
-      if (lower.includes('timur')) return 'CP Timur';
-      if (lower.includes('rawasari')) return 'Rawasari';
-      return s;
-    }
-
-    function normalizeSumber(val) {
-      const s = cleanStr(val).toUpperCase();
-      if (!s || s === '-') return 'LAINNYA';
-      if (s.includes('MUSREN')) return 'MUSRENBANG';
-      if (s.includes('RESES')) return 'RESES';
-      if (s.includes('USLA')) return 'USLA';
-      return s;
-    }
-
-    function classifyStatus(rawStatus) {
-      const s = cleanStr(rawStatus).toLowerCase();
-      if (!s || s === '-') return 'belum';
-      if (s.includes('belum')) return 'belum';
-      if (s.includes('tolak') || s.includes('batal') || s.includes('tidak dapat') || s.includes('cancel')) return 'ditolak';
-      if (s.includes('selesai') || s.includes('done') || s.includes('rampung')) return 'selesai';
-      if (s.includes('progress') || s.includes('progres') || s.includes('jalan')) return 'progress';
-      return 'belum';
-    }
-
-    function formatShortDate(val) {
-      const s = cleanStr(val);
-      if (!s || s === '-') return '-';
-      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (m) {
-        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
-        const day = Number(m[1]);
-        const monthIdx = Number(m[2]) - 1;
-        const yearShort = m[3].slice(-2);
-        if (monthIdx >= 0 && monthIdx < 12) {
-          return `${day} ${months[monthIdx]} ${yearShort}`;
-        }
-      }
-      return s;
-    }
-
-    function toInputDateValue(val) {
-      const s = cleanStr(val);
-      if (!s || s === '-') return '';
-      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (iso) return s;
-      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (dmy) {
-        return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
-      }
-      return '';
-    }
-
-    function fromInputDateValue(val) {
-      const s = cleanStr(val);
-      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
-      return s;
-    }
-
-    let toastTimer = null;
-    function showToast(msg, isError = false) {
-      const el = document.getElementById('toastNotif');
-      if (!el) return;
-      el.textContent = msg;
-      el.style.borderColor = isError ? 'var(--c-ditolak)' : 'var(--c-selesai)';
-      el.style.color = isError ? 'var(--b-ditolak-text)' : 'var(--text)';
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('show');
-      }, 3000);
-    }
-
-    function statusMeta(cat, rawStatus) {
-      if (cat === 'selesai') return { label: 'Selesai', cls: 'badge-selesai', color: 'var(--c-selesai)' };
-      if (cat === 'progress') return { label: 'Berjalan', cls: 'badge-progress', color: 'var(--c-progress)' };
-      if (cat === 'ditolak') return { label: 'Ditolak', cls: 'badge-ditolak', color: 'var(--c-ditolak)' };
-      if (!cleanStr(rawStatus) || cleanStr(rawStatus) === '-') {
-        return { label: 'Data Tidak Lengkap', cls: 'badge-kosong', color: 'var(--c-kosong)' };
-      }
-      return { label: 'Belum Dikerjakan', cls: 'badge-belum', color: 'var(--c-belum)' };
-    }
-
-    function isIncompleteRecord(row) {
-      return (
-        !row.kelurahan || row.kelurahan === 'Tidak Tahu' ||
-        !row.alamat || row.alamat === '-' ||
-        !row.statusRaw || row.statusRaw === '-' ||
-        !row.tahun || row.tahun === '-'
-      );
-    }
-
-    function formatPercent(value) {
-      return value.toFixed(1).replace('.', ',') + '%';
-    }
-
-    function formatSmartSyncTime(date) {
-      const now = new Date();
-      const sameYear = date.getFullYear() === now.getFullYear();
-      const sameMonth = sameYear && date.getMonth() === now.getMonth();
-      const sameDay = sameMonth && date.getDate() === now.getDate();
-
-      const timeStr = date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      if (sameDay) return timeStr;
-      if (sameYear) {
-        const dayMonth = date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
-        return `${dayMonth}, ${timeStr}`;
-      }
-      const fullDate = date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-      return `${fullDate}, ${timeStr}`;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    /* ================================================================
-       CSV PARSER
-       ================================================================ */
-    function parseCSV(text) {
-      const rows = [];
-      let row = [];
-      let cell = '';
-      let inQuotes = false;
-
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-
-        if (inQuotes) {
-          if (ch === '"' && next === '"') {
-            cell += '"';
-            i++;
-          } else if (ch === '"') {
-            inQuotes = false;
-          } else {
-            cell += ch;
-          }
-        } else {
-          if (ch === '"') {
-            inQuotes = true;
-          } else if (ch === ',') {
-            row.push(cell);
-            cell = '';
-          } else if (ch === '\r' && next === '\n') {
-            row.push(cell);
-            rows.push(row);
-            row = [];
-            cell = '';
-            i++;
-          } else if (ch === '\n' || ch === '\r') {
-            row.push(cell);
-            rows.push(row);
-            row = [];
-            cell = '';
-          } else {
-            cell += ch;
-          }
-        }
-      }
-      if (cell.length > 0 || row.length > 0) {
-        row.push(cell);
-        rows.push(row);
-      }
-      return rows;
-    }
-
-    function mapSheetRows(rows) {
-      const result = [];
-      for (let i = 4; i < rows.length; i++) {
-        const r = rows[i];
-        if (!r || r.length === 0) continue;
-
-        const id = cleanStr(r[0]);
-        const kode = cleanStr(r[4]);
-        const alamat = cleanStr(r[9]);
-        if (!id && !kode && !alamat) continue;
-
-        const statusRaw = cleanStr(r[17]);
-        const statusCat = classifyStatus(statusRaw);
-        const tahun = cleanStr(r[3]) || '-';
-
-        result.push({
-          rowIndex: i + 1,
-          id,
-          inputEmonev: normalizeBool(r[2]),
-          tahun,
-          kode: kode || '-',
-          tindakLanjut: cleanStr(r[5]),
-          kelurahan: normalizeKelurahan(r[6]),
-          rt: cleanStr(r[7]),
-          rw: cleanStr(r[8]),
-          alamat: alamat || '-',
-          p: cleanStr(r[10]),
-          l: cleanStr(r[11]),
-          t: cleanStr(r[12]),
-          jenisSaluran: cleanStr(r[13]),
-          jenisPekerjaan: cleanStr(r[14]),
-          start: cleanStr(r[15]),
-          end: cleanStr(r[16]),
-          statusRaw,
-          statusCat,
-          days: cleanStr(r[18]),
-          ppju: cleanStr(r[19]) || '-',
-          fraksi: cleanStr(r[20]),
-          anggotaDewan: cleanStr(r[21]),
-          permasalahan: cleanStr(r[22]),
-          permintaan: cleanStr(r[23]),
-          note: cleanStr(r[24]),
-          sumber: normalizeSumber(r[25])
-        });
-      }
-      return result;
-    }
-
-    /* ================================================================
-       DATASET CADANGAN
-       ================================================================ */
-    function generateFallbackData() {
-      const data = [];
-      const ppjuList = ['Pemel', 'Slamet', 'Karso', 'Hendra', 'Budi'];
-      const jalanBarat = [
-        'Jl. Cempaka Putih Barat 3',
-        'Jl. Cempaka Putih Barat 2B',
-        'Jl. Cempaka Putih Barat 2G',
-        'Jl. Cempaka Putih Barat 5',
-        'Jl. Cempaka Putih Barat XIV C',
-        'Jl. Mardani Raya Gang X',
-        'Jl. Percetakan Negara II'
-      ];
-      const jalanTimur = [
-        'Jl. Cempaka Putih Timur XVII',
-        'Jl. Cempaka Putih Timur IX',
-        'Jl. Cempaka Putih Raya No. 12',
-        'Jl. Letjen Suprapto Gang II'
-      ];
-      const jalanRawasari = [
-        'Jl. Rawasari Selatan',
-        'Jl. Rawasari Barat',
-        'Jl. Rawasari Timur',
-        'Jl. Percetakan Negara VI'
-      ];
-
-      const statuses = [
-        ...Array(210).fill({ cat: 'selesai', raw: 'Selesai' }),
-        ...Array(6).fill({ cat: 'progress', raw: 'Berjalan' }),
-        ...Array(80).fill({ cat: 'belum', raw: 'Belum Dikerjakan' }),
-        ...Array(36).fill({ cat: 'ditolak', raw: 'Ditolak' })
-      ];
-
-      const kelurahanPool = [
-        ...Array(153).fill('CP Barat'),
-        ...Array(79).fill('CP Timur'),
-        ...Array(98).fill('Rawasari'),
-        ...Array(2).fill('Tidak Tahu')
-      ];
-
-      const sumberPool = [
-        ...Array(235).fill('MUSRENBANG'),
-        ...Array(79).fill('RESES'),
-        ...Array(18).fill('USLA')
-      ];
-
-      const tahunPool = ['2022', '2023', '2024', '2025', '2026'];
-
-      for (let i = 0; i < 332; i++) {
-        const st = statuses[i];
-        const kel = kelurahanPool[(i * 7) % kelurahanPool.length];
-        const sumber = sumberPool[(i * 11) % sumberPool.length];
-        const tahun = tahunPool[(i * 3) % tahunPool.length];
-        const ppju = ppjuList[i % ppjuList.length];
-        const rw = String((i % 12) + 1);
-        const rt = String(((i * 3) % 10) + 1).padStart(3, '0');
-
-        let alamat = '-';
-        if (kel === 'CP Barat') alamat = jalanBarat[i % jalanBarat.length];
-        else if (kel === 'CP Timur') alamat = jalanTimur[i % jalanTimur.length];
-        else if (kel === 'Rawasari') alamat = jalanRawasari[i % jalanRawasari.length];
-
-        const doneInput = st.cat === 'selesai' && i < 88;
-        const m = String((i % 12) + 1).padStart(2, '0');
-        const dStart = String(((i * 2) % 20) + 1).padStart(2, '0');
-        const dEnd = String(((i * 2) % 20) + 8).padStart(2, '0');
-
-        const startDate = (st.cat === 'selesai' || st.cat === 'progress') ? `${dStart}/${m}/${tahun}` : '';
-        const endDate = st.cat === 'selesai' ? `${dEnd}/${m}/${tahun}` : '';
-
-        data.push({
-          id: String(i + 1),
-          inputEmonev: doneInput,
-          tahun: kel === 'Tidak Tahu' ? '-' : tahun,
-          kode: `JP${tahun.slice(-2) || '25'}${String(107900 + i)}`,
-          tindakLanjut: st.cat === 'selesai' ? 'Sudah ditindaklanjuti' : '',
-          kelurahan: kel,
-          rt,
-          rw: kel === 'Tidak Tahu' ? '' : rw,
-          alamat,
-          p: `${15 + (i % 60)} m`,
-          l: '80 cm',
-          t: '100 cm',
-          jenisSaluran: i % 2 === 0 ? 'Saluran Tertutup (U-Ditch)' : 'Saluran Terbuka',
-          jenisPekerjaan: i % 3 === 0 ? 'Rehabilitasi Saluran' : 'Pembangunan Saluran',
-          start: startDate,
-          end: endDate,
-          statusRaw: kel === 'Tidak Tahu' ? '' : st.raw,
-          statusCat: st.cat,
-          days: st.cat === 'selesai' ? '7' : '',
-          ppju: kel === 'Tidak Tahu' ? '-' : ppju,
-          fraksi: sumber === 'RESES' ? 'Fraksi Contoh' : '-',
-          anggotaDewan: sumber === 'RESES' ? 'Anggota Dewan' : '-',
-          permasalahan: 'Saluran mengalami sedimentasi dan perlu perbaikan struktur.',
-          permintaan: 'Perbaikan dan pengurasan saluran lingkungan.',
-          note: st.cat === 'ditolak' ? 'Lokasi berada di lahan privat / kewenangan instansi lain.' : '-',
-          sumber
-        });
-      }
-      return data;
-    }
-
-    /* ================================================================
-       FETCH DATA LIVE DARI GOOGLE SHEETS
-       ================================================================ */
-    async function loadData() {
-      const refreshIcon = document.getElementById('refreshIcon');
-      refreshIcon.classList.add('spin');
-      setStatusIndicator('loading', 'Menyinkronkan data dari sheet emonev...');
-
-      try {
-        if (CONFIG.APPS_SCRIPT_URL) {
-          const res = await fetch(CONFIG.APPS_SCRIPT_URL, { cache: 'no-store' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const json = await res.json();
-          if (Array.isArray(json)) {
-            state.rawData = json;
-            state.dataSource = 'live';
-          } else if (json && json.error) {
-            throw new Error('Server: ' + json.error);
-          } else if (json && Array.isArray(json.data)) {
-            if (json.data.length === 0) {
-              throw new Error('Sheet emonev mengembalikan 0 baris data (cek mulai baris 5)');
-            }
-            state.rawData = json.data;
-            state.dataSource = 'live';
-            if (Array.isArray(json.ppjuOptions) && json.ppjuOptions.length > 0) {
-              state.ppjuOptions = json.ppjuOptions;
-            }
-            if (Array.isArray(json.jenisPekerjaanOptions) && json.jenisPekerjaanOptions.length > 0) {
-              state.jenisPekerjaanOptions = json.jenisPekerjaanOptions;
-            }
-            if (json.lastModified) {
-              state.lastSync = new Date(json.lastModified);
-              state.syncLabel = 'Update terakhir';
-            }
-          } else {
-            throw new Error('Format JSON tidak sesuai');
-          }
-        } else {
-          const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CONFIG.SHEET_NAME)}`;
-          const res = await fetch(url, { cache: 'no-store' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-
-          const lastModHeader = res.headers.get('last-modified');
-          if (lastModHeader) {
-            const parsedDate = new Date(lastModHeader);
-            if (!isNaN(parsedDate.getTime())) {
-              state.lastSync = parsedDate;
-              state.syncLabel = 'Update terakhir';
-            }
-          }
-
-          const csvText = await res.text();
-          const rows = parseCSV(csvText);
-          const mapped = mapSheetRows(rows);
-          if (mapped.length === 0) throw new Error('Baris data kosong');
-          state.rawData = mapped;
-          state.dataSource = 'live';
-        }
-
-        if (!state.lastSync) {
-          state.lastSync = new Date();
-          state.syncLabel = 'Disinkronkan';
-        }
-        setStatusIndicator('live', 'Live · Terhubung ke sheet emonev', `· ${state.syncLabel} ${formatSmartSyncTime(state.lastSync)}`);
-      } catch (err) {
-        console.warn('Koneksi live gagal, menggunakan dataset cadangan:', err);
-        state.rawData = generateFallbackData();
-        state.dataSource = 'fallback';
-        state.lastSync = new Date();
-        setStatusIndicator(
-          'fallback',
-          `Data Cadangan · ${err.message || 'Sheet emonev belum dapat diakses langsung'}`
-        );
-      } finally {
-        refreshIcon.classList.remove('spin');
-        populateFilterOptions();
-        applyFiltersAndRender();
-      }
-    }
-
-    function setStatusIndicator(mode, text, timeStr = '') {
-      const dot = document.getElementById('statusDot');
-      const statusText = document.getElementById('statusText');
-      const syncTime = document.getElementById('syncTime');
-
-      dot.className = 'inline-block w-2 h-2 rounded-full';
-      if (mode === 'live') {
-        dot.style.backgroundColor = '#689f7c';
-      } else if (mode === 'loading') {
-        dot.style.backgroundColor = '#5b92c2';
+      if (state.admin.loggedIn) {
+        badge.textContent = 'Admin';
+        badge.style.color = '#529e72';
+        badge.style.borderColor = 'rgba(82, 158, 114, 0.5)';
+        authBtn.style.borderColor = 'rgba(82, 158, 114, 0.5)';
+        authBtn.style.color = '#529e72';
+        formWrap.classList.add('hidden');
+        logoutWrap.classList.remove('hidden');
+        activeEmailEl.textContent = state.admin.email;
       } else {
-        dot.style.backgroundColor = '#d4a359';
+        badge.textContent = 'Viewer';
+        badge.style.color = 'var(--text-muted)';
+        badge.style.borderColor = 'var(--border-strong)';
+        authBtn.style.borderColor = 'var(--border-strong)';
+        authBtn.style.color = 'var(--text-muted)';
+        formWrap.classList.remove('hidden');
+        logoutWrap.classList.add('hidden');
       }
-      statusText.textContent = text;
-      syncTime.textContent = timeStr;
+      if (state.activeItem) renderModalContent();
     }
 
-    /* ================================================================
-       POPULATE FILTER DROPDOWNS
-       ================================================================ */
+    function getStatusBucket(d) {
+      const cat = cleanStr(d.statusCat).toLowerCase();
+      if (cat === 'selesai') return 'selesai';
+      if (cat === 'progress' || cat === 'berjalan') return 'berjalan';
+      if (cat === 'ditolak') return 'ditolak';
+      return 'menunggu';
+    }
+
+    function matchSubTab(d, key) {
+      const b = getStatusBucket(d);
+      const checked = Boolean(d.inputEmonev);
+      if (key === 'sudah_input') return checked;
+      if (key === 'belum_input') return b === 'selesai' && !checked;
+      if (key === 'incomplete') {
+        return !cleanStr(d.kelurahan) || d.kelurahan === 'Tidak Tahu' || !cleanStr(d.alamat) || d.alamat === '-';
+      }
+      return b === key;
+    }
+
+    function sortNum(a, b) {
+      const na = parseInt(a, 10);
+      const nb = parseInt(b, 10);
+      if (!isNaN(na) && !isNaN(nb)) return na - nb;
+      return a.localeCompare(b);
+    }
+
+    // Normalisasi angka RT/RW agar "01", "1" cocok sebagai angka eksak "1" (bukan "13")
+    function extractExactNumbers(val) {
+      const matches = cleanStr(val).match(/\d+/g);
+      if (!matches) return [];
+      return matches.map(m => String(parseInt(m, 10)));
+    }
+
+    function matchesMultiNumFilter(fieldVal, selectedSet) {
+      if (selectedSet.size === 0) return true;
+      const nums = extractExactNumbers(fieldVal);
+      return nums.some(n => selectedSet.has(n));
+    }
+
+    function syncPlaceholderState() {
+      const map = [
+        ['filterSumber', state.filters.sumber === 'ALL'],
+        ['filterTahun', state.filters.tahun === 'ALL'],
+        ['filterKelurahan', state.filters.kelurahan === 'ALL']
+      ];
+      map.forEach(([id, isEmpty]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('is-placeholder', isEmpty);
+      });
+    }
+
     function populateFilterOptions() {
       const sumberSelect = document.getElementById('filterSumber');
       const tahunSelect = document.getElementById('filterTahun');
       const kelSelect = document.getElementById('filterKelurahan');
 
-      const sumbers = ['MUSRENBANG', 'RESES', 'USLA'];
-      const extraSumbers = [...new Set(state.rawData.map(d => d.sumber))].filter(s => !sumbers.includes(s) && s !== 'LAINNYA');
-      const allSumbers = [...sumbers, ...extraSumbers];
+      const sumbers = [...new Set(state.rawData.map(d => cleanStr(d.sumber)).filter(Boolean))].sort();
+      sumberSelect.innerHTML = `<option value="ALL">Sumber</option>` +
+        sumbers.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      sumberSelect.value = sumbers.includes(state.filters.sumber) ? state.filters.sumber : 'ALL';
+      if (sumberSelect.value === 'ALL') state.filters.sumber = 'ALL';
 
-      const tahuns = [...new Set(state.rawData.map(d => d.tahun).filter(Boolean))].sort((a, b) => {
-        if (a === '-') return 1;
-        if (b === '-') return -1;
-        return a.localeCompare(b);
+      const tahuns = [...new Set(state.rawData.map(d => cleanStr(d.tahun)).filter(v => v && v !== '-'))].sort().reverse();
+      tahunSelect.innerHTML = `<option value="ALL">Tahun</option>` +
+        tahuns.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      tahunSelect.value = tahuns.includes(state.filters.tahun) ? state.filters.tahun : 'ALL';
+      if (tahunSelect.value === 'ALL') state.filters.tahun = 'ALL';
+
+      const kels = [...new Set(state.rawData.map(d => cleanStr(d.kelurahan)).filter(Boolean))].sort();
+      kelSelect.innerHTML = `<option value="ALL">Kelurahan</option>` +
+        kels.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      kelSelect.value = kels.includes(state.filters.kelurahan) ? state.filters.kelurahan : 'ALL';
+      if (kelSelect.value === 'ALL') state.filters.kelurahan = 'ALL';
+
+      syncPlaceholderState();
+    }
+
+    function renderMultiNumDropdown(type, availableNums) {
+      const isRt = type === 'rt';
+      const set = isRt ? state.filters.rt : state.filters.rw;
+      const btn = document.getElementById(isRt ? 'ddRtBtn' : 'ddRwBtn');
+      const labelEl = document.getElementById(isRt ? 'ddRtLabel' : 'ddRwLabel');
+      const menu = document.getElementById(isRt ? 'ddRtMenu' : 'ddRwMenu');
+      const prefix = isRt ? 'RT' : 'RW';
+
+      // Hapus pilihan yang sudah tidak tersedia di data saat ini
+      [...set].forEach(v => { if (!availableNums.includes(v)) set.delete(v); });
+
+      if (set.size === 0) {
+        labelEl.textContent = prefix;
+        btn.classList.add('is-placeholder');
+      } else {
+        const sortedSel = [...set].sort(sortNum);
+        labelEl.textContent = sortedSel.length <= 2
+          ? `${prefix} ${sortedSel.join(',')}`
+          : `${prefix} (${sortedSel.length})`;
+        btn.classList.remove('is-placeholder');
+      }
+
+      if (!availableNums.length) {
+        menu.innerHTML = `<div class="px-2 py-1.5 text-[11px]" style="color:var(--text-muted);">Kosong</div>`;
+        return;
+      }
+
+      menu.innerHTML = availableNums.map(num => {
+        const checked = set.has(num) ? 'checked' : '';
+        return `<label class="multi-dd-item">
+          <input type="checkbox" value="${escapeHtml(num)}" ${checked} />
+          <span>${prefix} ${escapeHtml(num)}</span>
+        </label>`;
+      }).join('');
+
+      menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) set.add(cb.value);
+          else set.delete(cb.value);
+          applyFiltersAndRender();
+        });
       });
+    }
 
-      const baseKels = ['CP Barat', 'CP Timur', 'Rawasari', 'Tidak Tahu'];
-      const extraKels = [...new Set(state.rawData.map(d => d.kelurahan))].filter(k => !baseKels.includes(k));
-      const allKels = [...baseKels, ...extraKels];
-
-      const fillOptions = (selectEl, items, currentVal) => {
-        if (!selectEl) return;
-        selectEl.innerHTML = `<option value="ALL">Semua</option>` +
-          items.map(item => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join('');
-        if (currentVal && (currentVal === 'ALL' || items.includes(currentVal))) {
-          selectEl.value = currentVal;
-        } else {
-          selectEl.value = 'ALL';
-        }
-      };
-
-      fillOptions(sumberSelect, allSumbers, state.filters.sumber);
-      fillOptions(tahunSelect, tahuns, state.filters.tahun);
-      fillOptions(kelSelect, allKels, state.filters.kelurahan);
-
-      state.filters.sumber = sumberSelect.value;
-      state.filters.tahun = tahunSelect.value;
-      state.filters.kelurahan = kelSelect.value;
+    function populateRwRtOptions(baseData) {
+      const rtSet = new Set();
+      const rwSet = new Set();
+      baseData.forEach(d => {
+        extractExactNumbers(d.rt).forEach(n => rtSet.add(n));
+        extractExactNumbers(d.rw).forEach(n => rwSet.add(n));
+      });
+      renderMultiNumDropdown('rt', [...rtSet].sort(sortNum));
+      renderMultiNumDropdown('rw', [...rwSet].sort(sortNum));
     }
 
     function updateResetFilterButtonUI() {
       const btn = document.getElementById('resetFilterBtn');
-      if (!btn) return;
-      const hasActive =
-        state.filters.sumber !== 'ALL' ||
-        state.filters.tahun !== 'ALL' ||
-        state.filters.kelurahan !== 'ALL';
-      btn.disabled = !hasActive;
-      btn.classList.toggle('is-active', hasActive);
-      btn.title = hasActive
-        ? 'Reset filter Sumber, Tahun, dan Kelurahan'
-        : 'Tidak ada filter aktif';
+      if (btn) {
+        const hasActive =
+          state.filters.sumber !== 'ALL' ||
+          state.filters.tahun !== 'ALL' ||
+          state.filters.kelurahan !== 'ALL';
+        btn.disabled = !hasActive;
+        btn.classList.toggle('is-active', hasActive);
+        btn.title = hasActive ? 'Reset filter Sumber, Tahun dan Kelurahan' : 'Tidak ada filter aktif';
+      }
+
+      const locBtn = document.getElementById('resetLocationBtn');
+      if (locBtn) {
+        const hasLocActive = state.filters.rt.size > 0 || state.filters.rw.size > 0;
+        locBtn.disabled = !hasLocActive;
+        locBtn.classList.toggle('is-active', hasLocActive);
+        locBtn.title = hasLocActive ? 'Reset filter RT dan RW' : 'Tidak ada filter RT/RW aktif';
+      }
+
+      const detailBtn = document.getElementById('resetDetailFiltersBtn');
+      if (detailBtn) {
+        const hasDetailActive = state.activeSubTabs.size > 0 || state.filters.search.length > 0;
+        detailBtn.disabled = !hasDetailActive;
+        detailBtn.classList.toggle('is-active', hasDetailActive);
+        detailBtn.title = hasDetailActive ? 'Reset filter status & pencarian' : 'Tidak ada filter lanjutan aktif';
+      }
+      syncPlaceholderState();
+    }
+
+    function getGlobalFiltered() {
+      return state.rawData.filter(d => {
+        if (state.filters.sumber !== 'ALL' && cleanStr(d.sumber) !== state.filters.sumber) return false;
+        if (state.filters.tahun !== 'ALL' && cleanStr(d.tahun) !== state.filters.tahun) return false;
+        if (state.filters.kelurahan !== 'ALL' && cleanStr(d.kelurahan) !== state.filters.kelurahan) return false;
+        return true;
+      });
+    }
+
+    function renderSubTabs(globalRows) {
+      const container = document.getElementById('subTabContainer');
+      container.innerHTML = SUBTABS.map(st => {
+        const count = globalRows.filter(d => matchSubTab(d, st.key)).length;
+        const active = state.activeSubTabs.has(st.key) ? 'active' : '';
+        return `<button type="button" class="subtab-chip ${active}" data-key="${st.key}" style="--chip-color:${st.color}; --chip-bg:${st.bg};">
+          <span class="dot" style="background-color:${st.color};"></span>
+          <span>${st.label} (${count})</span>
+        </button>`;
+      }).join('');
+
+      container.querySelectorAll('.subtab-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          if (state.activeSubTabs.has(k)) state.activeSubTabs.delete(k);
+          else state.activeSubTabs.add(k);
+          applyFiltersAndRender();
+        });
+      });
+    }
+
+    function renderRingkasan(rows) {
+      const total = rows.length;
+      const selesai = rows.filter(d => getStatusBucket(d) === 'selesai').length;
+      const berjalan = rows.filter(d => getStatusBucket(d) === 'berjalan').length;
+      const menunggu = rows.filter(d => getStatusBucket(d) === 'menunggu').length;
+      const ditolak = rows.filter(d => getStatusBucket(d) === 'ditolak').length;
+      const sudahInput = rows.filter(d => Boolean(d.inputEmonev)).length;
+      const pctInput = total ? Math.round((sudahInput / total) * 1000) / 10 : 0;
+
+      document.getElementById('summaryHeadline').textContent = `${total} Usulan, Sampai di Mana?`;
+      const pct = v => (total ? (v / total) * 100 : 0);
+      const fmtPct = v => pct(v).toFixed(1).replace('.', ',').replace(/,0$/, '') + '%';
+
+      const headlineBar = document.getElementById('headlineBar');
+      headlineBar.innerHTML = `
+        <div class="seg-item" style="width:${pct(selesai)}%; background-color: var(--c-selesai);" data-tip="Selesai ${fmtPct(selesai)} (${selesai})"></div>
+        <div class="seg-item" style="width:${pct(berjalan)}%; background-color: var(--c-progress);" data-tip="Berjalan ${fmtPct(berjalan)} (${berjalan})"></div>
+        <div class="seg-item" style="width:${pct(menunggu)}%; background-color: var(--c-belum);" data-tip="Menunggu ${fmtPct(menunggu)} (${menunggu})"></div>
+        <div class="seg-item" style="width:${pct(ditolak)}%; background-color: var(--c-ditolak);" data-tip="Ditolak ${fmtPct(ditolak)} (${ditolak})"></div>
+      `;
+      bindSegmentTooltips(headlineBar);
+
+      const kpis = [
+        { key: 'selesai', label: 'Selesai', val: selesai, color: 'var(--c-selesai)', bg: 'rgba(82, 158, 114, 0.12)', bd: 'rgba(82, 158, 114, 0.32)' },
+        { key: 'berjalan', label: 'Berjalan', val: berjalan, color: 'var(--c-progress)', bg: 'rgba(82, 125, 165, 0.12)', bd: 'rgba(82, 125, 165, 0.32)' },
+        { key: 'menunggu', label: 'Menunggu', val: menunggu, color: 'var(--c-belum)', bg: 'rgba(196, 145, 74, 0.12)', bd: 'rgba(196, 145, 74, 0.32)' },
+        { key: 'ditolak', label: 'Ditolak', val: ditolak, color: 'var(--c-ditolak)', bg: 'rgba(184, 96, 96, 0.12)', bd: 'rgba(184, 96, 96, 0.32)' }
+      ];
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <div class="kpi-card" data-key="${k.key}" style="background-color:${k.bg}; border-color:${k.bd};">
+          <div class="flex items-baseline justify-between gap-1.5">
+            <div class="text-2xl sm:text-3xl font-bold">${k.val}</div>
+            <span class="text-sm sm:text-base font-bold" style="color:${k.color};">${fmtPct(k.val)}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium mt-0.5" style="color: var(--text-muted);">${k.label}</div>
+          <div class="flex items-center justify-between gap-2 mt-3">
+            <div class="w-8 h-1 rounded-full" style="background-color:${k.color};"></div>
+            <span class="text-xs font-bold" style="color:${k.color};">Lihat Data →</span>
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('#kpiGrid .kpi-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.activeSubTabs = new Set([card.dataset.key]);
+          switchTab('detail');
+        });
+      });
+
+      document.getElementById('emonevPctLabel').textContent = `${pctInput.toString().replace('.', ',')}%`;
+      const fill = document.getElementById('emonevBarFill');
+      fill.style.width = `${pctInput}%`;
+      fill.style.background = pctInput >= 75
+        ? 'var(--c-sudah-input)'
+        : pctInput >= 40
+          ? 'linear-gradient(90deg, var(--c-ditolak), var(--c-belum))'
+          : 'var(--c-ditolak)';
+      document.getElementById('emonevSubLabel').textContent = `${sudahInput} sudah diinput, ${total - sudahInput} belum.`;
+
+      const renderGroup = (bodyId, getter) => {
+        const map = new Map();
+        rows.forEach(d => {
+          const k = getter(d);
+          if (!map.has(k)) map.set(k, { total: 0, s: 0, b: 0, m: 0, t: 0 });
+          const g = map.get(k);
+          g.total++;
+          const st = getStatusBucket(d);
+          if (st === 'selesai') g.s++;
+          else if (st === 'berjalan') g.b++;
+          else if (st === 'ditolak') g.t++;
+          else g.m++;
+        });
+        const gFmt = (v, tot) => (tot ? ((v / tot) * 100).toFixed(1).replace('.', ',').replace(/,0$/, '') : '0') + '%';
+        const tbody = document.getElementById(bodyId);
+        tbody.innerHTML = [...map.entries()].map(([name, g]) => {
+          const sPct = g.total ? ((g.s / g.total) * 100).toFixed(1).replace('.', ',') : '0,0';
+          return `<tr style="border-bottom: 1px solid var(--border);">
+            <td class="py-2.5 pr-2 font-medium whitespace-nowrap">${escapeHtml(name)}</td>
+            <td class="py-2.5 px-2 w-full">
+              <div class="seg-bar h-1.5">
+                <div class="seg-item" style="width:${(g.s / g.total) * 100}%; background-color: var(--c-selesai);" data-tip="Selesai ${gFmt(g.s, g.total)} (${g.s})"></div>
+                <div class="seg-item" style="width:${(g.b / g.total) * 100}%; background-color: var(--c-progress);" data-tip="Berjalan ${gFmt(g.b, g.total)} (${g.b})"></div>
+                <div class="seg-item" style="width:${(g.m / g.total) * 100}%; background-color: var(--c-belum);" data-tip="Menunggu ${gFmt(g.m, g.total)} (${g.m})"></div>
+                <div class="seg-item" style="width:${(g.t / g.total) * 100}%; background-color: var(--c-ditolak);" data-tip="Ditolak ${gFmt(g.t, g.total)} (${g.t})"></div>
+              </div>
+            </td>
+            <td class="py-2.5 pl-2 font-semibold text-right whitespace-nowrap" style="color: var(--c-selesai);">${sPct}%</td>
+          </tr>`;
+        }).join('');
+        bindSegmentTooltips(tbody);
+      };
+      renderGroup('kelurahanTableBody', d => cleanStr(d.kelurahan) || 'Tidak Tahu');
+      renderGroup('sumberTableBody', d => cleanStr(d.sumber) || 'LAINNYA');
+    }
+
+    function renderDetailList(rows) {
+      document.getElementById('tableCountLabel').textContent = `${rows.length} Usulan`;
+      const list = document.getElementById('detailList');
+      if (!rows.length) {
+        list.innerHTML = `<div class="notion-card p-6 text-center text-xs" style="color: var(--text-muted);">Tidak ada usulan yang cocok dengan filter aktif.</div>`;
+        return;
+      }
+
+      list.innerHTML = rows.map((d, idx) => {
+        const b = getStatusBucket(d);
+        const color = b === 'selesai' ? 'var(--c-selesai)' : b === 'berjalan' ? 'var(--c-progress)' : b === 'ditolak' ? 'var(--c-ditolak)' : 'var(--c-belum)';
+        const emText = d.inputEmonev ? 'Sudah Input' : 'Belum Input';
+        const emColor = d.inputEmonev ? '#3b9c6e' : '#8da64c';
+        const rwText = d.rw && d.rw !== '-' ? `RW ${escapeHtml(d.rw)}` : '';
+        const rtText = d.rt && d.rt !== '-' ? `RT ${escapeHtml(d.rt)}` : '';
+        const locMeta = [d.kelurahan, rtText, rwText].filter(Boolean).join(' / ');
+        const dates = (d.start || d.end) ? `${escapeHtml(d.start || '-')} → ${escapeHtml(d.end || '-')}` : '';
+
+        return `<article class="notion-card p-3 sm:p-3.5 cursor-pointer hover:opacity-95 transition" data-idx="${idx}" style="border-left: 3px solid ${color};">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-semibold">${escapeHtml(d.kode || '-')}</span>
+            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap" style="color:${emColor}; background-color: rgba(255,255,255,0.05); border: 1px solid ${emColor}44;">● ${emText}</span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium leading-snug mb-1.5 break-words">${escapeHtml(d.alamat || '-')}</p>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]" style="color: var(--text-muted);">
+            <span>${escapeHtml(d.sumber || '-')} · ${escapeHtml(d.tahun || '-')}</span>
+            ${locMeta ? `<span>${locMeta}</span>` : ''}
+          </div>
+          ${dates ? `<div class="text-[10px] mt-1" style="color: var(--text-muted);">${dates}</div>` : ''}
+        </article>`;
+      }).join('');
+
+      list.querySelectorAll('article[data-idx]').forEach(el => {
+        el.addEventListener('click', () => openDetailModal(rows[Number(el.dataset.idx)]));
+      });
     }
 
     function applyFiltersAndRender() {
-      state.filteredData = state.rawData.filter(d => {
-        if (state.filters.sumber !== 'ALL' && d.sumber !== state.filters.sumber) return false;
-        if (state.filters.tahun !== 'ALL' && d.tahun !== state.filters.tahun) return false;
-        if (state.filters.kelurahan !== 'ALL' && d.kelurahan !== state.filters.kelurahan) return false;
+      const globalRows = getGlobalFiltered();
+      renderSubTabs(globalRows);
+
+      const preLocRows = globalRows.filter(d => {
+        if (state.activeSubTabs.size > 0) {
+          const ok = [...state.activeSubTabs].some(k => matchSubTab(d, k));
+          if (!ok) return false;
+        }
+        if (state.filters.search) {
+          const hay = `${d.kode} ${d.alamat} ${d.kelurahan} ${d.rw} ${d.rt} ${d.ppju} ${d.jenisPekerjaan}`.toLowerCase();
+          if (!hay.includes(state.filters.search.toLowerCase())) return false;
+        }
         return true;
       });
 
+      populateRwRtOptions(preLocRows);
+
+      const finalDetailRows = preLocRows.filter(d => {
+        if (!matchesMultiNumFilter(d.rt, state.filters.rt)) return false;
+        if (!matchesMultiNumFilter(d.rw, state.filters.rw)) return false;
+        return true;
+      });
+
+      renderRingkasan(globalRows);
+      renderDetailList(finalDetailRows);
       updateResetFilterButtonUI();
-      renderRingkasan();
-      renderTindakLanjut();
     }
 
-    /* ================================================================
-       HELPER STACKED BAR & TOOLTIP
-       ================================================================ */
-    function countStatuses(items) {
-      const counts = { selesai: 0, progress: 0, belum: 0, ditolak: 0, doneInput: 0 };
-      items.forEach(d => {
-        counts[d.statusCat] = (counts[d.statusCat] || 0) + 1;
-        if (d.inputEmonev) counts.doneInput++;
-      });
-      return counts;
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const isRingkasan = tab === 'ringkasan';
+      document.getElementById('tabRingkasan').classList.toggle('active', isRingkasan);
+      document.getElementById('tabDetail').classList.toggle('active', !isRingkasan);
+      document.getElementById('viewRingkasan').classList.toggle('hidden', !isRingkasan);
+      document.getElementById('viewTindakLanjut').classList.toggle('hidden', isRingkasan);
+      document.getElementById('detailStickyControls').classList.toggle('hidden', isRingkasan);
+      applyFiltersAndRender();
     }
 
-    function buildStackedSegmentsHTML(counts, total) {
-      if (total === 0) return '';
-      const defs = [
-        { key: 'selesai', label: 'Selesai', color: 'var(--c-selesai)' },
-        { key: 'progress', label: 'Berjalan', color: 'var(--c-progress)' },
-        { key: 'belum', label: 'Belum Dikerjakan', color: 'var(--c-belum)' },
-        { key: 'ditolak', label: 'Ditolak', color: 'var(--c-ditolak)' }
-      ];
-      return defs
-        .filter(seg => counts[seg.key] > 0)
-        .map(seg => {
-          const val = counts[seg.key];
-          const pct = (val / total) * 100;
-          return `<div class="bar-seg" style="width:${pct.toFixed(2)}%;background-color:${seg.color};" data-tip="${seg.label}: ${val} (${formatPercent(pct)})"></div>`;
-        })
-        .join('');
+    function splitTags(val) {
+      return cleanStr(val).split(',').map(s => s.trim()).filter(s => s && s !== '-');
     }
 
-    /* ================================================================
-       RENDER TAB 1: RINGKASAN
-       ================================================================ */
-    function renderRingkasan() {
-      const data = state.filteredData;
-      const total = data.length;
-      const counts = countStatuses(data);
+    function openDetailModal(item) {
+      state.activeItem = item;
+      state.isEditing = false;
+      state.editDraft = {
+        jenis: splitTags(item.jenisPekerjaan),
+        ppju: splitTags(item.ppju),
+        start: item.start || '',
+        end: item.end || '',
+        note: item.note || ''
+      };
+      renderModalContent();
+      document.getElementById('detailModal').classList.add('open');
+    }
 
-      document.getElementById('summaryHeadline').textContent = `${total} Usulan, Sampai di Mana?`;
-      document.getElementById('mainStackedBar').innerHTML = buildStackedSegmentsHTML(counts, total);
+    function renderModalContent() {
+      const it = state.activeItem;
+      if (!it) return;
 
-      document.getElementById('kpiSelesai').textContent = counts.selesai;
-      document.getElementById('kpiProgress').textContent = counts.progress;
-      document.getElementById('kpiBelum').textContent = counts.belum;
-      document.getElementById('kpiDitolak').textContent = counts.ditolak;
+      document.getElementById('modalKode').textContent = it.kode || '-';
+      document.getElementById('modalAlamat').textContent = it.alamat || '-';
 
-      const emonevPct = total > 0 ? (counts.doneInput / total) * 100 : 0;
-      const undoneCount = total - counts.doneInput;
-      document.getElementById('emonevHeadline').textContent = `Input e-Monev: ${formatPercent(emonevPct)}`;
-      const emonevBar = document.getElementById('emonevBar');
-      emonevBar.style.width = `${emonevPct.toFixed(2)}%`;
+      const b = getStatusBucket(it);
+      const stLabel = it.statusRaw || (b === 'selesai' ? 'Selesai' : b === 'berjalan' ? 'Berjalan' : b === 'ditolak' ? 'Ditolak' : 'Menunggu');
+      const stColor = b === 'selesai' ? '#529e72' : b === 'berjalan' ? '#527da5' : b === 'ditolak' ? '#b86060' : '#c4914a';
+      const stBadge = document.getElementById('modalStatusBadge');
+      stBadge.textContent = `● ${stLabel}`;
+      stBadge.style.color = stColor;
+      stBadge.style.backgroundColor = `${stColor}22`;
 
-      if (emonevPct < 40) {
-        emonevBar.style.background = 'linear-gradient(90deg, #c97373, #d4a359)';
-      } else if (emonevPct < 75) {
-        emonevBar.style.background = 'linear-gradient(90deg, #d4a359, #9bbf67)';
-      } else {
-        emonevBar.style.background = 'linear-gradient(90deg, #9bbf67, #689f7c)';
-      }
+      const emBadge = document.getElementById('modalEmonevBadge');
+      emBadge.textContent = it.inputEmonev ? '● e-Monev: Sudah' : '● e-Monev: Belum';
+      emBadge.style.color = it.inputEmonev ? '#3b9c6e' : '#9b9b9b';
+      emBadge.style.backgroundColor = 'var(--bg-hover)';
 
-      emonevBar.dataset.tip = `Sudah diinput: ${counts.doneInput} (${formatPercent(emonevPct)})`;
-      document.getElementById('emonevSubtext').textContent = `${counts.doneInput} sudah diinput, ${undoneCount} belum.`;
+      const editBtn = document.getElementById('modalEditBtn');
+      const saveBtn = document.getElementById('modalSaveBtn');
+      const cancelBtn = document.getElementById('modalCancelBtn');
 
-      function buildSummaryMatrixHTML(entries, firstColLabel) {
-        const rows = entries.filter(([, arr]) => arr.length > 0);
-        if (rows.length === 0) {
-          return `<p class="text-sm" style="color: var(--text-muted);">Tidak ada data untuk filter ini.</p>`;
-        }
-        return `
-          <div class="summary-table-wrap">
-            <table class="summary-table">
-              <thead>
-                <tr>
-                  <th>${escapeHtml(firstColLabel)}</th>
-                  <th class="col-bar hidden sm:table-cell w-full">Distribusi</th>
-                  <th>
-                    <span class="inline-flex items-center justify-end gap-1.5">
-                      <span class="w-2 h-2 rounded-full" style="background-color: var(--c-selesai);"></span>Selesai
-                    </span>
-                  </th>
-                  <th>
-                    <span class="inline-flex items-center justify-end gap-1.5">
-                      <span class="w-2 h-2 rounded-full" style="background-color: var(--c-progress);"></span>Berjalan
-                    </span>
-                  </th>
-                  <th>
-                    <span class="inline-flex items-center justify-end gap-1.5">
-                      <span class="w-2 h-2 rounded-full" style="background-color: var(--c-belum);"></span>Belum
-                    </span>
-                  </th>
-                  <th>
-                    <span class="inline-flex items-center justify-end gap-1.5">
-                      <span class="w-2 h-2 rounded-full" style="background-color: var(--c-ditolak);"></span>Ditolak
-                    </span>
-                  </th>
-                  <th>Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rows.map(([label, arr]) => {
-                  const c = countStatuses(arr);
-                  const pct = v => formatPercent((v / arr.length) * 100);
-                  return `
-                    <tr>
-                      <td>${escapeHtml(label)}</td>
-                      <td class="hidden sm:table-cell">
-                        <div class="bar-track" style="height: 8px; min-width: 120px;">${buildStackedSegmentsHTML(c, arr.length)}</div>
-                      </td>
-                      <td class="font-semibold tabular-nums" style="color: var(--c-selesai);">${pct(c.selesai)}</td>
-                      <td class="font-semibold tabular-nums" style="color: var(--c-progress);">${pct(c.progress)}</td>
-                      <td class="font-semibold tabular-nums" style="color: var(--c-belum);">${pct(c.belum)}</td>
-                      <td class="font-semibold tabular-nums" style="color: var(--c-ditolak);">${pct(c.ditolak)}</td>
-                      <td class="font-semibold tabular-nums" style="color: var(--text);">${arr.length}</td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
+      editBtn.classList.toggle('hidden', !(state.admin.loggedIn && !state.isEditing));
+      saveBtn.classList.toggle('hidden', !(state.admin.loggedIn && state.isEditing));
+      cancelBtn.classList.toggle('hidden', !(state.admin.loggedIn && state.isEditing));
+
+      const body = document.getElementById('modalBody');
+      if (!state.isEditing) {
+        const field = (label, val) => `
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">${label}</div>
+            <div class="font-medium break-words">${escapeHtml(val || '-')}</div>
+          </div>`;
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            ${field('Sumber Usulan', it.sumber)}
+            ${field('Tahun', it.tahun)}
+            ${field('Kelurahan', it.kelurahan)}
+            ${field('RT / RW', `${it.rt || '-'} / ${it.rw || '-'}`)}
+            ${field('Dimensi (P / L / T)', `${it.p || '-'} · ${it.l || '-'} · ${it.t || '-'}`)}
+            ${field('Jenis Saluran', it.jenisSaluran)}
+            ${field('Jenis Pekerjaan', it.jenisPekerjaan)}
+            ${field('PPJU', it.ppju)}
+            ${field('Tanggal Mulai', it.start)}
+            ${field('Tanggal Selesai', it.end)}
           </div>
-        `;
-      }
-
-      const kelOrder = ['CP Barat', 'CP Timur', 'Rawasari', 'Tidak Tahu'];
-      const kelMap = new Map();
-      kelOrder.forEach(k => kelMap.set(k, []));
-      data.forEach(d => {
-        if (!kelMap.has(d.kelurahan)) kelMap.set(d.kelurahan, []);
-        kelMap.get(d.kelurahan).push(d);
-      });
-      document.getElementById('perKelurahanList').innerHTML = buildSummaryMatrixHTML(Array.from(kelMap.entries()), 'Kelurahan');
-
-      const sumberOrder = ['MUSRENBANG', 'RESES', 'USLA'];
-      const sumberMap = new Map();
-      sumberOrder.forEach(s => sumberMap.set(s, []));
-      data.forEach(d => {
-        if (!sumberMap.has(d.sumber)) sumberMap.set(d.sumber, []);
-        sumberMap.get(d.sumber).push(d);
-      });
-      document.getElementById('perSumberList').innerHTML = buildSummaryMatrixHTML(Array.from(sumberMap.entries()), 'Sumber');
-    }
-
-    /* ================================================================
-       RENDER TAB 2: DETAIL DATA (MULTI-FILTER STATUS)
-       ================================================================ */
-    function matchesStatusKey(d, key) {
-      if (key === 'sudah_input') return d.inputEmonev === true;
-      if (key === 'belum_input') return d.statusCat === 'selesai' && !d.inputEmonev;
-      if (key === 'selesai') return d.statusCat === 'selesai';
-      if (key === 'berjalan') return d.statusCat === 'progress';
-      if (key === 'menunggu') return d.statusCat === 'belum';
-      if (key === 'ditolak') return d.statusCat === 'ditolak';
-      if (key === 'tidak_lengkap') return isIncompleteRecord(d);
-      return false;
-    }
-
-    function getRowIndicatorColor(d) {
-      if (d.inputEmonev) return '#3f9c68';
-      if (d.statusCat === 'selesai') return '#9bbf67';
-      if (d.statusCat === 'progress') return 'var(--c-progress)';
-      if (d.statusCat === 'ditolak') return 'var(--c-ditolak)';
-      if (d.statusCat === 'belum') return 'var(--c-belum)';
-      return 'var(--c-kosong)';
-    }
-
-    function getRowBgClass(d) {
-      if (d.inputEmonev) return 'row-sudah-input';
-      if (d.statusCat === 'selesai') return 'row-belum-input';
-      if (d.statusCat === 'progress') return 'row-berjalan';
-      if (d.statusCat === 'ditolak') return 'row-ditolak';
-      if (d.statusCat === 'belum') return 'row-menunggu';
-      return 'row-kosong';
-    }
-
-    function getStatusDisplayBadge(d) {
-      if (d.inputEmonev) return { label: 'Sudah Input', cls: 'badge-sudah-input' };
-      if (d.statusCat === 'selesai') return { label: 'Belum Input', cls: 'badge-belum-input' };
-      if (d.statusCat === 'progress') return { label: 'Berjalan', cls: 'badge-progress' };
-      if (d.statusCat === 'ditolak') return { label: 'Ditolak', cls: 'badge-ditolak' };
-      if (d.statusCat === 'belum') return { label: 'Menunggu', cls: 'badge-belum' };
-      return { label: 'Data Tidak Lengkap', cls: 'badge-kosong' };
-    }
-
-    function getSubTabDatasets() {
-      const data = state.filteredData;
-      return {
-        sudah_input: data.filter(d => matchesStatusKey(d, 'sudah_input')),
-        belum_input: data.filter(d => matchesStatusKey(d, 'belum_input')),
-        selesai: data.filter(d => matchesStatusKey(d, 'selesai')),
-        berjalan: data.filter(d => matchesStatusKey(d, 'berjalan')),
-        menunggu: data.filter(d => matchesStatusKey(d, 'menunggu')),
-        ditolak: data.filter(d => matchesStatusKey(d, 'ditolak')),
-        tidak_lengkap: data.filter(d => matchesStatusKey(d, 'tidak_lengkap'))
-      };
-    }
-
-    function renderTindakLanjut() {
-      const sets = getSubTabDatasets();
-      const labels = {
-        sudah_input: 'Sudah Input',
-        belum_input: 'Belum Input',
-        selesai: 'Selesai',
-        berjalan: 'Berjalan',
-        menunggu: 'Menunggu',
-        ditolak: 'Ditolak',
-        tidak_lengkap: 'Data Tidak Lengkap'
-      };
-      const dotColors = {
-        sudah_input: '#3f9c68',
-        belum_input: '#9bbf67',
-        selesai: 'var(--c-selesai)',
-        berjalan: 'var(--c-progress)',
-        menunggu: 'var(--c-belum)',
-        ditolak: 'var(--c-ditolak)',
-        tidak_lengkap: 'var(--c-kosong)'
-      };
-
-      document.querySelectorAll('#subTabBar .subpill-btn').forEach(btn => {
-        const key = btn.dataset.subtab;
-        btn.innerHTML = `<span class="status-row-dot" style="background-color: ${dotColors[key]};"></span>${labels[key]} (${sets[key].length})`;
-        btn.classList.toggle('active', state.activeSubTabs.has(key));
-      });
-
-      // Update status tombol ikon reset filter lanjutan (status chips & pencarian)
-      const resetDetailBtn = document.getElementById('resetDetailFiltersBtn');
-      if (resetDetailBtn) {
-        const hasDetailFilter = state.activeSubTabs.size > 0 || state.searchQuery.trim() !== '';
-        resetDetailBtn.disabled = !hasDetailFilter;
-        resetDetailBtn.classList.toggle('is-active', hasDetailFilter);
-        resetDetailBtn.title = hasDetailFilter
-          ? 'Reset filter status & pencarian'
-          : 'Tidak ada filter status aktif';
-      }
-
-      const q = state.searchQuery.toLowerCase().trim();
-      const activeKeys = Array.from(state.activeSubTabs);
-      const activeList = state.filteredData.filter(d => {
-        const matchStatus = activeKeys.length === 0 || activeKeys.some(k => matchesStatusKey(d, k));
-        if (!matchStatus) return false;
-        if (!q) return true;
-        return (
-          d.kode.toLowerCase().includes(q) ||
-          d.alamat.toLowerCase().includes(q) ||
-          d.sumber.toLowerCase().includes(q) ||
-          d.ppju.toLowerCase().includes(q) ||
-          d.kelurahan.toLowerCase().includes(q)
-        );
-      });
-
-      document.getElementById('tableCountLabel').textContent = `${activeList.length} Usulan`;
-
-      const tbody = document.getElementById('tableBody');
-      const mobileList = document.getElementById('mobileCardList');
-
-      if (activeList.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="text-center py-10" style="color: var(--text-muted);">
-              Tidak ada usulan yang cocok dengan filter atau pencarian.
-            </td>
-          </tr>
-        `;
-        mobileList.innerHTML = `
-          <div class="notion-card p-6 text-center text-sm" style="color: var(--text-muted);">
-            Tidak ada usulan yang cocok dengan filter atau pencarian.
-          </div>
+          ${field('Note & Keterangan', it.note)}
         `;
         return;
       }
 
-      tbody.innerHTML = activeList.map((d, idx) => {
-        const indicator = getRowIndicatorColor(d);
-        const rowBgClass = getRowBgClass(d);
-        const kelRw = d.rw ? `${d.kelurahan} / ${d.rw}` : d.kelurahan;
-        const badge = getStatusDisplayBadge(d);
+      const d = state.editDraft;
+      const pickerHtml = (field, options, selected) => {
+        const avail = options.filter(o => !selected.includes(o));
         return `
-          <tr class="${rowBgClass}" data-row-idx="${idx}" title="Status: ${escapeHtml(badge.label)}">
-            <td class="font-mono text-xs whitespace-nowrap" style="border-left: 5px solid ${indicator};">
-              <span class="inline-flex items-center gap-2">
-                <span class="status-row-dot" style="background-color: ${indicator};"></span>
-                ${escapeHtml(d.kode)}
-              </span>
-            </td>
-            <td class="whitespace-nowrap text-xs font-medium">${escapeHtml(d.sumber)}</td>
-            <td class="whitespace-nowrap tabular-nums text-xs">${escapeHtml(d.tahun)}</td>
-            <td class="max-w-[260px] truncate" title="${escapeHtml(d.alamat)}">${escapeHtml(d.alamat)}</td>
-            <td class="whitespace-nowrap text-xs">${escapeHtml(kelRw)}</td>
-            <td class="whitespace-nowrap tabular-nums text-xs" style="color: var(--text-muted);">${escapeHtml(formatShortDate(d.start))}</td>
-            <td class="whitespace-nowrap tabular-nums text-xs" style="color: var(--text-muted);">${escapeHtml(formatShortDate(d.end))}</td>
-          </tr>
-        `;
-      }).join('');
-
-      mobileList.innerHTML = activeList.map((d, idx) => {
-        const indicator = getRowIndicatorColor(d);
-        const rowBgClass = getRowBgClass(d);
-        const kelRw = d.rw ? `${d.kelurahan} / RW ${d.rw}` : d.kelurahan;
-        const badge = getStatusDisplayBadge(d);
-        const tglMulai = formatShortDate(d.start);
-        const tglSelesai = formatShortDate(d.end);
-        const rentangTgl = (tglMulai === '-' && tglSelesai === '-') ? '-' : `${tglMulai} → ${tglSelesai}`;
-        return `
-          <div
-            class="rounded-xl p-3.5 cursor-pointer transition active:scale-[0.99] ${rowBgClass}"
-            style="border: 1px solid var(--border); border-left: 4px solid ${indicator};"
-            data-row-idx="${idx}"
-          >
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="font-mono text-xs font-semibold">${escapeHtml(d.kode)}</span>
-              <span class="badge ${badge.cls}">
-                <span class="badge-dot"></span>${escapeHtml(badge.label)}
-              </span>
-            </div>
-            <div class="text-sm font-medium leading-snug mb-2">${escapeHtml(d.alamat)}</div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs" style="color: var(--text-muted);">
-              <span class="font-medium" style="color: var(--text);">${escapeHtml(d.sumber)} · ${escapeHtml(d.tahun)}</span>
-              <span>${escapeHtml(kelRw)}</span>
-              <span class="tabular-nums">${escapeHtml(rentangTgl)}</span>
-            </div>
+          <div class="flex flex-wrap gap-1.5 mb-1.5" data-chips="${field}">
+            ${selected.map(v => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] border" style="background-color: var(--bg-hover); border-color: var(--border-strong);">${escapeHtml(v)} <button type="button" data-rm="${escapeHtml(v)}" class="opacity-70 hover:opacity-100">×</button></span>`).join('')}
           </div>
-        `;
-      }).join('');
-
-      tbody.querySelectorAll('tr[data-row-idx]').forEach(tr => {
-        tr.addEventListener('click', () => {
-          const item = activeList[Number(tr.dataset.rowIdx)];
-          if (item) openDetailModal(item);
-        });
-      });
-      mobileList.querySelectorAll('[data-row-idx]').forEach(card => {
-        card.addEventListener('click', () => {
-          const item = activeList[Number(card.dataset.rowIdx)];
-          if (item) openDetailModal(item);
-        });
-      });
-    }
-
-    /* ================================================================
-       MODAL DETAIL (Notion Style)
-       ================================================================ */
-    function openDetailModal(d, isEditing = false) {
-      const modal = document.getElementById('detailModal');
-      const meta = statusMeta(d.statusCat, d.statusRaw);
-      const canEdit = !!state.admin && !!d.rowIndex;
-      const editActive = canEdit && isEditing;
-
-      document.getElementById('modalCode').textContent = d.kode || '-';
-      document.getElementById('modalTitle').textContent = d.alamat || 'Detail Usulan';
-      document.getElementById('modalStatusBadge').innerHTML =
-        `<span class="badge ${meta.cls}"><span class="badge-dot"></span>${escapeHtml(meta.label)}</span>`;
-      document.getElementById('modalEmonevBadge').innerHTML = d.inputEmonev
-        ? `<span class="badge badge-sudah-input"><span class="badge-dot"></span>e-Monev: Sudah Diinput</span>`
-        : `<span class="badge badge-kosong"><span class="badge-dot"></span>e-Monev: Belum Diinput</span>`;
-
-      // Atur tombol Edit, Simpan & Batal di header modal
-      const editToggleBtn = document.getElementById('modalEditToggleBtn');
-      const headerSaveBtn = document.getElementById('modalHeaderSaveBtn');
-      const headerCancelBtn = document.getElementById('modalHeaderCancelBtn');
-      if (canEdit) {
-        editToggleBtn.classList.remove('hidden');
-        editToggleBtn.style.borderColor = editActive ? 'var(--c-progress)' : 'var(--border)';
-        editToggleBtn.style.color = editActive ? 'var(--c-progress)' : 'var(--text)';
-        editToggleBtn.title = editActive ? 'Batal edit' : 'Aktifkan mode edit';
-        editToggleBtn.onclick = () => openDetailModal(d, !editActive);
-      } else {
-        editToggleBtn.classList.add('hidden');
-        editToggleBtn.onclick = null;
-      }
-
-      if (editActive) {
-        headerSaveBtn.classList.remove('hidden');
-        headerSaveBtn.disabled = false;
-        headerSaveBtn.textContent = 'Simpan';
-        headerCancelBtn.classList.remove('hidden');
-        headerCancelBtn.onclick = () => openDetailModal(d, false);
-      } else {
-        headerSaveBtn.classList.add('hidden');
-        headerSaveBtn.onclick = null;
-        headerCancelBtn.classList.add('hidden');
-        headerCancelBtn.onclick = null;
-      }
-
-      const dimensi = [
-        d.p ? `P: ${d.p}` : '',
-        d.l ? `L: ${d.l}` : '',
-        d.t ? `T: ${d.t}` : ''
-      ].filter(Boolean).join(' · ') || '-';
-      const rtRw = [d.rt ? `RT ${d.rt}` : '', d.rw ? `RW ${d.rw}` : ''].filter(Boolean).join(' / ') || '-';
-      const dewan = [d.anggotaDewan, d.fraksi].filter(v => v && v !== '-').join(' — ') || '-';
-
-      const fields = [
-        ['Sumber Usulan (TIPE)', d.sumber],
-        ['Tahun', d.tahun],
-        ['Kelurahan', d.kelurahan],
-        ['RT / RW', rtRw],
-        ['Dimensi (P / L / T)', dimensi],
-        ['Jenis Saluran', d.jenisSaluran || '-'],
-        ['Jenis Pekerjaan', d.jenisPekerjaan || '-'],
-        ['PPJU', d.ppju || '-'],
-        ['Tanggal Mulai', d.start || '-'],
-        ['Tanggal Selesai', d.end || '-'],
-        ['Durasi (Hari)', d.days || '-'],
-        ['Anggota Dewan / Fraksi', dewan]
-      ];
-
-      // State sementara multi-select PPJU (hanya dari DD!D2:D6 + nilai yg sudah dipilih)
-      const selectedPpju = (d.ppju && d.ppju !== '-')
-        ? [...new Set(d.ppju.split(',').map(s => s.trim()).filter(Boolean))]
-        : [];
-      const basePpjuOptions = [...new Set(state.ppjuOptions)];
-
-      // State sementara multi-select Jenis Pekerjaan (hanya dari DD!C2:C + nilai yg sudah dipilih)
-      const selectedJenisPekerjaan = (d.jenisPekerjaan && d.jenisPekerjaan !== '-')
-        ? [...new Set(d.jenisPekerjaan.split(',').map(s => s.trim()).filter(Boolean))]
-        : [];
-      const baseJenisPekerjaanOptions = [...new Set(state.jenisPekerjaanOptions)];
-
-      const helperHint = (origVal) => {
-        const v = cleanStr(origVal);
-        if (!v || v === '-') return '';
-        return `<div class="text-[11px] mt-1 opacity-55" style="color: var(--text-muted);">Data awal: ${escapeHtml(v)}</div>`;
+          <select class="notion-select w-full" data-pick="${field}">
+            <option value="">+ Tambah pilihan...</option>
+            ${avail.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}
+          </select>`;
       };
 
-      document.getElementById('modalBody').innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-          ${fields.map(([k, v]) => {
-            if (editActive && k === 'Jenis Pekerjaan') {
-              return `
-                <div>
-                  <label for="editJenisPekerjaanSelect" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--text-muted);">Jenis Pekerjaan</label>
-                  <div id="editJenisPekerjaanChips" class="flex flex-wrap gap-1.5 mb-1.5"></div>
-                  <select id="editJenisPekerjaanSelect" class="notion-select w-full">
-                    <option value="">+ Tambah Jenis Pekerjaan...</option>
-                  </select>
-                  ${helperHint(d.jenisPekerjaan)}
-                </div>
-              `;
-            }
-            if (editActive && k === 'PPJU') {
-              return `
-                <div>
-                  <label for="editPpjuSelect" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--text-muted);">PPJU</label>
-                  <div id="editPpjuChips" class="flex flex-wrap gap-1.5 mb-1.5"></div>
-                  <select id="editPpjuSelect" class="notion-select w-full">
-                    <option value="">+ Tambah PPJU...</option>
-                  </select>
-                  ${helperHint(d.ppju)}
-                </div>
-              `;
-            }
-            if (editActive && k === 'Tanggal Mulai') {
-              return `
-                <div>
-                  <label for="editStart" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--text-muted);">Tanggal Mulai</label>
-                  <input id="editStart" type="date" class="notion-input w-full px-3 py-1.5 text-sm" value="${escapeHtml(toInputDateValue(d.start))}" />
-                  ${helperHint(d.start)}
-                </div>
-              `;
-            }
-            if (editActive && k === 'Tanggal Selesai') {
-              return `
-                <div>
-                  <label for="editEnd" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--text-muted);">Tanggal Selesai</label>
-                  <input id="editEnd" type="date" class="notion-input w-full px-3 py-1.5 text-sm" value="${escapeHtml(toInputDateValue(d.end))}" />
-                  <div id="editEndError" class="text-[11px] mt-1 hidden" style="color: var(--c-ditolak);">Tanggal selesai tidak boleh sebelum tanggal mulai.</div>
-                  ${helperHint(d.end)}
-                </div>
-              `;
-            }
-            return `
-              <div>
-                <div class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">${escapeHtml(k)}</div>
-                <div class="font-medium">${escapeHtml(v)}</div>
-              </div>
-            `;
-          }).join('')}
+      body.innerHTML = `
+        <div>
+          <label class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Jenis Pekerjaan</label>
+          ${pickerHtml('jenis', state.jenisPekerjaanOptions, d.jenis)}
         </div>
-        <div class="divider pt-3 space-y-3">
+        <div>
+          <label class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">PPJU</label>
+          ${pickerHtml('ppju', state.ppjuOptions, d.ppju)}
+        </div>
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Permasalahan</div>
-            <div class="p-3 rounded-lg" style="background-color: var(--card); border: 1px solid var(--border);">${escapeHtml(d.permasalahan || '-')}</div>
+            <label for="editStart" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Tanggal Mulai</label>
+            <input id="editStart" type="date" class="notion-input w-full px-2.5 py-1.5 text-xs" value="${escapeHtml(d.start)}" />
           </div>
           <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Permintaan Pekerjaan</div>
-            <div class="p-3 rounded-lg" style="background-color: var(--card); border: 1px solid var(--border);">${escapeHtml(d.permintaan || '-')}</div>
+            <label for="editEnd" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Tanggal Selesai</label>
+            <input id="editEnd" type="date" class="notion-input w-full px-2.5 py-1.5 text-xs" value="${escapeHtml(d.end)}" />
           </div>
-          <div>
-            ${editActive ? `
-              <label for="editNote" class="text-[11px] font-semibold uppercase tracking-wider mb-1 block" style="color: var(--text-muted);">Note &amp; Keterangan</label>
-              <textarea id="editNote" rows="3" class="notion-input w-full p-3 text-sm" placeholder="${escapeHtml((d.note && d.note !== '-') ? d.note : 'Tambahkan catatan / keterangan...')}">${escapeHtml((d.note && d.note !== '-') ? d.note : '')}</textarea>
-              ${helperHint(d.note)}
-            ` : `
-              <div class="text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Note &amp; Keterangan</div>
-              <div class="p-3 rounded-lg" style="background-color: var(--card); border: 1px solid var(--border);">${escapeHtml(d.note || '-')}</div>
-            `}
-          </div>
+        </div>
+        <div>
+          <label for="editNote" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Note & Keterangan</label>
+          <textarea id="editNote" rows="3" class="notion-input w-full px-3 py-2 text-xs">${escapeHtml(d.note)}</textarea>
         </div>
       `;
 
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      if (editActive) {
-        const jpChipsEl = document.getElementById('editJenisPekerjaanChips');
-        const jpSelectEl = document.getElementById('editJenisPekerjaanSelect');
-
-        function renderJenisPekerjaanPicker() {
-          jpChipsEl.innerHTML = selectedJenisPekerjaan.map((name, i) => `
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" style="background-color: var(--b-progress-bg); color: var(--b-progress-text);">
-              ${escapeHtml(name)}
-              <button type="button" data-remove-jp="${i}" class="leading-none opacity-80 hover:opacity-100" aria-label="Hapus ${escapeHtml(name)}">&times;</button>
-            </span>
-          `).join('');
-
-          const remaining = baseJenisPekerjaanOptions.filter(o => !selectedJenisPekerjaan.includes(o));
-          jpSelectEl.innerHTML = `<option value="">+ Tambah Jenis Pekerjaan...</option>` +
-            remaining.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-
-          jpChipsEl.querySelectorAll('[data-remove-jp]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              selectedJenisPekerjaan.splice(Number(btn.dataset.removeJp), 1);
-              renderJenisPekerjaanPicker();
-            });
-          });
-        }
-
-        jpSelectEl.addEventListener('change', () => {
-          const val = jpSelectEl.value;
-          if (val && !selectedJenisPekerjaan.includes(val)) {
-            selectedJenisPekerjaan.push(val);
-            renderJenisPekerjaanPicker();
-          }
-          jpSelectEl.value = '';
+      body.querySelectorAll('select[data-pick]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          if (!sel.value) return;
+          d[sel.dataset.pick].push(sel.value);
+          renderModalContent();
         });
-
-        const chipsEl = document.getElementById('editPpjuChips');
-        const selectEl = document.getElementById('editPpjuSelect');
-
-        function renderPpjuPicker() {
-          chipsEl.innerHTML = selectedPpju.map((name, i) => `
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" style="background-color: var(--b-progress-bg); color: var(--b-progress-text);">
-              ${escapeHtml(name)}
-              <button type="button" data-remove-ppju="${i}" class="leading-none opacity-80 hover:opacity-100" aria-label="Hapus ${escapeHtml(name)}">&times;</button>
-            </span>
-          `).join('');
-
-          const remaining = basePpjuOptions.filter(o => !selectedPpju.includes(o));
-          selectEl.innerHTML = `<option value="">+ Tambah PPJU...</option>` +
-            remaining.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-
-          chipsEl.querySelectorAll('[data-remove-ppju]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              selectedPpju.splice(Number(btn.dataset.removePpju), 1);
-              renderPpjuPicker();
-            });
+      });
+      body.querySelectorAll('div[data-chips]').forEach(wrap => {
+        const field = wrap.dataset.chips;
+        wrap.querySelectorAll('button[data-rm]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            d[field] = d[field].filter(x => x !== btn.dataset.rm);
+            renderModalContent();
           });
-        }
-
-        selectEl.addEventListener('change', () => {
-          const val = selectEl.value;
-          if (val && !selectedPpju.includes(val)) {
-            selectedPpju.push(val);
-            renderPpjuPicker();
-          }
-          selectEl.value = '';
         });
-        renderJenisPekerjaanPicker();
-        renderPpjuPicker();
-
-        // Sinkronisasi batas minimal (min) & indikasi merah real-time untuk Tanggal Selesai
-        const startInputEl = document.getElementById('editStart');
-        const endInputEl = document.getElementById('editEnd');
-        const endErrorEl = document.getElementById('editEndError');
-
-        function validateDateRangeUI() {
-          if (!startInputEl || !endInputEl) return true;
-          const sVal = startInputEl.value;
-          const eVal = endInputEl.value;
-
-          if (sVal) {
-            endInputEl.setAttribute('min', sVal);
-          } else {
-            endInputEl.removeAttribute('min');
-          }
-
-          const isInvalid = Boolean(sVal && eVal && eVal < sVal);
-          if (isInvalid) {
-            endInputEl.style.borderColor = 'var(--c-ditolak)';
-            endInputEl.style.boxShadow = '0 0 0 1px var(--c-ditolak)';
-            if (endErrorEl) endErrorEl.classList.remove('hidden');
-            headerSaveBtn.disabled = true;
-            headerSaveBtn.style.opacity = '0.5';
-            headerSaveBtn.style.cursor = 'not-allowed';
-          } else {
-            endInputEl.style.borderColor = '';
-            endInputEl.style.boxShadow = '';
-            if (endErrorEl) endErrorEl.classList.add('hidden');
-            headerSaveBtn.disabled = false;
-            headerSaveBtn.style.opacity = '';
-            headerSaveBtn.style.cursor = '';
-          }
-          return !isInvalid;
-        }
-
-        if (startInputEl && endInputEl) {
-          ['change', 'input', 'keyup', 'blur'].forEach(evt => {
-            startInputEl.addEventListener(evt, validateDateRangeUI);
-            endInputEl.addEventListener(evt, validateDateRangeUI);
-          });
-          validateDateRangeUI();
-        }
-
-        headerSaveBtn.onclick = () => {
-          if (!validateDateRangeUI()) return;
-          saveRecordChanges(d, selectedPpju, selectedJenisPekerjaan);
-        };
-      }
+      });
+      document.getElementById('editStart').addEventListener('input', e => { d.start = e.target.value; });
+      document.getElementById('editEnd').addEventListener('input', e => { d.end = e.target.value; });
+      document.getElementById('editNote').addEventListener('input', e => { d.note = e.target.value; });
     }
 
-    async function saveRecordChanges(d, selectedPpju = [], selectedJenisPekerjaan = []) {
-      const btn = document.getElementById('modalHeaderSaveBtn');
-      const newJenisPekerjaan = selectedJenisPekerjaan.join(', ');
-      const newPpju = selectedPpju.join(', ');
-      const rawStartInput = document.getElementById('editStart').value;
-      const rawEndInput = document.getElementById('editEnd').value;
-
-      // Validasi: Tanggal Selesai tidak boleh sebelum Tanggal Mulai
-      if (rawStartInput && rawEndInput && rawEndInput < rawStartInput) {
-        showToast('Tanggal selesai tidak boleh sebelum tanggal mulai.', true);
-        return;
-      }
-
-      const newStart = fromInputDateValue(rawStartInput);
-      const newEnd = fromInputDateValue(rawEndInput);
-      const newNote = document.getElementById('editNote').value.trim();
-
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
+    async function fetchData() {
+      const statusText = document.getElementById('statusText');
+      const statusDot = document.getElementById('statusDot');
+      statusText.textContent = 'Memuat data...';
       try {
-        const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'update',
-            email: state.admin.email,
-            token: state.admin.token,
-            rowIndex: d.rowIndex,
-            kode: d.kode,
-            sumber: d.sumber,
-            jenisPekerjaan: newJenisPekerjaan,
-            ppju: newPpju,
-            start: newStart,
-            end: newEnd,
-            note: newNote
-          })
-        });
-        const result = await res.json();
-        if (!result.success) throw new Error(result.error || 'Gagal menyimpan');
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL, { cache: 'no-store' });
+        const json = await res.json();
+        if (json.error) throw new Error(json.error);
 
-        d.jenisPekerjaan = newJenisPekerjaan;
-        d.ppju = newPpju || '-';
-        d.start = newStart;
-        d.end = newEnd;
-        d.note = newNote;
-        if (result.lastModified) {
-          state.lastSync = new Date(result.lastModified);
-          setStatusIndicator('live', 'Live · Terhubung ke sheet emonev', `· Update terakhir ${formatSmartSyncTime(state.lastSync)}`);
-        }
-        showToast('Perubahan berhasil disimpan.');
+        state.rawData = Array.isArray(json.data) ? json.data : [];
+        state.ppjuOptions = Array.isArray(json.ppjuOptions) ? json.ppjuOptions : [];
+        state.jenisPekerjaanOptions = Array.isArray(json.jenisPekerjaanOptions) ? json.jenisPekerjaanOptions : [];
+
+        const dt = json.lastModified ? new Date(json.lastModified) : new Date();
+        const jam = dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        statusDot.style.backgroundColor = 'var(--c-sudah-input)';
+        statusText.textContent = `Live · Update terakhir ${jam}`;
+
+        populateFilterOptions();
         applyFiltersAndRender();
-        openDetailModal(d, false);
       } catch (err) {
-        showToast(err.message || 'Gagal menyimpan perubahan.', true);
-        btn.disabled = false;
-        btn.textContent = 'Simpan';
+        statusDot.style.backgroundColor = 'var(--c-ditolak)';
+        statusText.textContent = `Gagal memuat: ${err.message}`;
       }
     }
 
-    function updateAdminButtonUI() {
-      const btn = document.getElementById('adminLoginBtn');
-      const roleBadge = document.getElementById('roleBadge');
-      const isAdmin = !!state.admin;
-      btn.style.borderColor = isAdmin ? 'var(--c-selesai)' : 'var(--border)';
-      btn.style.color = isAdmin ? 'var(--c-selesai)' : 'var(--text)';
-      btn.title = isAdmin ? `Admin: ${state.admin.email}` : 'Login Admin';
-      if (roleBadge) {
-        roleBadge.textContent = isAdmin ? 'Admin' : 'Viewer';
-        roleBadge.style.backgroundColor = isAdmin ? 'var(--b-selesai-bg)' : 'var(--card)';
-        roleBadge.style.color = isAdmin ? 'var(--b-selesai-text)' : 'var(--text-muted)';
-        roleBadge.style.borderColor = isAdmin ? 'var(--c-selesai)' : 'var(--border)';
-      }
-      document.getElementById('loginFormArea').classList.toggle('hidden', isAdmin);
-      document.getElementById('loggedInArea').classList.toggle('hidden', !isAdmin);
-      if (isAdmin) document.getElementById('loggedInEmail').textContent = state.admin.email;
+    async function postApi(payload) {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
     }
 
-    function openLoginModal() {
-      updateAdminButtonUI();
-      document.getElementById('loginErrorMsg').classList.add('hidden');
-      const m = document.getElementById('loginModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeLoginModal() {
-      const m = document.getElementById('loginModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function closeDetailModal() {
-      const modal = document.getElementById('detailModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    /* ================================================================
-       THEME TOGGLE
-       ================================================================ */
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      const isDark = theme === 'dark';
-      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
-      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
-      try {
-        localStorage.setItem('asmas_theme', theme);
-      } catch (_) {}
-    }
-
-    function initTheme() {
-      let saved = 'dark';
-      try {
-        saved = localStorage.getItem('asmas_theme') || 'dark';
-      } catch (_) {}
-      applyTheme(saved);
-    }
-
-    /* ================================================================
-       EVENT LISTENERS
-       ================================================================ */
     function setupEvents() {
       document.getElementById('themeToggle').addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
-        applyTheme(current === 'dark' ? 'light' : 'dark');
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
+      document.getElementById('refreshBtn').addEventListener('click', fetchData);
+      document.getElementById('tabRingkasan').addEventListener('click', () => switchTab('ringkasan'));
+      document.getElementById('tabDetail').addEventListener('click', () => switchTab('detail'));
 
-      document.getElementById('refreshBtn').addEventListener('click', () => {
-        loadData();
-      });
-
-      // Admin Login events
-      document.getElementById('adminLoginBtn').addEventListener('click', openLoginModal);
-      document.getElementById('closeLoginBtn').addEventListener('click', closeLoginModal);
-      document.getElementById('loginModal').addEventListener('click', (e) => {
-        if (e.target.id === 'loginModal') closeLoginModal();
-      });
-
-      document.getElementById('submitLoginBtn').addEventListener('click', async () => {
-        const btn = document.getElementById('submitLoginBtn');
-        const errEl = document.getElementById('loginErrorMsg');
-        const email = document.getElementById('adminEmailInput').value.trim().toLowerCase();
-        const pin = document.getElementById('adminPinInput').value.trim();
-
-        errEl.classList.add('hidden');
-        if (!email || !pin) {
-          errEl.textContent = 'Email dan PIN wajib diisi.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-
-        btn.disabled = true;
-        btn.textContent = 'Memeriksa...';
-
-        try {
-          const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'login', email, pin })
-          });
-          const result = await res.json();
-          if (!result.success) throw new Error(result.error || 'Login gagal');
-          state.admin = { email: result.email || email, token: result.token };
-          saveAdminSession(state.admin.email, state.admin.token, result.expiresInSeconds);
-          updateAdminButtonUI();
-          closeLoginModal();
-          showToast('Login admin berhasil.');
-        } catch (err) {
-          errEl.textContent = err.message;
-          errEl.classList.remove('hidden');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'Masuk';
-        }
-      });
-
-      document.getElementById('logoutAdminBtn').addEventListener('click', async () => {
-        if (state.admin && state.admin.token) {
-          try {
-            await fetch(CONFIG.APPS_SCRIPT_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ action: 'logout', token: state.admin.token })
-            });
-          } catch (_) {}
-        }
-        clearAdminSession();
-        state.admin = null;
-        document.getElementById('adminPinInput').value = '';
-        updateAdminButtonUI();
-        closeLoginModal();
-        showToast('Logout berhasil.');
-      });
-
-      // Filters
-      document.getElementById('filterSumber').addEventListener('change', (e) => {
+      document.getElementById('filterSumber').addEventListener('change', e => {
         state.filters.sumber = e.target.value;
         applyFiltersAndRender();
       });
-      document.getElementById('filterTahun').addEventListener('change', (e) => {
+      document.getElementById('filterTahun').addEventListener('change', e => {
         state.filters.tahun = e.target.value;
         applyFiltersAndRender();
       });
-      document.getElementById('filterKelurahan').addEventListener('change', (e) => {
+      document.getElementById('filterKelurahan').addEventListener('change', e => {
         state.filters.kelurahan = e.target.value;
+        state.filters.rt.clear();
+        state.filters.rw.clear();
         applyFiltersAndRender();
       });
+      document.getElementById('ddRtBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        document.getElementById('ddRwMenu').classList.remove('open');
+        document.getElementById('ddRtMenu').classList.toggle('open');
+      });
+      document.getElementById('ddRwBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        document.getElementById('ddRtMenu').classList.remove('open');
+        document.getElementById('ddRwMenu').classList.toggle('open');
+      });
+      document.addEventListener('click', e => {
+        if (!document.getElementById('ddRtWrap').contains(e.target)) {
+          document.getElementById('ddRtMenu').classList.remove('open');
+        }
+        if (!document.getElementById('ddRwWrap').contains(e.target)) {
+          document.getElementById('ddRwMenu').classList.remove('open');
+        }
+      });
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.filters.search = e.target.value;
+        applyFiltersAndRender();
+      });
+
       document.getElementById('resetFilterBtn').addEventListener('click', () => {
         state.filters.sumber = 'ALL';
         state.filters.tahun = 'ALL';
@@ -2348,112 +1420,120 @@
         document.getElementById('filterKelurahan').value = 'ALL';
         applyFiltersAndRender();
       });
+      document.getElementById('resetLocationBtn').addEventListener('click', () => {
+        state.filters.rt.clear();
+        state.filters.rw.clear();
+        applyFiltersAndRender();
+      });
       document.getElementById('resetDetailFiltersBtn').addEventListener('click', () => {
         state.activeSubTabs.clear();
-        state.searchQuery = '';
+        state.filters.search = '';
         document.getElementById('searchInput').value = '';
-        renderTindakLanjut();
+        applyFiltersAndRender();
       });
 
-      // Primary Tabs
-      const tabRingkasan = document.getElementById('tabRingkasan');
-      const tabTindakLanjut = document.getElementById('tabTindakLanjut');
-      const viewRingkasan = document.getElementById('viewRingkasan');
-      const viewTindakLanjut = document.getElementById('viewTindakLanjut');
-      const detailStickyControls = document.getElementById('detailStickyControls');
-
-      tabRingkasan.addEventListener('click', () => {
-        state.activeTab = 'ringkasan';
-        tabRingkasan.classList.add('active');
-        tabTindakLanjut.classList.remove('active');
-        viewRingkasan.classList.remove('hidden');
-        viewTindakLanjut.classList.add('hidden');
-        if (detailStickyControls) detailStickyControls.classList.add('hidden');
+      document.getElementById('authToggleBtn').addEventListener('click', () => {
+        document.getElementById('loginErrorMsg').classList.add('hidden');
+        document.getElementById('loginModal').classList.add('open');
       });
-
-      tabTindakLanjut.addEventListener('click', () => {
-        state.activeTab = 'tindak_lanjut';
-        tabTindakLanjut.classList.add('active');
-        tabRingkasan.classList.remove('active');
-        viewTindakLanjut.classList.remove('hidden');
-        viewRingkasan.classList.add('hidden');
-        if (detailStickyControls) detailStickyControls.classList.remove('hidden');
+      document.getElementById('loginCloseBtn').addEventListener('click', () => {
+        document.getElementById('loginModal').classList.remove('open');
       });
-
-      // KPI Shortcut Cards
-      document.querySelectorAll('[data-kpi-filter]').forEach(card => {
-        card.addEventListener('click', () => {
-          const targetFilter = card.dataset.kpiFilter;
-          state.activeSubTabs = new Set([targetFilter]);
-          state.searchQuery = '';
-          document.getElementById('searchInput').value = '';
-
-          state.activeTab = 'tindak_lanjut';
-          tabTindakLanjut.classList.add('active');
-          tabRingkasan.classList.remove('active');
-          viewTindakLanjut.classList.remove('hidden');
-          viewRingkasan.classList.add('hidden');
-          if (detailStickyControls) detailStickyControls.classList.remove('hidden');
-
-          renderTindakLanjut();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-
-      // Multi-select Status Filter Chips
-      document.querySelectorAll('#subTabBar .subpill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.subtab;
-          if (state.activeSubTabs.has(key)) {
-            state.activeSubTabs.delete(key);
-          } else {
-            state.activeSubTabs.add(key);
-          }
-          renderTindakLanjut();
-        });
-      });
-
-      // Search
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        renderTindakLanjut();
-      });
-
-      // Modal close
-      document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
-      document.getElementById('detailModal').addEventListener('click', (e) => {
-        if (e.target.id === 'detailModal') closeDetailModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeDetailModal();
-      });
-
-      // Tooltip for stacked progress bars
-      const tooltip = document.getElementById('chartTooltip');
-      document.addEventListener('mousemove', (e) => {
-        const seg = e.target.closest('[data-tip]');
-        if (!seg) {
-          tooltip.style.opacity = '0';
+      document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
+        const email = document.getElementById('adminEmailInput').value.trim();
+        const pin = document.getElementById('adminPinInput').value.trim();
+        const errEl = document.getElementById('loginErrorMsg');
+        errEl.classList.add('hidden');
+        if (!email || !pin) {
+          errEl.textContent = 'Email dan PIN wajib diisi.';
+          errEl.classList.remove('hidden');
           return;
         }
-        tooltip.textContent = seg.dataset.tip;
-        tooltip.style.left = `${e.clientX}px`;
-        tooltip.style.top = `${e.clientY - 10}px`;
-        tooltip.style.opacity = '1';
+        try {
+          const res = await postApi({ action: 'login', email, pin });
+          if (!res.success) {
+            errEl.textContent = res.error || 'Login gagal.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          state.admin = { loggedIn: true, email: res.email, token: res.token };
+          saveAdminSession(res.email, res.token);
+          updateAuthUI();
+          document.getElementById('loginModal').classList.remove('open');
+          showToast('Berhasil login sebagai Admin.');
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+        }
+      });
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        if (state.admin.token) {
+          try { await postApi({ action: 'logout', token: state.admin.token }); } catch (_) {}
+        }
+        clearAdminSession();
+        state.admin = { loggedIn: false, email: '', token: '' };
+        state.isEditing = false;
+        updateAuthUI();
+        document.getElementById('loginModal').classList.remove('open');
+        showToast('Berhasil logout.');
+      });
+
+      document.getElementById('modalCloseBtn').addEventListener('click', () => {
+        state.activeItem = null;
+        state.isEditing = false;
+        document.getElementById('detailModal').classList.remove('open');
+      });
+      document.getElementById('modalEditBtn').addEventListener('click', () => {
+        state.isEditing = true;
+        renderModalContent();
+      });
+      document.getElementById('modalCancelBtn').addEventListener('click', () => {
+        state.isEditing = false;
+        renderModalContent();
+      });
+      document.getElementById('modalSaveBtn').addEventListener('click', async () => {
+        const it = state.activeItem;
+        const d = state.editDraft;
+        if (!it) return;
+        try {
+          const res = await postApi({
+            action: 'save',
+            email: state.admin.email,
+            token: state.admin.token,
+            kode: it.kode,
+            sumber: it.sumber,
+            jenisPekerjaan: d.jenis.join(', '),
+            ppju: d.ppju.join(', '),
+            start: d.start,
+            end: d.end,
+            note: d.note
+          });
+          if (!res.success) return showToast(res.error || 'Gagal menyimpan.');
+          it.jenisPekerjaan = d.jenis.join(', ');
+          it.ppju = d.ppju.join(', ');
+          it.start = d.start;
+          it.end = d.end;
+          it.note = d.note;
+          state.isEditing = false;
+          renderModalContent();
+          applyFiltersAndRender();
+          showToast(`Perubahan tersimpan ke sheet ${res.sheet || 'sumber'}.`);
+        } catch (err) {
+          showToast(`Error: ${err.message}`);
+        }
       });
     }
 
-    // Inisialisasi aplikasi saat halaman dimuat
-    window.addEventListener('DOMContentLoaded', () => {
+    (function init() {
       initTheme();
       const savedSession = loadAdminSession();
       if (savedSession) {
-        state.admin = savedSession;
+        state.admin = { loggedIn: true, email: savedSession.email, token: savedSession.token };
       }
-      updateAdminButtonUI();
       setupEvents();
-      loadData();
-    });
+      updateAuthUI();
+      fetchData();
+    })();
   </script>
 </body>
 </html>
