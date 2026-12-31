@@ -517,6 +517,55 @@
     .summary-table tbody tr:last-child td {
       border-bottom: none;
     }
+
+    /* Sticky Freeze Container & Compact Mobile Controls */
+    .sticky-freeze-area {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding-top: 0.65rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .sticky-freeze-area {
+        padding-top: 0.5rem;
+        padding-bottom: 0.45rem;
+      }
+      .compact-filter-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.4rem;
+      }
+      .compact-filter-grid .notion-select {
+        width: 100%;
+        padding: 0.35rem 1.45rem 0.35rem 0.5rem;
+        font-size: 0.74rem;
+        background-position: right 0.4rem center;
+      }
+      .compact-subtabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.35rem;
+        padding-bottom: 0.25rem;
+      }
+      .compact-subtabs .subpill-btn {
+        flex: 0 0 auto;
+        padding: 0.28rem 0.6rem;
+        font-size: 0.74rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -526,91 +575,133 @@
   <div id="toastNotif" role="status" aria-live="polite"></div>
 
   <!-- Main Centered Container -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 sm:pb-12">
 
-    <!-- Header Section -->
-    <header class="mb-6">
-      <div class="flex items-start justify-between gap-4">
-        <div class="text-4xl sm:text-5xl leading-none select-none mb-3" aria-hidden="true">🔭</div>
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- Indikator Role Aktif (Viewer / Admin) -->
-          <span id="roleBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full" style="background-color: var(--card); border: 1px solid var(--border); color: var(--text-muted);" title="Status akses saat ini">Viewer</span>
-          <!-- Admin Login Button -->
-          <button id="adminLoginBtn" class="icon-btn" title="Login Admin untuk edit data" aria-label="Login Admin">
-            <svg id="lockIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
+    <!-- Sticky Freeze Wrapper (Header sampai Kotak Cari) -->
+    <div id="stickyTopArea" class="sticky-freeze-area mb-4">
+      <!-- Header Section -->
+      <header class="mb-2.5 sm:mb-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="text-2xl sm:text-4xl leading-none select-none shrink-0" aria-hidden="true">🔭</div>
+            <div class="min-w-0">
+              <h1 class="text-base sm:text-3xl font-bold tracking-tight truncate">
+                Pantau ASMAS SDA Cempaka Putih
+              </h1>
+              <!-- Live Connection Status Subtitle -->
+              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] sm:text-xs" style="color: var(--text-muted);">
+                <span id="statusDot" class="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-yellow-400"></span>
+                <span id="statusText" class="truncate">Monitoring progres usulan &amp; e-Monev</span>
+                <span id="syncTime" class="opacity-80 hidden sm:inline"></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Indikator Role Aktif (Viewer / Admin) -->
+            <span id="roleBadge" class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full" style="background-color: var(--card); border: 1px solid var(--border); color: var(--text-muted);" title="Status akses saat ini">Viewer</span>
+            <!-- Admin Login Button -->
+            <button id="adminLoginBtn" class="icon-btn w-8 h-8 sm:w-[34px] sm:h-[34px]" title="Login Admin untuk edit data" aria-label="Login Admin">
+              <svg id="lockIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </button>
+            <!-- Refresh Button -->
+            <button id="refreshBtn" class="icon-btn w-8 h-8 sm:w-[34px] sm:h-[34px]" title="Muat ulang data dari Google Sheets" aria-label="Muat ulang data">
+              <svg id="refreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+            </button>
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle" class="icon-btn w-8 h-8 sm:w-[34px] sm:h-[34px]" title="Ganti Dark / Light Mode" aria-label="Ganti tema">
+              <!-- Sun Icon (shown in dark mode) -->
+              <svg id="sunIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <!-- Moon Icon (shown in light mode) -->
+              <svg id="moonIcon" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Filter Bar (Compact 3 columns on mobile, flex on desktop) -->
+      <section class="compact-filter-grid sm:flex sm:flex-wrap sm:items-end sm:gap-3 mb-2.5 sm:mb-4" aria-label="Filter data">
+        <div class="flex flex-col gap-0.5 sm:gap-1 min-w-0">
+          <label for="filterSumber" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider truncate" style="color: var(--text-muted);">Sumber</label>
+          <select id="filterSumber" class="notion-select" aria-label="Filter Sumber Data">
+            <option value="ALL">Semua</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-0.5 sm:gap-1 min-w-0">
+          <label for="filterTahun" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider truncate" style="color: var(--text-muted);">Tahun</label>
+          <select id="filterTahun" class="notion-select" aria-label="Filter Tahun Anggaran">
+            <option value="ALL">Semua</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-0.5 sm:gap-1 min-w-0">
+          <label for="filterKelurahan" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider truncate" style="color: var(--text-muted);">Kelurahan</label>
+          <select id="filterKelurahan" class="notion-select" aria-label="Filter Kelurahan">
+            <option value="ALL">Semua</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Primary Tab Navigation (Compact 1 row) -->
+      <nav class="flex flex-row items-center gap-2 mb-1 sm:mb-2" aria-label="Navigasi utama">
+        <button id="tabRingkasan" class="tab-btn active inline-flex items-center gap-1.5 text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2" type="button" title="Ringkasan (Beranda)" aria-label="Ringkasan (Beranda)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Beranda</span>
+        </button>
+        <button id="tabTindakLanjut" class="tab-btn text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2" type="button">Lihat Detail Data</button>
+      </nav>
+
+      <!-- Sticky Detail Controls (Status Chips + Search Input) -->
+      <div id="detailStickyControls" class="hidden pt-2 mt-1" style="border-top: 1px solid var(--border);">
+        <!-- Multi-Select Status Filter Chips (Horizontal scroll on mobile) -->
+        <div id="subTabBar" class="compact-subtabs no-scrollbar sm:flex sm:flex-wrap items-center gap-1.5 pb-1.5 mb-1.5">
+          <button class="subpill-btn active" data-subtab="belum_input" type="button">
+            <span class="status-row-dot" style="background-color: #9bbf67;"></span>Belum Input (0)
           </button>
-          <!-- Refresh Button -->
-          <button id="refreshBtn" class="icon-btn" title="Muat ulang data dari Google Sheets" aria-label="Muat ulang data">
-            <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-              <polyline points="21 3 21 9 15 9" />
-            </svg>
+          <button class="subpill-btn" data-subtab="sudah_input" type="button">
+            <span class="status-row-dot" style="background-color: #3f9c68;"></span>Sudah Input (0)
           </button>
-          <!-- Theme Toggle Button -->
-          <button id="themeToggle" class="icon-btn" title="Ganti Dark / Light Mode" aria-label="Ganti tema">
-            <!-- Sun Icon (shown in dark mode) -->
-            <svg id="sunIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <!-- Moon Icon (shown in light mode) -->
-            <svg id="moonIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
+          <button class="subpill-btn" data-subtab="selesai" type="button">
+            <span class="status-row-dot" style="background-color: var(--c-selesai);"></span>Selesai (0)
+          </button>
+          <button class="subpill-btn" data-subtab="berjalan" type="button">
+            <span class="status-row-dot" style="background-color: var(--c-progress);"></span>Berjalan (0)
+          </button>
+          <button class="subpill-btn" data-subtab="menunggu" type="button">
+            <span class="status-row-dot" style="background-color: var(--c-belum);"></span>Menunggu (0)
+          </button>
+          <button class="subpill-btn" data-subtab="ditolak" type="button">
+            <span class="status-row-dot" style="background-color: var(--c-ditolak);"></span>Ditolak (0)
+          </button>
+          <button class="subpill-btn" data-subtab="tidak_lengkap" type="button">
+            <span class="status-row-dot" style="background-color: var(--c-kosong);"></span>Data Tidak Lengkap (0)
           </button>
         </div>
-      </div>
 
-      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2">
-        Pantau ASMAS SDA Cempaka Putih
-      </h1>
-
-      <!-- Live Connection Status Subtitle -->
-      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm" style="color: var(--text-muted);">
-        <span id="statusDot" class="inline-block w-2 h-2 rounded-full bg-yellow-400"></span>
-        <span id="statusText">Monitoring progres usulan &amp; input e-Monev Kecamatan Cempaka Putih</span>
-        <span id="syncTime" class="opacity-80"></span>
+        <!-- Search Box -->
+        <div>
+          <input
+            id="searchInput"
+            type="search"
+            class="notion-input w-full px-3 py-1.5 sm:py-2 text-xs sm:text-sm"
+            placeholder="Cari kode, lokasi, kelurahan..."
+            autocomplete="off"
+          />
+        </div>
       </div>
-    </header>
-
-    <!-- Filter Bar (MANDATORY ORDER: Sumber, Tahun, Kelurahan) -->
-    <section class="flex flex-wrap items-end gap-3 mb-5" aria-label="Filter data">
-      <div class="flex flex-col gap-1">
-        <label for="filterSumber" class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Sumber Data</label>
-        <select id="filterSumber" class="notion-select" aria-label="Filter Sumber Data">
-          <option value="ALL">Semua</option>
-        </select>
-      </div>
-      <div class="flex flex-col gap-1">
-        <label for="filterTahun" class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Tahun Anggaran</label>
-        <select id="filterTahun" class="notion-select" aria-label="Filter Tahun Anggaran">
-          <option value="ALL">Semua</option>
-        </select>
-      </div>
-      <div class="flex flex-col gap-1">
-        <label for="filterKelurahan" class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Kelurahan</label>
-        <select id="filterKelurahan" class="notion-select" aria-label="Filter Kelurahan">
-          <option value="ALL">Semua</option>
-        </select>
-      </div>
-    </section>
-
-    <!-- Primary Tab Navigation -->
-    <nav class="flex flex-col items-start gap-2 mb-5" aria-label="Navigasi utama">
-      <button id="tabRingkasan" class="tab-btn active inline-flex items-center gap-2 text-base px-4 py-2" type="button" title="Ringkasan (Beranda)" aria-label="Ringkasan (Beranda)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
-        <span>Beranda</span>
-      </button>
-      <button id="tabTindakLanjut" class="tab-btn text-sm" type="button">Lihat Detail Data</button>
-    </nav>
-
-    <div class="divider mb-7"></div>
+    </div>
 
     <!-- ============================
          TAB 1: RINGKASAN
@@ -678,44 +769,8 @@
          TAB 2: DETAIL DATA
          ============================ -->
     <section id="viewTindakLanjut" class="hidden fade-in">
-      <!-- Multi-Select Status Filter Chips -->
-      <div id="subTabBar" class="flex flex-wrap items-center gap-1.5 pb-2 mb-3">
-        <button class="subpill-btn active" data-subtab="belum_input" type="button">
-          <span class="status-row-dot" style="background-color: #9bbf67;"></span>Belum Input (0)
-        </button>
-        <button class="subpill-btn" data-subtab="sudah_input" type="button">
-          <span class="status-row-dot" style="background-color: #3f9c68;"></span>Sudah Input (0)
-        </button>
-        <button class="subpill-btn" data-subtab="selesai" type="button">
-          <span class="status-row-dot" style="background-color: var(--c-selesai);"></span>Selesai (0)
-        </button>
-        <button class="subpill-btn" data-subtab="berjalan" type="button">
-          <span class="status-row-dot" style="background-color: var(--c-progress);"></span>Berjalan (0)
-        </button>
-        <button class="subpill-btn" data-subtab="menunggu" type="button">
-          <span class="status-row-dot" style="background-color: var(--c-belum);"></span>Menunggu (0)
-        </button>
-        <button class="subpill-btn" data-subtab="ditolak" type="button">
-          <span class="status-row-dot" style="background-color: var(--c-ditolak);"></span>Ditolak (0)
-        </button>
-        <button class="subpill-btn" data-subtab="tidak_lengkap" type="button">
-          <span class="status-row-dot" style="background-color: var(--c-kosong);"></span>Data Tidak Lengkap (0)
-        </button>
-      </div>
-
-      <!-- Search Box -->
-      <div class="mb-3">
-        <input
-          id="searchInput"
-          type="search"
-          class="notion-input w-full px-3.5 py-2.5 text-sm"
-          placeholder="Cari..."
-          autocomplete="off"
-        />
-      </div>
-
       <!-- Count Label -->
-      <div id="tableCountLabel" class="text-xs sm:text-sm mb-3" style="color: var(--text-muted);">0 Usulan</div>
+      <div id="tableCountLabel" class="text-xs sm:text-sm mb-2.5" style="color: var(--text-muted);">0 Usulan</div>
 
       <!-- Responsive Scrollable Table (Desktop & Tablet) -->
       <div class="table-wrap hidden md:block">
@@ -849,8 +904,41 @@
       dataSource: 'live',
       lastSync: null,
       syncLabel: 'Update terakhir',
-      admin: null // { email, pin } jika sudah login
+      admin: null // { email, token } jika sudah login
     };
+
+    const ADMIN_SESSION_KEY = 'asmas_admin_session_v1';
+
+    function saveAdminSession(email, token, ttlSeconds = 60 * 60 * 24 * 7) {
+      try {
+        localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
+          email,
+          token,
+          exp: Date.now() + ttlSeconds * 1000
+        }));
+      } catch (_) {}
+    }
+
+    function loadAdminSession() {
+      try {
+        const raw = localStorage.getItem(ADMIN_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.email || !parsed.token || (parsed.exp && Date.now() > parsed.exp)) {
+          localStorage.removeItem(ADMIN_SESSION_KEY);
+          return null;
+        }
+        return { email: parsed.email, token: parsed.token };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearAdminSession() {
+      try {
+        localStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (_) {}
+    }
 
     /* ================================================================
        UTILITAS PEMROSESAN DATA & FORMAT
@@ -1972,7 +2060,7 @@
           body: JSON.stringify({
             action: 'update',
             email: state.admin.email,
-            pin: state.admin.pin,
+            token: state.admin.token,
             rowIndex: d.rowIndex,
             kode: d.kode,
             sumber: d.sumber,
@@ -2108,9 +2196,11 @@
           });
           const result = await res.json();
           if (!result.success) throw new Error(result.error || 'Login gagal');
-          state.admin = { email, pin };
+          state.admin = { email: result.email || email, token: result.token };
+          saveAdminSession(state.admin.email, state.admin.token, result.expiresInSeconds);
           updateAdminButtonUI();
           closeLoginModal();
+          showToast('Login admin berhasil.');
         } catch (err) {
           errEl.textContent = err.message;
           errEl.classList.remove('hidden');
@@ -2120,11 +2210,22 @@
         }
       });
 
-      document.getElementById('logoutAdminBtn').addEventListener('click', () => {
+      document.getElementById('logoutAdminBtn').addEventListener('click', async () => {
+        if (state.admin && state.admin.token) {
+          try {
+            await fetch(CONFIG.APPS_SCRIPT_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'logout', token: state.admin.token })
+            });
+          } catch (_) {}
+        }
+        clearAdminSession();
         state.admin = null;
         document.getElementById('adminPinInput').value = '';
         updateAdminButtonUI();
         closeLoginModal();
+        showToast('Logout berhasil.');
       });
 
       // Filters
@@ -2146,6 +2247,7 @@
       const tabTindakLanjut = document.getElementById('tabTindakLanjut');
       const viewRingkasan = document.getElementById('viewRingkasan');
       const viewTindakLanjut = document.getElementById('viewTindakLanjut');
+      const detailStickyControls = document.getElementById('detailStickyControls');
 
       tabRingkasan.addEventListener('click', () => {
         state.activeTab = 'ringkasan';
@@ -2153,6 +2255,7 @@
         tabTindakLanjut.classList.remove('active');
         viewRingkasan.classList.remove('hidden');
         viewTindakLanjut.classList.add('hidden');
+        if (detailStickyControls) detailStickyControls.classList.add('hidden');
       });
 
       tabTindakLanjut.addEventListener('click', () => {
@@ -2161,6 +2264,7 @@
         tabRingkasan.classList.remove('active');
         viewTindakLanjut.classList.remove('hidden');
         viewRingkasan.classList.add('hidden');
+        if (detailStickyControls) detailStickyControls.classList.remove('hidden');
       });
 
       // KPI Shortcut Cards
@@ -2176,6 +2280,7 @@
           tabRingkasan.classList.remove('active');
           viewTindakLanjut.classList.remove('hidden');
           viewRingkasan.classList.add('hidden');
+          if (detailStickyControls) detailStickyControls.classList.remove('hidden');
 
           renderTindakLanjut();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2228,6 +2333,11 @@
     // Inisialisasi aplikasi saat halaman dimuat
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      const savedSession = loadAdminSession();
+      if (savedSession) {
+        state.admin = savedSession;
+      }
+      updateAdminButtonUI();
       setupEvents();
       loadData();
     });
