@@ -619,7 +619,7 @@
     }
     .has-tooltip:hover::after { opacity: 1; }
 
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .section-header { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 6px; }
     .section-title { font-size: 0.86rem; font-weight: 700; color: var(--text); }
     .section-count {
       font-size: 0.7rem;
@@ -894,24 +894,19 @@
   <!-- SESI 1: DAFTAR LOKASI -->
   <main class="page">
     <div class="sticky-s1">
-      <h1 class="page-title">Tracker Material SDA Cempaka Putih</h1>
+      <h1 class="page-title">Tracker Material SDA<br />Kecamatan Cempaka Putih</h1>
 
       <div class="controls-panel">
         <div class="source-row">
           <select id="sumberSelect" aria-label="Sumber Data">
             <option value="">Pilih Sumber Data...</option>
           </select>
-          <button type="button" id="refreshBtn" class="btn-refresh" disabled title="Tarik Ulang Data Terbaru">
-            <span class="refresh-icon">↻</span>
-            <span class="refresh-text">Refresh</span>
-          </button>
         </div>
 
         <div id="filterRows" class="filter-rows hidden">
           <div id="ppjuFilterGroup" class="pill-group hidden" role="group" aria-label="Filter PPJU">
             <span class="pill-group-label">PPJU</span>
             <div id="ppjuPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
-            <button type="button" id="resetPpjuBtn" class="pill-reset-icon" title="Reset Filter PPJU" disabled>↺</button>
           </div>
         </div>
 
@@ -1085,11 +1080,9 @@
     const topbarRefreshBtn = document.getElementById('topbarRefreshBtn');
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const sumberSelect = document.getElementById('sumberSelect');
-    const refreshBtn = document.getElementById('refreshBtn');
     const filterRows = document.getElementById('filterRows');
     const ppjuFilterGroup = document.getElementById('ppjuFilterGroup');
     const ppjuPills = document.getElementById('ppjuPills');
-    const resetPpjuBtn = document.getElementById('resetPpjuBtn');
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     const dirMetaBar = document.getElementById('dirMetaBar');
@@ -1266,8 +1259,6 @@
       currentSourceLabel = srcObj ? srcObj.label : key;
       loadingBox.classList.remove('hidden');
       errorBox.classList.add('hidden');
-      refreshBtn.disabled = true;
-      refreshBtn.classList.add('loading');
       topbarRefreshBtn.classList.add('loading');
 
       try {
@@ -1276,7 +1267,6 @@
         rawRows = res.data || [];
         buildLocations();
         loadingBox.classList.add('hidden');
-        refreshBtn.disabled = false;
         searchInput.disabled = false;
         filterRows.classList.remove('hidden');
         dirMetaBar.classList.remove('hidden');
@@ -1286,9 +1276,7 @@
         errorBox.textContent = err.message;
         errorBox.classList.remove('hidden');
       } finally {
-        refreshBtn.classList.remove('loading');
         topbarRefreshBtn.classList.remove('loading');
-        refreshBtn.disabled = false;
       }
     }
 
@@ -1347,7 +1335,6 @@
       ppjuPills.querySelectorAll('button').forEach(b => {
         b.classList.toggle('active', b.dataset.ppju === activePpju);
       });
-      resetPpjuBtn.disabled = !activePpju;
 
       const baseLocations = allLocations.filter(loc => {
         if (activePpju && loc.ppju !== activePpju) return false;
@@ -1607,7 +1594,6 @@
     sumberSelect.addEventListener('change', () => {
       if (sumberSelect.value) loadSourceData(sumberSelect.value);
     });
-    refreshBtn.addEventListener('click', () => { if (currentSourceKey) loadSourceData(currentSourceKey); });
     topbarRefreshBtn.addEventListener('click', () => { if (currentSourceKey) loadSourceData(currentSourceKey); });
 
     themeToggleBtn.addEventListener('click', () => {
@@ -1619,7 +1605,6 @@
 
     searchInput.addEventListener('input', applyFilters);
     clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; applyFilters(); });
-    resetPpjuBtn.addEventListener('click', () => { activePpju = ''; applyFilters(); });
 
     document.querySelectorAll('[data-mat-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
