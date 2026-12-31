@@ -89,6 +89,9 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
       background-color: var(--bg);
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -523,6 +526,8 @@
       position: sticky;
       top: 0;
       z-index: 30;
+      width: 100%;
+      max-width: 100%;
       background-color: var(--bg);
       border-bottom: 1px solid var(--border);
       padding-top: 0.65rem;
@@ -545,18 +550,23 @@
       .compact-filter-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.4rem;
+        gap: 0.35rem;
+        width: 100%;
       }
       .compact-filter-grid .notion-select {
         width: 100%;
-        padding: 0.35rem 1.45rem 0.35rem 0.5rem;
-        font-size: 0.74rem;
-        background-position: right 0.4rem center;
+        min-width: 0;
+        padding: 0.35rem 1.35rem 0.35rem 0.45rem;
+        font-size: 0.72rem;
+        background-position: right 0.35rem center;
       }
       .compact-subtabs {
         display: flex;
         flex-wrap: nowrap;
         overflow-x: auto;
+        width: 100%;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
         gap: 0.35rem;
         padding-bottom: 0.25rem;
       }
@@ -575,7 +585,7 @@
   <div id="toastNotif" role="status" aria-live="polite"></div>
 
   <!-- Main Centered Container -->
-  <main class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 sm:pb-12">
+  <main class="w-full max-w-5xl mx-auto px-3 sm:px-6 pb-8 sm:pb-12 overflow-x-clip">
 
     <!-- Sticky Freeze Wrapper (Header sampai Kotak Cari) -->
     <div id="stickyTopArea" class="sticky-freeze-area mb-4">
