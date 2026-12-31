@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pantau ASMAS SDA Cempaka Putih</title>
+  <title>Pantau ASMAS</title>
   <!-- Load Google Font Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -90,13 +90,15 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
       background-color: var(--bg);
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       transition: background-color 0.22s ease, color 0.22s ease;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: clip;
     }
 
     .notion-card {
@@ -523,11 +525,11 @@
 
     /* Sticky Freeze Container & Compact Mobile Controls */
     .sticky-freeze-area {
+      position: -webkit-sticky;
       position: sticky;
       top: 0;
       z-index: 30;
       width: 100%;
-      max-width: 100%;
       background-color: var(--bg);
       border-bottom: 1px solid var(--border);
       padding-top: 0.65rem;
@@ -549,9 +551,10 @@
       }
       .compact-filter-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
         gap: 0.35rem;
         width: 100%;
+        align-items: end;
       }
       .compact-filter-grid .notion-select {
         width: 100%;
@@ -562,18 +565,50 @@
       }
       .compact-subtabs {
         display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
+        flex-wrap: wrap;
         width: 100%;
         max-width: 100%;
-        -webkit-overflow-scrolling: touch;
-        gap: 0.35rem;
+        gap: 0.3rem;
         padding-bottom: 0.25rem;
       }
       .compact-subtabs .subpill-btn {
         flex: 0 0 auto;
-        padding: 0.28rem 0.6rem;
-        font-size: 0.74rem;
+        padding: 0.24rem 0.5rem;
+        font-size: 0.68rem;
+      }
+    }
+
+    /* Reset Filter Button State */
+    .reset-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--text-muted);
+      opacity: 0.45;
+      cursor: not-allowed;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .reset-filter-btn.is-active {
+      opacity: 1;
+      cursor: pointer;
+      background-color: var(--b-ditolak-bg);
+      color: var(--b-ditolak-text);
+      border-color: rgba(201, 115, 115, 0.55);
+    }
+    .reset-filter-btn.is-active:hover {
+      filter: brightness(1.06);
+    }
+    @media (max-width: 640px) {
+      .reset-filter-btn {
+        width: 28px;
+        height: 28px;
       }
     }
   </style>
@@ -585,7 +620,7 @@
   <div id="toastNotif" role="status" aria-live="polite"></div>
 
   <!-- Main Centered Container -->
-  <main class="w-full max-w-5xl mx-auto px-3 sm:px-6 pb-8 sm:pb-12 overflow-x-clip">
+  <main class="w-full max-w-5xl mx-auto px-3 sm:px-6 pb-8 sm:pb-12">
 
     <!-- Sticky Freeze Wrapper (Header sampai Kotak Cari) -->
     <div id="stickyTopArea" class="sticky-freeze-area mb-4">
@@ -596,7 +631,7 @@
             <div class="text-2xl sm:text-4xl leading-none select-none shrink-0" aria-hidden="true">🔭</div>
             <div class="min-w-0">
               <h1 class="text-base sm:text-3xl font-bold tracking-tight truncate">
-                Pantau ASMAS SDA Cempaka Putih
+                Pantau ASMAS
               </h1>
               <!-- Live Connection Status Subtitle -->
               <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] sm:text-xs" style="color: var(--text-muted);">
@@ -639,7 +674,7 @@
         </div>
       </header>
 
-      <!-- Filter Bar (Compact 3 columns on mobile, flex on desktop) -->
+      <!-- Filter Bar (Compact 3 columns + Reset on mobile, flex on desktop) -->
       <section class="compact-filter-grid sm:flex sm:flex-wrap sm:items-end sm:gap-3 mb-2.5 sm:mb-4" aria-label="Filter data">
         <div class="flex flex-col gap-0.5 sm:gap-1 min-w-0">
           <label for="filterSumber" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider truncate" style="color: var(--text-muted);">Sumber</label>
@@ -659,44 +694,60 @@
             <option value="ALL">Semua</option>
           </select>
         </div>
+        <button id="resetFilterBtn" type="button" class="reset-filter-btn" disabled title="Tidak ada filter aktif" aria-label="Reset filter Sumber, Tahun, dan Kelurahan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+        </button>
       </section>
 
       <!-- Primary Tab Navigation (Compact 1 row) -->
-      <nav class="flex flex-row items-center gap-2 mb-1 sm:mb-2" aria-label="Navigasi utama">
-        <button id="tabRingkasan" class="tab-btn active inline-flex items-center gap-1.5 text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2" type="button" title="Ringkasan (Beranda)" aria-label="Ringkasan (Beranda)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-          <span>Beranda</span>
-        </button>
-        <button id="tabTindakLanjut" class="tab-btn text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2" type="button">Lihat Detail Data</button>
+      <nav class="flex flex-row items-center justify-between gap-2 mb-1 sm:mb-2" aria-label="Navigasi utama">
+        <div class="flex flex-row items-center gap-2 min-w-0">
+          <button id="tabRingkasan" class="tab-btn active inline-flex items-center gap-1.5 text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2" type="button" title="Ringkasan (Beranda)" aria-label="Ringkasan (Beranda)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Beranda</span>
+          </button>
+          <button id="tabTindakLanjut" class="tab-btn text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2" type="button">Lihat Detail Data</button>
+        </div>
       </nav>
 
       <!-- Sticky Detail Controls (Status Chips + Search Input) -->
       <div id="detailStickyControls" class="hidden pt-2 mt-1" style="border-top: 1px solid var(--border);">
-        <!-- Multi-Select Status Filter Chips (Horizontal scroll on mobile) -->
-        <div id="subTabBar" class="compact-subtabs no-scrollbar sm:flex sm:flex-wrap items-center gap-1.5 pb-1.5 mb-1.5">
-          <button class="subpill-btn active" data-subtab="belum_input" type="button">
-            <span class="status-row-dot" style="background-color: #9bbf67;"></span>Belum Input (0)
-          </button>
-          <button class="subpill-btn" data-subtab="sudah_input" type="button">
-            <span class="status-row-dot" style="background-color: #3f9c68;"></span>Sudah Input (0)
-          </button>
-          <button class="subpill-btn" data-subtab="selesai" type="button">
-            <span class="status-row-dot" style="background-color: var(--c-selesai);"></span>Selesai (0)
-          </button>
-          <button class="subpill-btn" data-subtab="berjalan" type="button">
-            <span class="status-row-dot" style="background-color: var(--c-progress);"></span>Berjalan (0)
-          </button>
-          <button class="subpill-btn" data-subtab="menunggu" type="button">
-            <span class="status-row-dot" style="background-color: var(--c-belum);"></span>Menunggu (0)
-          </button>
-          <button class="subpill-btn" data-subtab="ditolak" type="button">
-            <span class="status-row-dot" style="background-color: var(--c-ditolak);"></span>Ditolak (0)
-          </button>
-          <button class="subpill-btn" data-subtab="tidak_lengkap" type="button">
-            <span class="status-row-dot" style="background-color: var(--c-kosong);"></span>Data Tidak Lengkap (0)
+        <!-- Multi-Select Status Filter Chips (Wrap all visible on mobile) -->
+        <div class="flex items-start justify-between gap-2 mb-1.5">
+          <div id="subTabBar" class="compact-subtabs flex flex-wrap items-center gap-1.5 pb-1.5 flex-1 min-w-0">
+            <button class="subpill-btn active" data-subtab="belum_input" type="button">
+              <span class="status-row-dot" style="background-color: #9bbf67;"></span>Belum Input (0)
+            </button>
+            <button class="subpill-btn" data-subtab="sudah_input" type="button">
+              <span class="status-row-dot" style="background-color: #3f9c68;"></span>Sudah Input (0)
+            </button>
+            <button class="subpill-btn" data-subtab="selesai" type="button">
+              <span class="status-row-dot" style="background-color: var(--c-selesai);"></span>Selesai (0)
+            </button>
+            <button class="subpill-btn" data-subtab="berjalan" type="button">
+              <span class="status-row-dot" style="background-color: var(--c-progress);"></span>Berjalan (0)
+            </button>
+            <button class="subpill-btn" data-subtab="menunggu" type="button">
+              <span class="status-row-dot" style="background-color: var(--c-belum);"></span>Menunggu (0)
+            </button>
+            <button class="subpill-btn" data-subtab="ditolak" type="button">
+              <span class="status-row-dot" style="background-color: var(--c-ditolak);"></span>Ditolak (0)
+            </button>
+            <button class="subpill-btn" data-subtab="tidak_lengkap" type="button">
+              <span class="status-row-dot" style="background-color: var(--c-kosong);"></span>Data Tidak Lengkap (0)
+            </button>
+          </div>
+          <button id="resetDetailFiltersBtn" type="button" class="reset-filter-btn" disabled title="Reset filter status & pencarian" aria-label="Reset filter status & pencarian">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
           </button>
         </div>
 
@@ -1410,18 +1461,38 @@
       const extraKels = [...new Set(state.rawData.map(d => d.kelurahan))].filter(k => !baseKels.includes(k));
       const allKels = [...baseKels, ...extraKels];
 
-      sumberSelect.innerHTML = `<option value="ALL">Semua</option>` +
-        allSumbers.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      const fillOptions = (selectEl, items, currentVal) => {
+        if (!selectEl) return;
+        selectEl.innerHTML = `<option value="ALL">Semua</option>` +
+          items.map(item => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join('');
+        if (currentVal && (currentVal === 'ALL' || items.includes(currentVal))) {
+          selectEl.value = currentVal;
+        } else {
+          selectEl.value = 'ALL';
+        }
+      };
 
-      tahunSelect.innerHTML = `<option value="ALL">Semua</option>` +
-        tahuns.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+      fillOptions(sumberSelect, allSumbers, state.filters.sumber);
+      fillOptions(tahunSelect, tahuns, state.filters.tahun);
+      fillOptions(kelSelect, allKels, state.filters.kelurahan);
 
-      kelSelect.innerHTML = `<option value="ALL">Semua</option>` +
-        allKels.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+      state.filters.sumber = sumberSelect.value;
+      state.filters.tahun = tahunSelect.value;
+      state.filters.kelurahan = kelSelect.value;
+    }
 
-      sumberSelect.value = state.filters.sumber;
-      tahunSelect.value = state.filters.tahun;
-      kelSelect.value = state.filters.kelurahan;
+    function updateResetFilterButtonUI() {
+      const btn = document.getElementById('resetFilterBtn');
+      if (!btn) return;
+      const hasActive =
+        state.filters.sumber !== 'ALL' ||
+        state.filters.tahun !== 'ALL' ||
+        state.filters.kelurahan !== 'ALL';
+      btn.disabled = !hasActive;
+      btn.classList.toggle('is-active', hasActive);
+      btn.title = hasActive
+        ? 'Reset filter Sumber, Tahun, dan Kelurahan'
+        : 'Tidak ada filter aktif';
     }
 
     function applyFiltersAndRender() {
@@ -1432,6 +1503,7 @@
         return true;
       });
 
+      updateResetFilterButtonUI();
       renderRingkasan();
       renderTindakLanjut();
     }
@@ -1657,6 +1729,17 @@
         btn.innerHTML = `<span class="status-row-dot" style="background-color: ${dotColors[key]};"></span>${labels[key]} (${sets[key].length})`;
         btn.classList.toggle('active', state.activeSubTabs.has(key));
       });
+
+      // Update status tombol ikon reset filter lanjutan (status chips & pencarian)
+      const resetDetailBtn = document.getElementById('resetDetailFiltersBtn');
+      if (resetDetailBtn) {
+        const hasDetailFilter = state.activeSubTabs.size > 0 || state.searchQuery.trim() !== '';
+        resetDetailBtn.disabled = !hasDetailFilter;
+        resetDetailBtn.classList.toggle('is-active', hasDetailFilter);
+        resetDetailBtn.title = hasDetailFilter
+          ? 'Reset filter status & pencarian'
+          : 'Tidak ada filter status aktif';
+      }
 
       const q = state.searchQuery.toLowerCase().trim();
       const activeKeys = Array.from(state.activeSubTabs);
@@ -2250,6 +2333,21 @@
       document.getElementById('filterKelurahan').addEventListener('change', (e) => {
         state.filters.kelurahan = e.target.value;
         applyFiltersAndRender();
+      });
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        state.filters.sumber = 'ALL';
+        state.filters.tahun = 'ALL';
+        state.filters.kelurahan = 'ALL';
+        document.getElementById('filterSumber').value = 'ALL';
+        document.getElementById('filterTahun').value = 'ALL';
+        document.getElementById('filterKelurahan').value = 'ALL';
+        applyFiltersAndRender();
+      });
+      document.getElementById('resetDetailFiltersBtn').addEventListener('click', () => {
+        state.activeSubTabs.clear();
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        renderTindakLanjut();
       });
 
       // Primary Tabs
