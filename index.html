@@ -449,15 +449,18 @@
     }
 
     #modalCancelBtn:hover {
-      color: var(--text) !important;
-      border-color: var(--text-muted) !important;
-      background-color: rgba(255, 255, 255, 0.1) !important;
+      color: #f87171 !important;
+      border-color: rgba(248, 113, 113, 0.6) !important;
+      background-color: rgba(239, 68, 68, 0.16) !important;
     }
     html[data-theme="light"] #modalCancelBtn:hover {
-      background-color: rgba(0, 0, 0, 0.08) !important;
+      color: #dc2626 !important;
+      border-color: rgba(220, 38, 38, 0.5) !important;
+      background-color: rgba(239, 68, 68, 0.12) !important;
     }
     #modalCancelBtn:active {
-      background-color: rgba(255, 255, 255, 0.18) !important;
+      color: #fca5a5 !important;
+      background-color: rgba(239, 68, 68, 0.28) !important;
       transform: scale(0.97);
     }
 
@@ -1427,10 +1430,12 @@
       const editBtn = document.getElementById('modalEditBtn');
       const saveBtn = document.getElementById('modalSaveBtn');
       const cancelBtn = document.getElementById('modalCancelBtn');
+      const closeBtn = document.getElementById('modalCloseBtn');
 
       editBtn.classList.toggle('hidden', !(state.admin.loggedIn && !state.isEditing));
       saveBtn.classList.toggle('hidden', !(state.admin.loggedIn && state.isEditing));
       cancelBtn.classList.toggle('hidden', !(state.admin.loggedIn && state.isEditing));
+      closeBtn.classList.toggle('hidden', state.admin.loggedIn && state.isEditing);
 
       const body = document.getElementById('modalBody');
       if (!state.isEditing) {
