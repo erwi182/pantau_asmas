@@ -90,15 +90,12 @@
       margin: 0;
       padding: 0;
       width: 100%;
+      max-width: 100%;
       background-color: var(--bg);
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       transition: background-color 0.22s ease, color 0.22s ease;
       -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      overflow-x: clip;
     }
 
     .notion-card {
@@ -530,10 +527,18 @@
       top: 0;
       z-index: 30;
       width: 100%;
+      max-width: 100%;
       background-color: var(--bg);
       border-bottom: 1px solid var(--border);
       padding-top: 0.65rem;
       padding-bottom: 0.5rem;
+      box-sizing: border-box;
+    }
+
+    .content-safe-x {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     .no-scrollbar {
@@ -767,7 +772,7 @@
     <!-- ============================
          TAB 1: RINGKASAN
          ============================ -->
-    <section id="viewRingkasan" class="fade-in">
+    <section id="viewRingkasan" class="fade-in content-safe-x">
       <!-- Total & Stacked Bar -->
       <div class="mb-8">
         <h2 id="summaryHeadline" class="text-lg font-semibold mb-3">0 Usulan, Sampai di Mana?</h2>
@@ -829,7 +834,7 @@
     <!-- ============================
          TAB 2: DETAIL DATA
          ============================ -->
-    <section id="viewTindakLanjut" class="hidden fade-in">
+    <section id="viewTindakLanjut" class="hidden fade-in content-safe-x">
       <!-- Count Label -->
       <div id="tableCountLabel" class="text-xs sm:text-sm mb-2.5" style="color: var(--text-muted);">0 Usulan</div>
 
