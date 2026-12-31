@@ -3,1784 +3,1537 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tracker Material SDA Cempaka Putih</title>
+  <title>Pantau ASMAS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-sidebar: #f7f7f5;
+      --bg: #141414;
+      --bg-elevated: #1c1c1c;
+      --bg-hover: #252525;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #ededed;
+      --text-muted: #9b9b9b;
+      --c-selesai: #529e72;
+      --c-progress: #527da5;
+      --c-belum: #c4914a;
+      --c-ditolak: #b86060;
+      --c-sudah-input: #3b9c6e;
+      --c-belum-input: #8da64c;
+      --c-incomplete: #8a8a8a;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f7f6f3;
+      --bg-elevated: #ffffff;
       --bg-hover: #efefec;
-      --card-bg: #ffffff;
-      --text: #1f1f1d;
-      --text-body: #37352f;
-      --text-muted: #6f6e69;
-      --text-light: #9b9a97;
-      --border: #e9e9e7;
-      --border-strong: #d6d5d1;
-      --topbar-bg: rgba(255, 255, 255, 0.94);
-      --tag-bg-subtle: rgba(15, 15, 15, 0.05);
-
-      --habis-accent: #c85a53;
-      --habis-bg: #fdf2f2;
-      --habis-badge-bg: #f8dfdf;
-      --habis-badge-text: #8c2f29;
-      --habis-border: #ecc8c6;
-
-      --sisa-accent: #3d75b5;
-      --sisa-bg: #f1f6fc;
-      --sisa-badge-bg: #dbe8f8;
-      --sisa-badge-text: #1f4f85;
-      --sisa-border: #c5dbf2;
-
-      --utuh-accent: #b88435;
-      --utuh-bg: #fcf8f0;
-      --utuh-badge-bg: #f3e6cf;
-      --utuh-badge-text: #7a541a;
-      --utuh-border: #e8d2ac;
-
-      --closed-bg: #ebf5ee;
-      --closed-text: #276740;
-      --closed-border: #c4e2ce;
-      --closed-dot: #3a8f5c;
-
-      --ppju-0-bg: #e8ecfc; --ppju-0-text: #343d96; --ppju-0-border: #cbd3f8; --ppju-0-active: #4752b8;
-      --ppju-1-bg: #fce8ec; --ppju-1-text: #94233d; --ppju-1-border: #f5c9d2; --ppju-1-active: #b83250;
-      --ppju-2-bg: #e5f5eb; --ppju-2-text: #1e633b; --ppju-2-border: #bfe5ce; --ppju-2-active: #277d4b;
-      --ppju-3-bg: #fcf0e4; --ppju-3-text: #8f4318; --ppju-3-border: #f5d8bc; --ppju-3-active: #b55722;
+      --border: rgba(0, 0, 0, 0.09);
+      --border-strong: rgba(0, 0, 0, 0.18);
+      --text: #202020;
+      --text-muted: #666666;
     }
 
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #121212;
-      --bg-sidebar: #181818;
-      --bg-hover: #242424;
-      --card-bg: #1a1a1a;
-      --text: #ececec;
-      --text-body: #d0d0ce;
-      --text-muted: #989894;
-      --text-light: #6b6b67;
-      --border: #2a2a28;
-      --border-strong: #3d3d3a;
-      --topbar-bg: rgba(18, 18, 18, 0.94);
-      --tag-bg-subtle: rgba(255, 255, 255, 0.06);
+    * { box-sizing: border-box; }
 
-      /* Muted Soft Dark Palette */
-      --habis-accent: #b85c5a;
-      --habis-bg: #281c1e;
-      --habis-badge-bg: #362225;
-      --habis-badge-text: #c86f6d;
-      --habis-border: #442b2e;
-
-      --sisa-accent: #4e83c2;
-      --sisa-bg: #18202c;
-      --sisa-badge-bg: #1f2b3c;
-      --sisa-badge-text: #6492cb;
-      --sisa-border: #28374d;
-
-      --utuh-accent: #b9843b;
-      --utuh-bg: #262016;
-      --utuh-badge-bg: #332a1b;
-      --utuh-badge-text: #cc974b;
-      --utuh-border: #423521;
-
-      --closed-bg: #192420;
-      --closed-text: #63a97b;
-      --closed-border: #284035;
-      --closed-dot: #4d9b6a;
-
-      --ppju-0-bg: #1e2340; --ppju-0-text: #9aa7f0; --ppju-0-border: #323b6e; --ppju-0-active: #4752b8;
-      --ppju-1-bg: #361c24; --ppju-1-text: #e695a5; --ppju-1-border: #592a38; --ppju-1-active: #b83250;
-      --ppju-2-bg: #182e22; --ppju-2-text: #7ecfa0; --ppju-2-border: #274f39; --ppju-2-active: #277d4b;
-      --ppju-3-bg: #332116; --ppju-3-text: #e6ae7a; --ppju-3-border: #573723; --ppju-3-active: #b55722;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
-      color: var(--text-body);
-      line-height: 1.4;
+      color: var(--text);
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      transition: background-color 0.2s, color 0.2s;
     }
 
-    .hidden { display: none !important; }
-
-    /* TOPBAR */
-    .topbar {
+    .sticky-freeze-area {
+      position: -webkit-sticky;
       position: sticky;
       top: 0;
       z-index: 30;
-      height: 46px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--topbar-bg);
-      backdrop-filter: blur(8px);
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--bg);
       border-bottom: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      padding-top: 0.75rem;
+      padding-bottom: 0.65rem;
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
-    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: 8px; }
+    .notion-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
 
-    .breadcrumb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .breadcrumb-current { color: var(--text); font-weight: 600; }
+    .notion-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.4rem 1.75rem 0.4rem 0.65rem;
+      font-size: 0.8rem;
+      line-height: 1.25;
+      height: 36px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9b9b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem center;
+      background-size: 12px 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .notion-select:focus {
+      outline: none;
+      border-color: var(--text-muted);
+    }
+    .notion-select.is-placeholder {
+      color: rgba(237, 237, 237, 0.45);
+    }
+    html[data-theme="light"] .notion-select.is-placeholder {
+      color: rgba(32, 32, 32, 0.45);
+    }
 
-    .role-badge {
+    .multi-dd {
+      position: relative;
+      display: inline-block;
+    }
+    .multi-dd-btn {
       display: inline-flex;
       align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      justify-content: space-between;
+      gap: 0.35rem;
+      height: 28px;
+      padding: 0 0.5rem;
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border-strong);
-      background: var(--bg-sidebar);
-      color: var(--text-muted);
-      letter-spacing: 0.01em;
+      color: var(--text);
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease;
     }
-    .role-badge.is-admin {
-      background: var(--closed-bg);
-      color: var(--closed-text);
-      border-color: var(--closed-border);
+    .multi-dd-btn.is-placeholder {
+      color: rgba(237, 237, 237, 0.45);
+    }
+    html[data-theme="light"] .multi-dd-btn.is-placeholder {
+      color: rgba(32, 32, 32, 0.45);
+    }
+    .multi-dd-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 50;
+      min-width: 120px;
+      max-height: 200px;
+      overflow-y: auto;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+      display: none;
+    }
+    .multi-dd-menu.open {
+      display: block;
+    }
+    .multi-dd-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .multi-dd-item:hover {
+      background-color: var(--bg-hover);
+    }
+    .multi-dd-item input[type="checkbox"] {
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+    .notion-input {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .notion-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+    .notion-input:focus {
+      outline: none;
+      border-color: var(--text-muted);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+    html[data-theme="light"] .notion-input:focus {
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    .seg-bar {
+      position: relative;
+      display: flex;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 9999px;
+      background-color: var(--bg-hover);
+    }
+    .seg-item {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .seg-item:hover {
+      opacity: 0.8;
+    }
+    .progress-tooltip {
+      position: fixed;
+      z-index: 95;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -110%);
+      transition: opacity 0.12s ease;
+      white-space: nowrap;
+    }
+    .progress-tooltip.show {
+      opacity: 1;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border-strong);
-      background: var(--bg-sidebar);
-      color: var(--text-body);
-      border-radius: 6px;
+      color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.88rem;
-      line-height: 1;
-      transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
     }
-    .icon-btn:hover:not(:disabled) {
-      background: var(--bg-hover);
-      border-color: var(--text-muted);
+    .icon-btn:hover {
       color: var(--text);
+      background-color: var(--bg-hover);
     }
-    .icon-btn:active:not(:disabled) { transform: scale(0.95); }
-    .icon-btn.is-active { border-color: var(--sisa-accent); color: var(--sisa-badge-text); }
-    .icon-btn.is-confirm { background: var(--closed-bg); color: var(--closed-text); border-color: var(--closed-border); }
-    .icon-btn.is-confirm:hover:not(:disabled) { background: var(--closed-dot); color: #fff; border-color: var(--closed-dot); }
-    .icon-btn:disabled,
-    .icon-btn.is-confirm:disabled {
-      opacity: 0.3;
-      filter: grayscale(0.6);
+
+    .reset-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      opacity: 0.45;
       cursor: not-allowed;
-      pointer-events: none;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
     }
-    .icon-btn.loading { animation: spin 0.9s linear infinite; }
-
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .page {
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 12px 48px;
+    .reset-filter-btn.is-active {
+      opacity: 1;
+      cursor: pointer;
+      color: #e07b7b;
+      border-color: rgba(184, 96, 96, 0.55);
+      background-color: rgba(184, 96, 96, 0.14);
     }
-
-    /* STICKY HEADER SESI 1 */
-    .sticky-s1 {
-      position: sticky;
-      top: 46px;
-      z-index: 20;
-      background: var(--bg);
-      padding-top: 12px;
-      padding-bottom: 6px;
+    .reset-filter-btn.is-active:hover {
+      background-color: rgba(184, 96, 96, 0.24);
     }
 
-    .page-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      line-height: 1.24;
-      margin-bottom: 10px;
-      word-break: break-word;
-    }
-
-    .callout {
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 11px 13px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      display: flex;
+    .tab-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin: 12px 0;
-    }
-    .callout-error {
-      background: var(--habis-bg);
-      border-color: var(--habis-border);
-      color: var(--habis-badge-text);
-    }
-
-    .controls-panel {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
       border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .source-row { display: flex; align-items: stretch; gap: 8px; }
-    .source-row select { flex: 1; min-width: 0; }
-
-    select, .search-input {
-      width: 100%;
-      padding: 8px 11px;
-      font-size: 0.86rem;
-      font-family: inherit;
-      color: var(--text);
-      background-color: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      outline: none;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-    select:focus, .search-input:focus {
-      border-color: var(--sisa-accent);
-      box-shadow: 0 0 0 2px rgba(78, 131, 194, 0.18);
-    }
-
-    .btn-refresh {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 0 12px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background-color: var(--bg-sidebar);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.15s, color 0.15s;
-    }
-    .btn-refresh:hover:not(:disabled) { background: var(--bg-hover); color: var(--text); }
-    .btn-refresh:disabled { opacity: 0.38; cursor: not-allowed; }
-    .btn-refresh.loading .refresh-icon { animation: spin 0.9s linear infinite; display: inline-block; }
-    .refresh-text { display: none; }
-    @media (min-width: 480px) { .refresh-text { display: inline; } }
-
-    .search-wrap { position: relative; }
-    .search-input { padding-left: 32px; padding-right: 30px; }
-    .search-icon {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.82rem;
-      color: var(--text-light);
-      pointer-events: none;
-    }
-    .search-clear {
-      position: absolute;
-      right: 6px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
-      border: none;
-      background: transparent;
-      color: var(--text-light);
-      font-size: 1rem;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .search-clear:hover { background: var(--bg-hover); color: var(--text); }
-
-    .filter-rows { display: flex; flex-direction: column; gap: 6px; }
-    .pill-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-    .pill-group-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--text-light);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      min-width: 52px;
-    }
-
-    .pill-reset-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-sidebar);
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .pill-reset-icon:hover:not(:disabled) { background: var(--bg-hover); color: var(--text); }
-    .pill-reset-icon:disabled { opacity: 0.3; cursor: default; }
-
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-sidebar);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.14s;
-      user-select: none;
-      line-height: 1.35;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .pill-btn:hover { background: var(--bg-hover); color: var(--text); }
-    .pill-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; background: currentColor; opacity: 0.65; }
-
-    .status-running.active { background: var(--sisa-badge-bg); color: var(--sisa-badge-text); border-color: var(--sisa-border); }
-    .status-running.active .pill-dot { background: var(--sisa-accent); opacity: 1; }
-    .status-closed.active { background: var(--closed-bg); color: var(--closed-text); border-color: var(--closed-border); }
-    .status-closed.active .pill-dot { background: var(--closed-dot); opacity: 1; }
-
-    .ppju-color-0 { background: var(--ppju-0-bg); color: var(--ppju-0-text); border-color: var(--ppju-0-border); }
-    .ppju-color-1 { background: var(--ppju-1-bg); color: var(--ppju-1-text); border-color: var(--ppju-1-border); }
-    .ppju-color-2 { background: var(--ppju-2-bg); color: var(--ppju-2-text); border-color: var(--ppju-2-border); }
-    .ppju-color-3 { background: var(--ppju-3-bg); color: var(--ppju-3-text); border-color: var(--ppju-3-border); }
-    .pill-btn.ppju-color-0.active { background: var(--ppju-0-active); color: #fff; border-color: var(--ppju-0-active); }
-    .pill-btn.ppju-color-1.active { background: var(--ppju-1-active); color: #fff; border-color: var(--ppju-1-active); }
-    .pill-btn.ppju-color-2.active { background: var(--ppju-2-active); color: #fff; border-color: var(--ppju-2-active); }
-    .pill-btn.ppju-color-3.active { background: var(--ppju-3-active); color: #fff; border-color: var(--ppju-3-active); }
-
-    .dir-meta-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 2px 4px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .dir-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-    .stat-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 2px 8px;
-      cursor: pointer;
-      transition: background-color 0.14s, border-color 0.14s, color 0.14s;
-    }
-    .stat-btn:hover { background: var(--bg-hover); }
-    .stat-total { color: var(--text); font-weight: 700; }
-    .stat-total.active { background: var(--bg-sidebar); border-color: var(--border-strong); }
-    .stat-running { color: var(--sisa-badge-text); font-weight: 600; }
-    .stat-running.active { background: var(--sisa-badge-bg); border-color: var(--sisa-border); }
-    .stat-closed { color: var(--closed-text); font-weight: 600; }
-    .stat-closed.active { background: var(--closed-bg); border-color: var(--closed-border); }
-    .stat-sep { color: var(--text-light); }
-    .ppju-count { font-size: 0.65rem; opacity: 0.72; font-weight: 600; margin-left: 2px; }
-
-    .loc-card {
-      width: 100%;
-      text-align: left;
-      font-family: inherit;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--sisa-accent);
-      border-radius: 8px;
-      padding: 10px 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: background-color 0.14s, border-color 0.14s, transform 0.08s;
-    }
-    .loc-card.is-closed { border-left-color: var(--closed-dot); }
-    .loc-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
-    .loc-card:active { transform: scale(0.99); }
-
-    .loc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .loc-card-title { font-size: 0.9rem; font-weight: 600; color: var(--text); line-height: 1.32; word-break: break-word; }
-    .loc-card-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
-    .loc-item-count { font-size: 0.7rem; color: var(--text-light); font-variant-numeric: tabular-nums; }
-    .loc-card-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-muted); }
-    .loc-date { font-variant-numeric: tabular-nums; color: var(--text-light); }
-
-    .duration-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      background: var(--tag-bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-body);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .mini-badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-size: 0.69rem;
-      font-weight: 700;
-      line-height: 1.35;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .tag-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-    .tag-running { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); border: 1px solid var(--sisa-border); }
-    .tag-running .tag-dot { background-color: var(--sisa-accent); }
-    .tag-closed { background-color: var(--closed-bg); color: var(--closed-text); border: 1px solid var(--closed-border); }
-    .tag-closed .tag-dot { background-color: var(--closed-dot); }
-    .tag-habis { background-color: var(--habis-badge-bg); color: var(--habis-badge-text); border: 1px solid var(--habis-border); }
-    .tag-habis .tag-dot { background-color: var(--habis-accent); }
-    .tag-sisa { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); border: 1px solid var(--sisa-border); }
-    .tag-sisa .tag-dot { background-color: var(--sisa-accent); }
-    .tag-utuh { background-color: var(--utuh-badge-bg); color: var(--utuh-badge-text); border: 1px solid var(--utuh-border); }
-    .tag-utuh .tag-dot { background-color: var(--utuh-accent); }
-
-    /* SESI 2 OVERLAY (FROZEN HEADER, SCROLLABLE MATERIAL LIST) */
-    .detail-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-    .detail-sheet {
-      width: 100%;
-      max-width: 860px;
-      height: 92vh;
-      max-height: 92vh;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
-    }
-
-    .detail-frozen-top {
-      flex-shrink: 0;
-      padding: 12px 14px 8px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .detail-nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .nav-btns { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
-    .nav-loc-btn {
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-body);
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      padding: 5px 9px;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 165px;
-      transition: background 0.14s, color 0.14s;
-    }
-    .nav-loc-btn:hover:not(:disabled) { background: var(--bg-hover); color: var(--text); }
-    .nav-loc-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .nav-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .detail-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .properties-compact {
-      padding: 9px 12px;
-      margin-bottom: 10px;
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
       font-size: 0.8rem;
-    }
-    .prop-line-primary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
-    .prop-line-dates { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--text-muted); font-size: 0.78rem; }
-    .prop-date-label { color: var(--text-light); }
-    .prop-date-val { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-    .selesai-inline-edit { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .selesai-date-input {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 0.84rem;
-      font-family: inherit;
-      min-height: 34px;
-      max-width: 100%;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
       cursor: pointer;
-    }
-    .selesai-date-input.is-invalid {
-      border-color: var(--habis-accent);
-      background: var(--habis-bg);
-      color: var(--habis-badge-text);
-    }
-    #saveSelesaiBtn,
-    #cancelSelesaiBtn {
-      width: 34px !important;
-      height: 34px !important;
-      font-size: 0.95rem !important;
-    }
-
-    /* Small hover tooltip for pencil & material rows */
-    .has-tooltip { position: relative; }
-    .has-tooltip::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      bottom: calc(100% + 5px);
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111;
-      color: #fff;
-      border: 1px solid var(--border-strong);
-      font-size: 0.65rem;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 4px;
       white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.14s;
-      z-index: 60;
+      transition: all 0.15s ease;
     }
-    .has-tooltip:hover::after { opacity: 1; }
-
-    .section-header { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 6px; }
-    .section-title { font-size: 0.86rem; font-weight: 700; color: var(--text); }
-    .section-count {
-      font-size: 0.7rem;
+    .tab-btn:hover {
+      color: var(--text);
+      background-color: var(--bg-hover);
+    }
+    .tab-btn.active {
+      color: var(--text);
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
       font-weight: 600;
-      color: var(--text-body);
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border);
-      padding: 1px 8px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
     }
 
-    /* Single-line filter bar on mobile */
-    .filter-bar {
-      display: flex;
-      flex-wrap: nowrap;
+    .subtab-chip {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .filter-bar::-webkit-scrollbar { display: none; }
-    .filter-bar .pill-btn { font-size: 0.71rem; padding: 3px 9px; flex-shrink: 0; }
-
-    .filter-utuh.active { background: var(--utuh-accent); color: #fff; border-color: var(--utuh-accent); }
-    .filter-utuh.active .pill-dot { background: #fff; opacity: 1; }
-    .filter-sisa.active { background: var(--sisa-accent); color: #fff; border-color: var(--sisa-accent); }
-    .filter-sisa.active .pill-dot { background: #fff; opacity: 1; }
-    .filter-habis.active { background: var(--habis-accent); color: #fff; border-color: var(--habis-accent); }
-    .filter-habis.active .pill-dot { background: #fff; opacity: 1; }
-
-    /* SCROLLABLE MATERIAL AREA */
-    .detail-scroll-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px 14px 20px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .material-cards { display: flex; flex-direction: column; gap: 7px; }
-    .mat-card {
-      background: var(--card-bg);
+      gap: 0.35rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 500;
       border: 1px solid var(--border);
-      border-left: 4px solid var(--utuh-accent);
-      border-radius: 7px;
-      overflow: visible;
-      position: relative;
-      transition: background-color 0.14s, border-color 0.14s, box-shadow 0.14s;
-    }
-    .mat-card.state-habis { background: var(--habis-bg); border-color: var(--habis-border); border-left-color: var(--habis-accent); }
-    .mat-card.state-sisa { background: var(--sisa-bg); border-color: var(--sisa-border); border-left-color: var(--sisa-accent); }
-    .mat-card.state-utuh { background: var(--utuh-bg); border-color: var(--utuh-border); border-left-color: var(--utuh-accent); }
-
-    body.is-admin .mat-card.is-selectable { cursor: pointer; }
-    body.is-admin .mat-card.is-selectable:hover {
-      box-shadow: 0 0 0 1px var(--sisa-accent), 0 4px 14px rgba(78, 131, 194, 0.22);
-      filter: brightness(1.12);
-    }
-    body.is-admin .mat-card.is-habis-item { cursor: not-allowed; }
-
-    .mat-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 10px 5px; }
-    .mat-card-title { font-size: 0.87rem; font-weight: 600; color: var(--text); line-height: 1.3; }
-    .mat-unit-inline { font-size: 0.76rem; font-weight: 500; color: var(--text-muted); }
-    .mat-metrics { display: grid; grid-template-columns: repeat(3, 1fr); padding: 2px 10px 8px; gap: 6px; }
-    .metric-cell { display: flex; flex-direction: column; }
-    .metric-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
-    .metric-value { font-size: 0.96rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
-
-    .table-wrap { display: none; width: 100%; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    thead th {
-      background-color: var(--bg-sidebar);
+      background-color: var(--bg-elevated);
       color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.73rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      text-align: left;
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--border);
+      cursor: pointer;
       white-space: nowrap;
+      transition: all 0.15s ease;
+      opacity: 0.72;
     }
-    tbody td { padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: middle; color: var(--text); }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr.state-habis { background-color: var(--habis-bg); }
-    tbody tr.state-habis td:first-child { box-shadow: inset 4px 0 0 var(--habis-accent); }
-    tbody tr.state-sisa { background-color: var(--sisa-bg); }
-    tbody tr.state-sisa td:first-child { box-shadow: inset 4px 0 0 var(--sisa-accent); }
-    tbody tr.state-utuh { background-color: var(--utuh-bg); }
-    tbody tr.state-utuh td:first-child { box-shadow: inset 4px 0 0 var(--utuh-accent); }
-
-    body.is-admin tbody tr.is-selectable { cursor: pointer; position: relative; transition: filter 0.12s, box-shadow 0.12s; }
-    body.is-admin tbody tr.is-selectable:hover { filter: brightness(1.16); box-shadow: inset 0 0 0 1px var(--sisa-accent); }
-    body.is-admin tbody tr.is-habis-item { cursor: not-allowed; }
-
-    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .center { text-align: center; white-space: nowrap; }
-    .mat-name-cell { font-weight: 600; color: var(--text); }
-    .unit-tag { background: var(--tag-bg-subtle); border: 1px solid var(--border); color: var(--text-body); padding: 1px 6px; border-radius: 4px; font-size: 0.72rem; }
-
-    .empty-box {
-      border: 1px dashed var(--border-strong);
-      border-radius: 7px;
-      padding: 20px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      background: var(--bg-sidebar);
+    .subtab-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .subtab-chip.active {
+      opacity: 1;
+      color: var(--text);
+      border-color: var(--chip-color, var(--border-strong));
+      background-color: var(--chip-bg, var(--bg-hover));
+      font-weight: 600;
     }
 
-    /* MINI MODALS (LOGIN & TAKE MATERIAL) */
+    .kpi-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 80;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      display: flex;
+      z-index: 60;
+      background-color: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(2px);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
     }
-    .mini-modal {
-      width: 100%;
-      max-width: 380px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 16px;
+    .modal-backdrop.open {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-      overflow: hidden;
-    }
-    .mini-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .mini-modal-title { font-size: 1rem; font-weight: 700; color: var(--text); }
-
-    .helper-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-    }
-    .sisa-helper { color: var(--sisa-badge-text); font-weight: 600; }
-    .sisa-sim-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      background: var(--closed-bg);
-      color: var(--closed-text);
-      border: 1px solid var(--closed-border);
-      font-variant-numeric: tabular-nums;
-    }
-    .sisa-sim-pill.is-error {
-      background: var(--habis-bg);
-      color: var(--habis-badge-text);
-      border-color: var(--habis-border);
     }
 
-    .mini-field { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
-    .mini-input {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      display: block;
-      box-sizing: border-box;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      min-height: 40px;
-      color: var(--text);
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      outline: none;
-      -webkit-appearance: none;
-      appearance: none;
-      transition: border-color 0.14s, background-color 0.14s;
-    }
-    .mini-input::placeholder { color: var(--text-light); opacity: 0.65; }
-    .mini-input:focus { border-color: var(--sisa-accent); }
-    .mini-input.is-invalid { border-color: var(--habis-accent); background: var(--habis-bg); color: var(--habis-badge-text); }
-    input[type="date"].mini-input { width: 100%; max-width: 100%; min-width: 0; text-align: left; }
-
-    .mini-error { font-size: 0.76rem; color: var(--habis-badge-text); font-weight: 500; }
-
-    .mini-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
-    .btn-primary {
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 9px 16px;
-      border-radius: 7px;
-      border: 1px solid var(--closed-border);
-      background: var(--closed-bg);
-      color: var(--closed-text);
-      cursor: pointer;
-      transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--closed-dot);
-      color: #ffffff;
-      border-color: var(--closed-dot);
-    }
-    .btn-primary:disabled {
-      opacity: 0.32;
-      filter: grayscale(0.5);
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    /* TOAST NOTICE */
     .toast {
       position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      background: #1f2428;
-      color: #f0f0f0;
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 8px 16px;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 90;
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
       font-size: 0.8rem;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 500;
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
     }
-    .toast.is-error { background: var(--habis-bg); color: var(--habis-badge-text); border-color: var(--habis-border); }
-    .toast.is-ok { background: var(--closed-bg); color: var(--closed-text); border-color: var(--closed-border); }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-    @media (min-width: 640px) {
-      .material-cards { display: none; }
-      .table-wrap { display: block; }
-      .properties-compact { flex-direction: row; justify-content: space-between; align-items: center; }
-      .detail-title { font-size: 1.38rem; }
-      .nav-loc-btn { max-width: 240px; }
+    @media (max-width: 640px) {
+      .sticky-freeze-area {
+        padding-top: 0.5rem;
+        padding-bottom: 0.45rem;
+      }
+      .compact-filter-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1.05fr) auto;
+        gap: 0.35rem;
+        width: 100%;
+        align-items: center;
+      }
+      .compact-filter-grid .notion-select {
+        width: 100%;
+        min-width: 0;
+        height: 34px;
+        padding: 0.3rem 1.25rem 0.3rem 0.45rem;
+        font-size: 0.72rem;
+        background-position: right 0.3rem center;
+        background-size: 11px 11px;
+      }
+      .compact-filter-grid .reset-filter-btn {
+        width: 34px;
+        height: 34px;
+      }
+      .subtab-chip {
+        padding: 0.22rem 0.5rem;
+        font-size: 0.67rem;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <div class="breadcrumb">
-        <span>Tracker Material</span> / <span class="breadcrumb-current">Daftar Lokasi</span>
-      </div>
-    </div>
-    <div class="topbar-right">
-      <span id="roleBadge" class="role-badge">Viewer</span>
-      <button type="button" id="adminAuthBtn" class="icon-btn" title="Login Admin" aria-label="Login Admin">🔒</button>
-      <button type="button" id="topbarRefreshBtn" class="icon-btn" title="Refresh Data" aria-label="Refresh Data">↻</button>
-      <button type="button" id="themeToggleBtn" class="icon-btn" title="Ganti Tema" aria-label="Ganti Tema">☀️</button>
-    </div>
-  </header>
-
-  <!-- SESI 1: DAFTAR LOKASI -->
-  <main class="page">
-    <div class="sticky-s1">
-      <h1 class="page-title">Tracker Material SDA<br />Kecamatan Cempaka Putih</h1>
-
-      <div class="controls-panel">
-        <div class="source-row">
-          <select id="sumberSelect" aria-label="Sumber Data">
-            <option value="">Pilih Sumber Data...</option>
-          </select>
-        </div>
-
-        <div id="filterRows" class="filter-rows hidden">
-          <div id="ppjuFilterGroup" class="pill-group hidden" role="group" aria-label="Filter PPJU">
-            <span class="pill-group-label">PPJU</span>
-            <div id="ppjuPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+  <main class="w-full max-w-5xl mx-auto px-3 sm:px-6 pb-16">
+    <!-- =====================================
+         STICKY HEADER, FILTERS & SEARCH AREA
+         ===================================== -->
+    <div id="stickyTopArea" class="sticky-freeze-area">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3 min-w-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl sm:text-2xl shrink-0" aria-hidden="true">🔭</span>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-lg font-bold tracking-tight truncate">Pantau ASMAS</h1>
+            <div class="flex items-center gap-1.5 text-[10px] sm:text-xs truncate" style="color: var(--text-muted);">
+              <span id="statusDot" class="inline-block w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--c-sudah-input);"></span>
+              <span id="statusText" class="truncate">Menghubungkan ke sheet emonev...</span>
+            </div>
           </div>
         </div>
 
-        <div class="search-wrap">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" class="search-input" placeholder="Ketik alamat...." autocomplete="off" disabled />
-          <button type="button" id="clearSearchBtn" class="search-clear hidden" aria-label="Hapus Pencarian">×</button>
-        </div>
-      </div>
-
-      <div id="dirMetaBar" class="dir-meta-bar hidden">
-        <div id="dirStats" class="dir-stats"></div>
-      </div>
-    </div>
-
-    <div id="loadingBox" class="callout">⏳ <span>Memuat Data, Mohon Tunggu...</span></div>
-    <div id="errorBox" class="callout callout-error hidden"></div>
-
-    <div id="locationList" class="location-list"></div>
-    <div id="emptyLocationBox" class="empty-box hidden">Tidak Ada Lokasi Yang Cocok Dengan Filter Atau Pencarian.</div>
-  </main>
-
-  <!-- SESI 2: DETAIL LOKASI & MATERIAL -->
-  <div id="session2Overlay" class="detail-overlay hidden" role="dialog" aria-modal="true">
-    <div class="detail-sheet">
-      <div class="detail-frozen-top">
-        <div class="detail-nav-bar">
-          <div class="nav-btns">
-            <button type="button" id="prevLocBtn" class="nav-loc-btn">‹ Sebelumnya</button>
-            <button type="button" id="nextLocBtn" class="nav-loc-btn">Berikutnya ›</button>
-          </div>
-          <div class="nav-right">
-            <span id="detailStatus" class="tag tag-running"><span class="tag-dot"></span><span id="detailStatusText">Berjalan</span></span>
-            <button type="button" id="closeDetailBtn" class="icon-btn" title="Tutup" aria-label="Tutup">×</button>
-          </div>
-        </div>
-
-        <h2 id="detailAlamat" class="detail-title">-</h2>
-
-        <div class="properties-compact">
-          <div class="prop-line-primary">
-            <span id="detailSumber">-</span>
-            <span id="detailPpjuBadge" class="mini-badge ppju-color-0 hidden">-</span>
-          </div>
-          <div class="prop-line-dates">
-            <span><span class="prop-date-label">Mulai:</span> <span id="detailMulai" class="prop-date-val">-</span></span>
-            <span class="selesai-inline-edit">
-              <span class="prop-date-label">Selesai:</span>
-              <span id="detailSelesai" class="prop-date-val">-</span>
-              <button type="button" id="editSelesaiBtn" class="icon-btn has-tooltip hidden" data-tooltip="Edit Tanggal Selesai" style="width:26px;height:26px;font-size:0.78rem;">✎</button>
-              <input type="date" id="selesaiDateInput" class="selesai-date-input hidden" />
-              <button type="button" id="saveSelesaiBtn" class="icon-btn is-confirm hidden" title="Simpan Tanggal Selesai">✓</button>
-              <button type="button" id="cancelSelesaiBtn" class="icon-btn hidden" title="Batal">×</button>
-            </span>
-            <span id="detailDurasi" class="duration-pill hidden">0 hari</span>
-          </div>
-        </div>
-
-        <div class="section-header">
-          <span class="section-title">Rincian Material</span>
-          <span id="rowCount" class="section-count">0 item</span>
-        </div>
-
-        <div class="filter-bar" role="group" aria-label="Filter Status Material">
-          <button type="button" class="pill-btn filter-utuh" data-mat-filter="utuh">
-            <span class="pill-dot"></span>Utuh (<span id="countUtuh">0</span>)
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="roleBadge" class="text-[10px] sm:text-xs font-medium px-2 py-1 rounded-full border" style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-muted);">Viewer</span>
+          <button id="authToggleBtn" type="button" class="icon-btn" title="Login Admin" aria-label="Login Admin">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
           </button>
-          <button type="button" class="pill-btn filter-sisa" data-mat-filter="sisa">
-            <span class="pill-dot"></span>Ada Sisa (<span id="countSisa">0</span>)
+          <button id="refreshBtn" type="button" class="icon-btn" title="Muat ulang data" aria-label="Muat ulang data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
           </button>
-          <button type="button" class="pill-btn filter-habis" data-mat-filter="habis">
-            <span class="pill-dot"></span>Habis (<span id="countHabis">0</span>)
+          <button id="themeToggle" type="button" class="icon-btn" title="Ganti tema" aria-label="Ganti tema">
+            <svg id="sunIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="moonIcon" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
           </button>
         </div>
+      </header>
+
+      <!-- Global Filter Bar: Sumber, Tahun, Kelurahan + Reset (tanpa label di atas) -->
+      <section class="compact-filter-grid sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 mb-2.5 sm:mb-3" aria-label="Filter global">
+        <select id="filterSumber" class="notion-select is-placeholder" aria-label="Filter Sumber Data">
+          <option value="ALL">Sumber</option>
+        </select>
+        <select id="filterTahun" class="notion-select is-placeholder" aria-label="Filter Tahun Anggaran">
+          <option value="ALL">Tahun</option>
+        </select>
+        <select id="filterKelurahan" class="notion-select is-placeholder" aria-label="Filter Kelurahan">
+          <option value="ALL">Kelurahan</option>
+        </select>
+        <button id="resetFilterBtn" type="button" class="reset-filter-btn" disabled title="Tidak ada filter aktif" aria-label="Reset filter Sumber, Tahun & Kelurahan">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Primary Tab Navigation -->
+      <nav class="flex items-center gap-1.5" aria-label="Navigasi utama">
+        <button id="tabRingkasan" type="button" class="tab-btn active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Beranda</span>
+        </button>
+        <button id="tabDetail" type="button" class="tab-btn">
+          <span>Lihat Detail Data</span>
+        </button>
+      </nav>
+
+      <!-- Detail-Only Sticky Controls (Chips + Count/RT/RW/Reset + Search di bawah) -->
+      <div id="detailStickyControls" class="hidden mt-2.5 pt-2 border-t" style="border-color: var(--border);">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div id="subTabContainer" class="flex flex-wrap gap-1.5 min-w-0 flex-1"></div>
+          <button id="resetDetailFiltersBtn" type="button" class="reset-filter-btn !w-7 !h-7" disabled title="Reset filter status & pencarian" aria-label="Reset filter status dan pencarian">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Baris: Jumlah Usulan + Filter RT (multi) + Filter RW (multi) + Reset -->
+        <div class="flex items-center justify-between gap-2 pb-2">
+          <div id="tableCountLabel" class="text-[11px] sm:text-xs font-medium whitespace-nowrap" style="color: var(--text-muted);">0 Usulan</div>
+          <div class="flex items-center gap-1.5">
+            <div class="multi-dd" id="ddRtWrap">
+              <button type="button" id="ddRtBtn" class="multi-dd-btn is-placeholder" aria-label="Filter RT">
+                <span id="ddRtLabel">RT</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="ddRtMenu" class="multi-dd-menu"></div>
+            </div>
+
+            <div class="multi-dd" id="ddRwWrap">
+              <button type="button" id="ddRwBtn" class="multi-dd-btn is-placeholder" aria-label="Filter RW">
+                <span id="ddRwLabel">RW</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="ddRwMenu" class="multi-dd-menu"></div>
+            </div>
+
+            <button id="resetLocationBtn" type="button" class="reset-filter-btn !w-7 !h-7" disabled title="Tidak ada filter RT/RW aktif" aria-label="Reset filter RT dan RW">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <input
+          id="searchInput"
+          type="search"
+          class="notion-input w-full px-3 py-1.5 sm:py-2 text-xs sm:text-sm"
+          placeholder="Cari..."
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <!-- ============================
+         VIEW: BERANDA (RINGKASAN)
+         ============================ -->
+    <section id="viewRingkasan" class="mt-4 space-y-4 overflow-x-hidden">
+      <div class="notion-card p-4">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h2 id="summaryHeadline" class="text-sm sm:text-base font-bold">0 Usulan, Sampai di Mana?</h2>
+        </div>
+        <div class="seg-bar h-2 mb-3.5" id="headlineBar"></div>
+        <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       </div>
 
-      <div class="detail-scroll-body">
-        <div id="materialCards" class="material-cards"></div>
+      <div class="notion-card p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-sm font-semibold">Input e-Monev</h3>
+          <span id="emonevPctLabel" class="text-sm font-bold">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full overflow-hidden mb-2" style="background-color: var(--bg-hover);">
+          <div id="emonevBarFill" class="h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <p id="emonevSubLabel" class="text-xs" style="color: var(--text-muted);">0 sudah diinput, 0 belum.</p>
+      </div>
 
-        <div class="table-wrap">
-          <table>
+      <div class="notion-card p-4">
+        <h3 class="text-sm font-semibold mb-3">Per Kelurahan</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
             <thead>
-              <tr>
-                <th class="center">No</th>
-                <th>Material</th>
-                <th class="num">RAB</th>
-                <th class="num">Diambil</th>
-                <th class="num">Sisa</th>
-                <th class="center">Satuan</th>
-                <th class="center">Status</th>
+              <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
+                <th class="py-2 pr-2 font-semibold">Kelurahan</th>
+                <th class="py-2 px-2 font-semibold">Distribusi</th>
+                <th class="py-2 pl-2 font-semibold text-right" style="color: var(--c-selesai);">Selesai</th>
               </tr>
             </thead>
-            <tbody id="materialTableBody"></tbody>
+            <tbody id="kelurahanTableBody"></tbody>
           </table>
         </div>
+      </div>
 
-        <div id="emptyMaterialBox" class="empty-box hidden">Belum Ada Data Material Pada Lokasi Ini.</div>
+      <div class="notion-card p-4">
+        <h3 class="text-sm font-semibold mb-3">Per Sumber Usulan</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
+                <th class="py-2 pr-2 font-semibold">Sumber</th>
+                <th class="py-2 px-2 font-semibold">Distribusi</th>
+                <th class="py-2 pl-2 font-semibold text-right" style="color: var(--c-selesai);">Selesai</th>
+              </tr>
+            </thead>
+            <tbody id="sumberTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         VIEW: DETAIL DATA
+         ============================ -->
+    <section id="viewTindakLanjut" class="hidden mt-3 overflow-x-hidden">
+      <div id="detailList" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <!-- Modal Detail & Edit -->
+  <div id="detailModal" class="modal-backdrop px-3 sm:px-6 py-4">
+    <div class="notion-card w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-2 px-4 sm:px-6 py-3.5 border-b" style="border-color: var(--border);">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+            <span id="modalKode" class="text-[11px] font-semibold px-2 py-0.5 rounded-md border" style="border-color: var(--border-strong); background-color: var(--bg-hover);"></span>
+            <span id="modalStatusBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full"></span>
+            <span id="modalEmonevBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full"></span>
+          </div>
+          <h3 id="modalAlamat" class="text-sm sm:text-base font-semibold break-words"></h3>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="modalEditBtn" type="button" class="icon-btn hidden" title="Edit data" aria-label="Edit data">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </button>
+          <button id="modalSaveBtn" type="button" class="hidden px-3 h-[34px] rounded-lg text-xs font-semibold text-white" style="background-color: #2563eb;">Simpan</button>
+          <button id="modalCancelBtn" type="button" class="hidden px-2.5 h-[34px] rounded-lg text-xs font-medium border" style="border-color: var(--border-strong); color: var(--text-muted);">Batal</button>
+          <button id="modalCloseBtn" type="button" class="icon-btn" title="Tutup" aria-label="Tutup">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="modalBody" class="px-4 sm:px-6 py-4 overflow-y-auto space-y-3 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Modal Login Admin -->
+  <div id="loginModal" class="modal-backdrop px-3 sm:px-6 py-4">
+    <div class="notion-card w-full max-w-sm overflow-hidden">
+      <div class="flex items-center justify-between px-4 sm:px-5 py-3 border-b" style="border-color: var(--border);">
+        <h3 class="text-sm font-semibold">Akses Admin</h3>
+        <button id="loginCloseBtn" type="button" class="icon-btn !w-7 !h-7" aria-label="Tutup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="px-4 sm:px-5 py-4 space-y-3">
+        <div id="loginFormWrap" class="space-y-3">
+          <div>
+            <label for="adminEmailInput" class="block text-[11px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Email Admin</label>
+            <input id="adminEmailInput" type="email" class="notion-input w-full px-3 py-2 text-xs sm:text-sm" placeholder="nama@email.com" />
+          </div>
+          <div>
+            <label for="adminPinInput" class="block text-[11px] font-semibold uppercase mb-1" style="color: var(--text-muted);">PIN</label>
+            <input id="adminPinInput" type="password" class="notion-input w-full px-3 py-2 text-xs sm:text-sm" placeholder="Masukkan PIN" />
+          </div>
+          <p id="loginErrorMsg" class="hidden text-xs" style="color: var(--c-ditolak);"></p>
+          <button id="loginSubmitBtn" type="button" class="w-full py-2 rounded-lg text-xs sm:text-sm font-semibold text-white" style="background-color: #2563eb;">Masuk sebagai Admin</button>
+        </div>
+        <div id="logoutWrap" class="hidden space-y-3">
+          <p class="text-xs" style="color: var(--text-muted);">Login aktif sebagai:<br><strong id="activeAdminEmail" class="text-sm" style="color: var(--text);"></strong></p>
+          <button id="logoutBtn" type="button" class="w-full py-2 rounded-lg text-xs sm:text-sm font-semibold border" style="border-color: rgba(184,96,96,0.6); color: #e07b7b; background-color: rgba(184,96,96,0.12);">Logout</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL LOGIN ADMIN -->
-  <div id="adminLoginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="mini-modal">
-      <div class="mini-modal-head">
-        <span class="mini-modal-title">Login Admin</span>
-        <button type="button" id="closeLoginModal" class="icon-btn" title="Tutup">×</button>
-      </div>
-      <div class="mini-field">
-        <input type="email" id="adminEmailInput" class="mini-input" placeholder="Email" autocomplete="username" />
-      </div>
-      <div class="mini-field">
-        <input type="password" id="adminPinInput" class="mini-input" placeholder="PIN" autocomplete="current-password" />
-      </div>
-      <div id="loginErrorMsg" class="mini-error hidden"></div>
-      <div class="mini-actions">
-        <button type="button" id="confirmLoginBtn" class="btn-primary" disabled>Masuk</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL PENGAMBILAN MATERIAL -->
-  <div id="takeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="mini-modal">
-      <div class="mini-modal-head">
-        <span id="takeModalTitle" class="mini-modal-title">-</span>
-        <button type="button" id="closeTakeModal" class="icon-btn" title="Tutup">×</button>
-      </div>
-      <div class="helper-row">
-        <span id="takeSisaHelper" class="sisa-helper">Sisa Tersedia: 0</span>
-        <span id="takeSimPill" class="sisa-sim-pill hidden"></span>
-      </div>
-      <div class="mini-field">
-        <input type="text" id="takeDateInput" class="mini-input" placeholder="Tanggal Pengambilan" />
-      </div>
-      <div class="mini-field">
-        <input type="number" id="takeQtyInput" class="mini-input" placeholder="Jumlah" step="any" min="0" />
-      </div>
-      <div id="takeErrorMsg" class="mini-error hidden"></div>
-      <div class="mini-actions">
-        <button type="button" id="confirmTakeBtn" class="btn-primary" disabled>Konfirmasi Pengambilan</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTICE -->
-  <div id="toastNotice" class="toast hidden"></div>
+  <div id="toast" class="toast"></div>
+  <div id="progressTooltip" class="progress-tooltip"></div>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3MhKN-TbEO3OUDbdBJuRWkAInqpTjnlfQMAb5GPNKKeWvW8TGgJL2IaWnlWFJFcCx/exec';
-    const AUTH_KEY = 'tracker_admin_auth';
+    const CONFIG = {
+      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxbz24fWquJprHHsrCycEDm3uYDBjomSGEJwOXxD6a8JtZrL-s5J3mHLTHpNK368zuR/exec',
+      SESSION_KEY: 'asmas_admin_session_v1',
+      THEME_KEY: 'asmas_theme_v1'
+    };
 
-    let sourcesList = [];
-    let currentSourceKey = '';
-    let currentSourceLabel = '';
-    let rawRows = [];
-    let allLocations = [];
-    let currentFilteredLocations = [];
-    let currentLocationIndex = -1;
-    let activeLocStatus = '';
-    let activePpju = '';
-    let activeMatFilter = '';
-    let ppjuColorMap = {};
-    let adminAuth = loadAuth();
-    let activeTakeRow = null;
-    let toastTimer = null;
+    const SUBTABS = [
+      { key: 'belum_input', label: 'Belum Input', color: '#8da64c', bg: 'rgba(141, 166, 76, 0.16)' },
+      { key: 'sudah_input', label: 'Sudah Input', color: '#3b9c6e', bg: 'rgba(59, 156, 110, 0.16)' },
+      { key: 'selesai', label: 'Selesai', color: '#529e72', bg: 'rgba(82, 158, 114, 0.16)' },
+      { key: 'berjalan', label: 'Berjalan', color: '#527da5', bg: 'rgba(82, 125, 165, 0.16)' },
+      { key: 'menunggu', label: 'Menunggu', color: '#c4914a', bg: 'rgba(196, 145, 74, 0.16)' },
+      { key: 'ditolak', label: 'Ditolak', color: '#b86060', bg: 'rgba(184, 96, 96, 0.16)' },
+      { key: 'incomplete', label: 'Data Tidak Lengkap', color: '#8a8a8a', bg: 'rgba(138, 138, 138, 0.16)' }
+    ];
 
-    // Elements
-    const roleBadge = document.getElementById('roleBadge');
-    const adminAuthBtn = document.getElementById('adminAuthBtn');
-    const topbarRefreshBtn = document.getElementById('topbarRefreshBtn');
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const sumberSelect = document.getElementById('sumberSelect');
-    const filterRows = document.getElementById('filterRows');
-    const ppjuFilterGroup = document.getElementById('ppjuFilterGroup');
-    const ppjuPills = document.getElementById('ppjuPills');
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const dirMetaBar = document.getElementById('dirMetaBar');
-    const dirStats = document.getElementById('dirStats');
-    const loadingBox = document.getElementById('loadingBox');
-    const errorBox = document.getElementById('errorBox');
-    const locationList = document.getElementById('locationList');
-    const emptyLocationBox = document.getElementById('emptyLocationBox');
+    const state = {
+      rawData: [],
+      ppjuOptions: [],
+      jenisPekerjaanOptions: [],
+      filters: {
+        sumber: 'ALL',
+        tahun: 'ALL',
+        kelurahan: 'ALL',
+        rt: new Set(),
+        rw: new Set(),
+        search: ''
+      },
+      activeSubTabs: new Set(),
+      activeTab: 'ringkasan',
+      admin: { loggedIn: false, email: '', token: '' },
+      activeItem: null,
+      isEditing: false,
+      editDraft: { jenis: [], ppju: [], start: '', end: '', note: '' }
+    };
 
-    // Sesi 2 elements
-    const session2Overlay = document.getElementById('session2Overlay');
-    const prevLocBtn = document.getElementById('prevLocBtn');
-    const nextLocBtn = document.getElementById('nextLocBtn');
-    const closeDetailBtn = document.getElementById('closeDetailBtn');
-    const detailAlamat = document.getElementById('detailAlamat');
-    const detailStatus = document.getElementById('detailStatus');
-    const detailStatusText = document.getElementById('detailStatusText');
-    const detailSumber = document.getElementById('detailSumber');
-    const detailPpjuBadge = document.getElementById('detailPpjuBadge');
-    const detailMulai = document.getElementById('detailMulai');
-    const detailSelesai = document.getElementById('detailSelesai');
-    const detailDurasi = document.getElementById('detailDurasi');
-    const editSelesaiBtn = document.getElementById('editSelesaiBtn');
-    const selesaiDateInput = document.getElementById('selesaiDateInput');
-    const saveSelesaiBtn = document.getElementById('saveSelesaiBtn');
-    const cancelSelesaiBtn = document.getElementById('cancelSelesaiBtn');
-    const rowCount = document.getElementById('rowCount');
-    const countUtuh = document.getElementById('countUtuh');
-    const countSisa = document.getElementById('countSisa');
-    const countHabis = document.getElementById('countHabis');
-    const materialCards = document.getElementById('materialCards');
-    const materialTableBody = document.getElementById('materialTableBody');
-    const emptyMaterialBox = document.getElementById('emptyMaterialBox');
-
-    // Modals
-    const adminLoginModal = document.getElementById('adminLoginModal');
-    const closeLoginModal = document.getElementById('closeLoginModal');
-    const adminEmailInput = document.getElementById('adminEmailInput');
-    const adminPinInput = document.getElementById('adminPinInput');
-    const loginErrorMsg = document.getElementById('loginErrorMsg');
-    const confirmLoginBtn = document.getElementById('confirmLoginBtn');
-
-    const takeModal = document.getElementById('takeModal');
-    const closeTakeModal = document.getElementById('closeTakeModal');
-    const takeModalTitle = document.getElementById('takeModalTitle');
-    const takeSisaHelper = document.getElementById('takeSisaHelper');
-    const takeSimPill = document.getElementById('takeSimPill');
-    const takeDateInput = document.getElementById('takeDateInput');
-    const takeQtyInput = document.getElementById('takeQtyInput');
-    const takeErrorMsg = document.getElementById('takeErrorMsg');
-    const confirmTakeBtn = document.getElementById('confirmTakeBtn');
-    const toastNotice = document.getElementById('toastNotice');
-
-    function showToast(msg, type = '') {
-      clearTimeout(toastTimer);
-      toastNotice.textContent = msg;
-      toastNotice.className = 'toast ' + (type ? 'is-' + type : '');
-      toastTimer = setTimeout(() => toastNotice.classList.add('hidden'), 2800);
+    function cleanStr(v) {
+      return v === null || v === undefined ? '' : String(v).trim();
     }
 
-    function loadAuth() {
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function showProgressTooltip(text, clientX, clientY) {
+      const tip = document.getElementById('progressTooltip');
+      if (!tip) return;
+      tip.textContent = text;
+      const clampedX = Math.max(70, Math.min(window.innerWidth - 70, clientX));
+      const clampedY = Math.max(36, clientY - 8);
+      tip.style.left = `${clampedX}px`;
+      tip.style.top = `${clampedY}px`;
+      tip.classList.add('show');
+      clearTimeout(showProgressTooltip._timer);
+      showProgressTooltip._timer = setTimeout(() => tip.classList.remove('show'), 2200);
+    }
+
+    function hideProgressTooltip() {
+      const tip = document.getElementById('progressTooltip');
+      if (tip) tip.classList.remove('show');
+    }
+
+    function bindSegmentTooltips(container) {
+      if (!container) return;
+      container.querySelectorAll('.seg-item').forEach(el => {
+        const label = el.dataset.tip || '';
+        if (!label) return;
+        el.addEventListener('mouseenter', e => showProgressTooltip(label, e.clientX, e.clientY));
+        el.addEventListener('mousemove', e => showProgressTooltip(label, e.clientX, e.clientY));
+        el.addEventListener('mouseleave', hideProgressTooltip);
+        el.addEventListener('touchstart', e => {
+          const t = e.touches && e.touches[0];
+          if (t) showProgressTooltip(label, t.clientX, t.clientY);
+        }, { passive: true });
+        el.addEventListener('click', e => {
+          const r = el.getBoundingClientRect();
+          showProgressTooltip(label, r.left + r.width / 2, r.top);
+          e.stopPropagation();
+        });
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const sun = document.getElementById('sunIcon');
+      const moon = document.getElementById('moonIcon');
+      if (sun && moon) {
+        if (theme === 'dark') {
+          sun.classList.remove('hidden');
+          moon.classList.add('hidden');
+        } else {
+          sun.classList.add('hidden');
+          moon.classList.remove('hidden');
+        }
+      }
+      localStorage.setItem(CONFIG.THEME_KEY, theme);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(CONFIG.THEME_KEY);
+      applyTheme(saved === 'light' ? 'light' : 'dark');
+    }
+
+    function saveAdminSession(email, token) {
+      localStorage.setItem(CONFIG.SESSION_KEY, JSON.stringify({
+        email,
+        token,
+        exp: Date.now() + 7 * 24 * 60 * 60 * 1000
+      }));
+    }
+
+    function loadAdminSession() {
       try {
-        const raw = localStorage.getItem(AUTH_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch { return null; }
+        const raw = JSON.parse(localStorage.getItem(CONFIG.SESSION_KEY) || 'null');
+        if (!raw || !raw.token || (raw.exp && Date.now() > raw.exp)) {
+          localStorage.removeItem(CONFIG.SESSION_KEY);
+          return null;
+        }
+        return raw;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearAdminSession() {
+      localStorage.removeItem(CONFIG.SESSION_KEY);
     }
 
     function updateAuthUI() {
-      const isAdmin = !!(adminAuth && adminAuth.email && adminAuth.pin);
-      document.body.classList.toggle('is-admin', isAdmin);
-      roleBadge.textContent = isAdmin ? 'Admin' : 'Viewer';
-      roleBadge.classList.toggle('is-admin', isAdmin);
-      adminAuthBtn.textContent = isAdmin ? '🔓' : '🔒';
-      adminAuthBtn.title = isAdmin ? `Logout (${adminAuth.email})` : 'Login Admin';
-      if (!session2Overlay.classList.contains('hidden')) renderDetailMaterials();
-      editSelesaiBtn.classList.toggle('hidden', !isAdmin || !selesaiDateInput.classList.contains('hidden'));
+      const badge = document.getElementById('roleBadge');
+      const authBtn = document.getElementById('authToggleBtn');
+      const formWrap = document.getElementById('loginFormWrap');
+      const logoutWrap = document.getElementById('logoutWrap');
+      const activeEmailEl = document.getElementById('activeAdminEmail');
+
+      if (state.admin.loggedIn) {
+        badge.textContent = 'Admin';
+        badge.style.color = '#529e72';
+        badge.style.borderColor = 'rgba(82, 158, 114, 0.5)';
+        authBtn.style.borderColor = 'rgba(82, 158, 114, 0.5)';
+        authBtn.style.color = '#529e72';
+        formWrap.classList.add('hidden');
+        logoutWrap.classList.remove('hidden');
+        activeEmailEl.textContent = state.admin.email;
+      } else {
+        badge.textContent = 'Viewer';
+        badge.style.color = 'var(--text-muted)';
+        badge.style.borderColor = 'var(--border-strong)';
+        authBtn.style.borderColor = 'var(--border-strong)';
+        authBtn.style.color = 'var(--text-muted)';
+        formWrap.classList.remove('hidden');
+        logoutWrap.classList.add('hidden');
+      }
+      if (state.activeItem) renderModalContent();
     }
 
-    function parseNum(v) {
-      if (v === null || v === undefined || v === '') return 0;
-      const s = String(v).trim().replace(/\s/g, '').replace(',', '.');
-      const n = parseFloat(s);
-      return isNaN(n) ? 0 : n;
+    function getStatusBucket(d) {
+      const cat = cleanStr(d.statusCat).toLowerCase();
+      if (cat === 'selesai') return 'selesai';
+      if (cat === 'progress' || cat === 'berjalan') return 'berjalan';
+      if (cat === 'ditolak') return 'ditolak';
+      return 'menunggu';
     }
 
-    function fmtNum(n) {
-      return Number(n).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+    function matchSubTab(d, key) {
+      const b = getStatusBucket(d);
+      const checked = Boolean(d.inputEmonev);
+      if (key === 'sudah_input') return checked;
+      if (key === 'belum_input') return b === 'selesai' && !checked;
+      if (key === 'incomplete') {
+        return !cleanStr(d.kelurahan) || d.kelurahan === 'Tidak Tahu' || !cleanStr(d.alamat) || d.alamat === '-';
+      }
+      return b === key;
     }
 
-    function parseIndoDate(str) {
-      if (!str || str === '-') return null;
-      const parts = String(str).trim().split('/');
-      if (parts.length !== 3) return null;
-      const d = parseInt(parts[0], 10), m = parseInt(parts[1], 10) - 1, y = parseInt(parts[2], 10);
-      const dt = new Date(y, m, d);
-      return isNaN(dt.getTime()) ? null : dt;
+    function sortNum(a, b) {
+      const na = parseInt(a, 10);
+      const nb = parseInt(b, 10);
+      if (!isNaN(na) && !isNaN(nb)) return na - nb;
+      return a.localeCompare(b);
     }
 
-    function toIsoDate(str) {
-      const dt = parseIndoDate(str);
-      if (!dt) return '';
-      const y = dt.getFullYear();
-      const m = String(dt.getMonth() + 1).padStart(2, '0');
-      const d = String(dt.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+    // Normalisasi angka RT/RW agar "01", "1" cocok sebagai angka eksak "1" (bukan "13")
+    function extractExactNumbers(val) {
+      const matches = cleanStr(val).match(/\d+/g);
+      if (!matches) return [];
+      return matches.map(m => String(parseInt(m, 10)));
     }
 
-    function todayIso() {
-      const dt = new Date();
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    function matchesMultiNumFilter(fieldVal, selectedSet) {
+      if (selectedSet.size === 0) return true;
+      const nums = extractExactNumbers(fieldVal);
+      return nums.some(n => selectedSet.has(n));
     }
 
-    function calcDurationDays(mulaiStr, selesaiStr) {
-      const start = parseIndoDate(mulaiStr);
-      if (!start) return null;
-      const end = parseIndoDate(selesaiStr) || new Date();
-      const diff = Math.floor((new Date(end.getFullYear(), end.getMonth(), end.getDate()) - start) / 86400000);
-      return Math.max(1, diff + 1);
-    }
-
-    function getMatState(r) {
-      const rab = parseNum(r.rab);
-      const take = parseNum(r.take);
-      const sisa = parseNum(r.sisa);
-      if (rab > 0 && sisa <= 0) return 'habis';
-      if (take > 0 && sisa > 0) return 'sisa';
-      return 'utuh';
-    }
-
-    function jsonpFetch(url) {
-      return new Promise((resolve, reject) => {
-        const cbName = 'trackerJsonp_' + Math.random().toString(36).slice(2);
-        const script = document.createElement('script');
-        const timeout = setTimeout(() => {
-          cleanup();
-          reject(new Error('Waktu Tunggu Habis Saat Menghubungi Server.'));
-        }, 15000);
-        function cleanup() {
-          clearTimeout(timeout);
-          delete window[cbName];
-          if (script.parentNode) script.parentNode.removeChild(script);
-        }
-        window[cbName] = data => { cleanup(); resolve(data); };
-        script.onerror = () => { cleanup(); reject(new Error('Gagal Memuat Data Dari Server.')); };
-        script.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
-        document.head.appendChild(script);
+    function syncPlaceholderState() {
+      const map = [
+        ['filterSumber', state.filters.sumber === 'ALL'],
+        ['filterTahun', state.filters.tahun === 'ALL'],
+        ['filterKelurahan', state.filters.kelurahan === 'ALL']
+      ];
+      map.forEach(([id, isEmpty]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('is-placeholder', isEmpty);
       });
     }
 
-    async function loadSources() {
-      try {
-        loadingBox.classList.remove('hidden');
-        errorBox.classList.add('hidden');
-        const res = await jsonpFetch(`${APPS_SCRIPT_URL}?action=sources`);
-        if (res.status !== 'ok') throw new Error(res.message || 'Gagal Memuat Daftar Sumber.');
-        sourcesList = res.sources || [];
-        sumberSelect.innerHTML = sourcesList.map(s => `<option value="${s.key}">${s.label}</option>`).join('');
-        if (sourcesList.length > 0) {
-          currentSourceKey = sourcesList[0].key;
-          currentSourceLabel = sourcesList[0].label;
-          sumberSelect.value = currentSourceKey;
-          await loadSourceData(currentSourceKey);
-        }
-      } catch (err) {
-        loadingBox.classList.add('hidden');
-        errorBox.textContent = err.message;
-        errorBox.classList.remove('hidden');
-      }
+    function populateFilterOptions() {
+      const sumberSelect = document.getElementById('filterSumber');
+      const tahunSelect = document.getElementById('filterTahun');
+      const kelSelect = document.getElementById('filterKelurahan');
+
+      const sumbers = [...new Set(state.rawData.map(d => cleanStr(d.sumber)).filter(Boolean))].sort();
+      sumberSelect.innerHTML = `<option value="ALL">Sumber</option>` +
+        sumbers.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      sumberSelect.value = sumbers.includes(state.filters.sumber) ? state.filters.sumber : 'ALL';
+      if (sumberSelect.value === 'ALL') state.filters.sumber = 'ALL';
+
+      const tahuns = [...new Set(state.rawData.map(d => cleanStr(d.tahun)).filter(v => v && v !== '-'))].sort().reverse();
+      tahunSelect.innerHTML = `<option value="ALL">Tahun</option>` +
+        tahuns.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      tahunSelect.value = tahuns.includes(state.filters.tahun) ? state.filters.tahun : 'ALL';
+      if (tahunSelect.value === 'ALL') state.filters.tahun = 'ALL';
+
+      const kels = [...new Set(state.rawData.map(d => cleanStr(d.kelurahan)).filter(Boolean))].sort();
+      kelSelect.innerHTML = `<option value="ALL">Kelurahan</option>` +
+        kels.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      kelSelect.value = kels.includes(state.filters.kelurahan) ? state.filters.kelurahan : 'ALL';
+      if (kelSelect.value === 'ALL') state.filters.kelurahan = 'ALL';
+
+      syncPlaceholderState();
     }
 
-    async function loadSourceData(key) {
-      currentSourceKey = key;
-      const srcObj = sourcesList.find(s => s.key === key);
-      currentSourceLabel = srcObj ? srcObj.label : key;
-      loadingBox.classList.remove('hidden');
-      errorBox.classList.add('hidden');
-      topbarRefreshBtn.classList.add('loading');
+    function renderMultiNumDropdown(type, availableNums) {
+      const isRt = type === 'rt';
+      const set = isRt ? state.filters.rt : state.filters.rw;
+      const btn = document.getElementById(isRt ? 'ddRtBtn' : 'ddRwBtn');
+      const labelEl = document.getElementById(isRt ? 'ddRtLabel' : 'ddRwLabel');
+      const menu = document.getElementById(isRt ? 'ddRtMenu' : 'ddRwMenu');
+      const prefix = isRt ? 'RT' : 'RW';
 
-      try {
-        const res = await jsonpFetch(`${APPS_SCRIPT_URL}?sumber=${encodeURIComponent(key)}`);
-        if (res.status !== 'ok') throw new Error(res.message || 'Gagal Memuat Data.');
-        rawRows = res.data || [];
-        buildLocations();
-        loadingBox.classList.add('hidden');
-        searchInput.disabled = false;
-        filterRows.classList.remove('hidden');
-        dirMetaBar.classList.remove('hidden');
-        applyFilters();
-      } catch (err) {
-        loadingBox.classList.add('hidden');
-        errorBox.textContent = err.message;
-        errorBox.classList.remove('hidden');
-      } finally {
-        topbarRefreshBtn.classList.remove('loading');
-      }
-    }
+      // Hapus pilihan yang sudah tidak tersedia di data saat ini
+      [...set].forEach(v => { if (!availableNums.includes(v)) set.delete(v); });
 
-    function buildLocations() {
-      const map = new Map();
-      const ppjus = [];
-      for (const r of rawRows) {
-        const key = `${r.ppju}||${r.alamat}`;
-        if (!map.has(key)) {
-          map.set(key, {
-            ppju: r.ppju,
-            alamat: r.alamat,
-            mulai: r.mulai,
-            selesai: r.selesai,
-            isClosed: !!r.selesai,
-            materials: []
-          });
-          if (!ppjus.includes(r.ppju)) ppjus.push(r.ppju);
-        }
-        const loc = map.get(key);
-        if (!loc.mulai && r.mulai) loc.mulai = r.mulai;
-        if (!loc.selesai && r.selesai) { loc.selesai = r.selesai; loc.isClosed = true; }
-        if (r.material) loc.materials.push(r);
+      if (set.size === 0) {
+        labelEl.textContent = prefix;
+        btn.classList.add('is-placeholder');
+      } else {
+        const sortedSel = [...set].sort(sortNum);
+        labelEl.textContent = sortedSel.length <= 2
+          ? `${prefix} ${sortedSel.join(',')}`
+          : `${prefix} (${sortedSel.length})`;
+        btn.classList.remove('is-placeholder');
       }
 
-      ppjuColorMap = {};
-      ppjus.forEach((p, idx) => { ppjuColorMap[p] = idx % 4; });
+      if (!availableNums.length) {
+        menu.innerHTML = `<div class="px-2 py-1.5 text-[11px]" style="color:var(--text-muted);">Kosong</div>`;
+        return;
+      }
 
-      allLocations = Array.from(map.values()).sort((a, b) => {
-        if (a.isClosed !== b.isClosed) return a.isClosed ? 1 : -1;
-        const da = parseIndoDate(a.mulai)?.getTime() || 0;
-        const db = parseIndoDate(b.mulai)?.getTime() || 0;
-        return db - da;
-      });
+      menu.innerHTML = availableNums.map(num => {
+        const checked = set.has(num) ? 'checked' : '';
+        return `<label class="multi-dd-item">
+          <input type="checkbox" value="${escapeHtml(num)}" ${checked} />
+          <span>${prefix} ${escapeHtml(num)}</span>
+        </label>`;
+      }).join('');
 
-      if (ppjus.length > 0) {
-        ppjuFilterGroup.classList.remove('hidden');
-        ppjuPills.innerHTML = ppjus.map(p => {
-          const c = ppjuColorMap[p];
-          const count = allLocations.filter(l => l.ppju === p).length;
-          return `<button type="button" class="pill-btn ppju-color-${c}" data-ppju="${p}"><span class="pill-dot"></span>${p} <span class="ppju-count">${count}</span></button>`;
-        }).join('');
-        ppjuPills.querySelectorAll('button').forEach(btn => {
-          btn.addEventListener('click', () => {
-            activePpju = activePpju === btn.dataset.ppju ? '' : btn.dataset.ppju;
-            applyFilters();
-          });
+      menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) set.add(cb.value);
+          else set.delete(cb.value);
+          applyFiltersAndRender();
         });
-      }
+      });
     }
 
-    function applyFilters() {
-      const q = searchInput.value.trim().toLowerCase();
-      clearSearchBtn.classList.toggle('hidden', !q);
-
-      ppjuPills.querySelectorAll('button').forEach(b => {
-        b.classList.toggle('active', b.dataset.ppju === activePpju);
+    function populateRwRtOptions(baseData) {
+      const rtSet = new Set();
+      const rwSet = new Set();
+      baseData.forEach(d => {
+        extractExactNumbers(d.rt).forEach(n => rtSet.add(n));
+        extractExactNumbers(d.rw).forEach(n => rwSet.add(n));
       });
+      renderMultiNumDropdown('rt', [...rtSet].sort(sortNum));
+      renderMultiNumDropdown('rw', [...rwSet].sort(sortNum));
+    }
 
-      const baseLocations = allLocations.filter(loc => {
-        if (activePpju && loc.ppju !== activePpju) return false;
-        if (q && !loc.alamat.toLowerCase().includes(q)) return false;
+    function updateResetFilterButtonUI() {
+      const btn = document.getElementById('resetFilterBtn');
+      if (btn) {
+        const hasActive =
+          state.filters.sumber !== 'ALL' ||
+          state.filters.tahun !== 'ALL' ||
+          state.filters.kelurahan !== 'ALL';
+        btn.disabled = !hasActive;
+        btn.classList.toggle('is-active', hasActive);
+        btn.title = hasActive ? 'Reset filter Sumber, Tahun dan Kelurahan' : 'Tidak ada filter aktif';
+      }
+
+      const locBtn = document.getElementById('resetLocationBtn');
+      if (locBtn) {
+        const hasLocActive = state.filters.rt.size > 0 || state.filters.rw.size > 0;
+        locBtn.disabled = !hasLocActive;
+        locBtn.classList.toggle('is-active', hasLocActive);
+        locBtn.title = hasLocActive ? 'Reset filter RT dan RW' : 'Tidak ada filter RT/RW aktif';
+      }
+
+      const detailBtn = document.getElementById('resetDetailFiltersBtn');
+      if (detailBtn) {
+        const hasDetailActive = state.activeSubTabs.size > 0 || state.filters.search.length > 0;
+        detailBtn.disabled = !hasDetailActive;
+        detailBtn.classList.toggle('is-active', hasDetailActive);
+        detailBtn.title = hasDetailActive ? 'Reset filter status & pencarian' : 'Tidak ada filter lanjutan aktif';
+      }
+      syncPlaceholderState();
+    }
+
+    function getGlobalFiltered() {
+      return state.rawData.filter(d => {
+        if (state.filters.sumber !== 'ALL' && cleanStr(d.sumber) !== state.filters.sumber) return false;
+        if (state.filters.tahun !== 'ALL' && cleanStr(d.tahun) !== state.filters.tahun) return false;
+        if (state.filters.kelurahan !== 'ALL' && cleanStr(d.kelurahan) !== state.filters.kelurahan) return false;
         return true;
       });
+    }
 
-      const totalCount = baseLocations.length;
-      const runningCount = baseLocations.filter(l => !l.isClosed).length;
-      const closedCount = baseLocations.filter(l => l.isClosed).length;
+    function renderSubTabs(globalRows) {
+      const container = document.getElementById('subTabContainer');
+      container.innerHTML = SUBTABS.map(st => {
+        const count = globalRows.filter(d => matchSubTab(d, st.key)).length;
+        const active = state.activeSubTabs.has(st.key) ? 'active' : '';
+        return `<button type="button" class="subtab-chip ${active}" data-key="${st.key}" style="--chip-color:${st.color}; --chip-bg:${st.bg};">
+          <span class="dot" style="background-color:${st.color};"></span>
+          <span>${st.label} (${count})</span>
+        </button>`;
+      }).join('');
 
-      currentFilteredLocations = baseLocations.filter(loc => {
-        if (activeLocStatus === 'running' && loc.isClosed) return false;
-        if (activeLocStatus === 'closed' && !loc.isClosed) return false;
-        return true;
-      });
-
-      const totalStatHtml = activePpju
-        ? ''
-        : `<button type="button" class="stat-btn stat-total ${activeLocStatus === '' ? 'active' : ''}" data-stat-status="">${totalCount} Lokasi</button><span class="stat-sep">·</span>`;
-
-      dirStats.innerHTML = `
-        ${totalStatHtml}
-        <button type="button" class="stat-btn stat-running ${activeLocStatus === 'running' ? 'active' : ''}" data-stat-status="running">${runningCount} Berjalan</button>
-        <span class="stat-sep">·</span>
-        <button type="button" class="stat-btn stat-closed ${activeLocStatus === 'closed' ? 'active' : ''}" data-stat-status="closed">${closedCount} Selesai</button>
-      `;
-      dirStats.querySelectorAll('[data-stat-status]').forEach(btn => {
+      container.querySelectorAll('.subtab-chip').forEach(btn => {
         btn.addEventListener('click', () => {
-          const st = btn.dataset.statStatus;
-          activeLocStatus = st === '' ? '' : (activeLocStatus === st ? '' : st);
-          applyFilters();
+          const k = btn.dataset.key;
+          if (state.activeSubTabs.has(k)) state.activeSubTabs.delete(k);
+          else state.activeSubTabs.add(k);
+          applyFiltersAndRender();
+        });
+      });
+    }
+
+    function renderRingkasan(rows) {
+      const total = rows.length;
+      const selesai = rows.filter(d => getStatusBucket(d) === 'selesai').length;
+      const berjalan = rows.filter(d => getStatusBucket(d) === 'berjalan').length;
+      const menunggu = rows.filter(d => getStatusBucket(d) === 'menunggu').length;
+      const ditolak = rows.filter(d => getStatusBucket(d) === 'ditolak').length;
+      const sudahInput = rows.filter(d => Boolean(d.inputEmonev)).length;
+      const pctInput = total ? Math.round((sudahInput / total) * 1000) / 10 : 0;
+
+      document.getElementById('summaryHeadline').textContent = `${total} Usulan, Sampai di Mana?`;
+      const pct = v => (total ? (v / total) * 100 : 0);
+      const fmtPct = v => pct(v).toFixed(1).replace('.', ',').replace(/,0$/, '') + '%';
+
+      const headlineBar = document.getElementById('headlineBar');
+      headlineBar.innerHTML = `
+        <div class="seg-item" style="width:${pct(selesai)}%; background-color: var(--c-selesai);" data-tip="Selesai ${fmtPct(selesai)} (${selesai})"></div>
+        <div class="seg-item" style="width:${pct(berjalan)}%; background-color: var(--c-progress);" data-tip="Berjalan ${fmtPct(berjalan)} (${berjalan})"></div>
+        <div class="seg-item" style="width:${pct(menunggu)}%; background-color: var(--c-belum);" data-tip="Menunggu ${fmtPct(menunggu)} (${menunggu})"></div>
+        <div class="seg-item" style="width:${pct(ditolak)}%; background-color: var(--c-ditolak);" data-tip="Ditolak ${fmtPct(ditolak)} (${ditolak})"></div>
+      `;
+      bindSegmentTooltips(headlineBar);
+
+      const kpis = [
+        { key: 'selesai', label: 'Selesai', val: selesai, color: 'var(--c-selesai)', bg: 'rgba(82, 158, 114, 0.12)', bd: 'rgba(82, 158, 114, 0.32)' },
+        { key: 'berjalan', label: 'Berjalan', val: berjalan, color: 'var(--c-progress)', bg: 'rgba(82, 125, 165, 0.12)', bd: 'rgba(82, 125, 165, 0.32)' },
+        { key: 'menunggu', label: 'Menunggu', val: menunggu, color: 'var(--c-belum)', bg: 'rgba(196, 145, 74, 0.12)', bd: 'rgba(196, 145, 74, 0.32)' },
+        { key: 'ditolak', label: 'Ditolak', val: ditolak, color: 'var(--c-ditolak)', bg: 'rgba(184, 96, 96, 0.12)', bd: 'rgba(184, 96, 96, 0.32)' }
+      ];
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <div class="kpi-card" data-key="${k.key}" style="background-color:${k.bg}; border-color:${k.bd};">
+          <div class="flex items-baseline justify-between gap-1.5">
+            <div class="text-2xl sm:text-3xl font-bold">${k.val}</div>
+            <span class="text-sm sm:text-base font-bold" style="color:${k.color};">${fmtPct(k.val)}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium mt-0.5" style="color: var(--text-muted);">${k.label}</div>
+          <div class="flex items-center justify-between gap-2 mt-3">
+            <div class="w-8 h-1 rounded-full" style="background-color:${k.color};"></div>
+            <span class="text-xs font-bold" style="color:${k.color};">Lihat Data →</span>
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('#kpiGrid .kpi-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.activeSubTabs = new Set([card.dataset.key]);
+          switchTab('detail');
         });
       });
 
-      if (currentFilteredLocations.length === 0) {
-        locationList.innerHTML = '';
-        emptyLocationBox.classList.remove('hidden');
-        return;
-      }
-      emptyLocationBox.classList.add('hidden');
+      document.getElementById('emonevPctLabel').textContent = `${pctInput.toString().replace('.', ',')}%`;
+      const fill = document.getElementById('emonevBarFill');
+      fill.style.width = `${pctInput}%`;
+      fill.style.background = pctInput >= 75
+        ? 'var(--c-sudah-input)'
+        : pctInput >= 40
+          ? 'linear-gradient(90deg, var(--c-ditolak), var(--c-belum))'
+          : 'var(--c-ditolak)';
+      document.getElementById('emonevSubLabel').textContent = `${sudahInput} sudah diinput, ${total - sudahInput} belum.`;
 
-      locationList.innerHTML = currentFilteredLocations.map((loc, idx) => {
-        const c = ppjuColorMap[loc.ppju] || 0;
-        const dur = calcDurationDays(loc.mulai, loc.selesai);
-        const dateRange = `${loc.mulai || '-'} – ${loc.selesai || 'Sekarang'}`;
-        return `
-          <button type="button" class="loc-card ${loc.isClosed ? 'is-closed' : ''}" data-loc-idx="${idx}">
-            <div class="loc-card-top">
-              <div class="loc-card-title">${loc.alamat}</div>
-              <div class="loc-card-right">
-                <span class="mini-badge ppju-color-${c}">${loc.ppju}</span>
-                <span class="loc-item-count">${loc.materials.length} item</span>
+      const renderGroup = (bodyId, getter) => {
+        const map = new Map();
+        rows.forEach(d => {
+          const k = getter(d);
+          if (!map.has(k)) map.set(k, { total: 0, s: 0, b: 0, m: 0, t: 0 });
+          const g = map.get(k);
+          g.total++;
+          const st = getStatusBucket(d);
+          if (st === 'selesai') g.s++;
+          else if (st === 'berjalan') g.b++;
+          else if (st === 'ditolak') g.t++;
+          else g.m++;
+        });
+        const gFmt = (v, tot) => (tot ? ((v / tot) * 100).toFixed(1).replace('.', ',').replace(/,0$/, '') : '0') + '%';
+        const tbody = document.getElementById(bodyId);
+        tbody.innerHTML = [...map.entries()].map(([name, g]) => {
+          const sPct = g.total ? ((g.s / g.total) * 100).toFixed(1).replace('.', ',') : '0,0';
+          return `<tr style="border-bottom: 1px solid var(--border);">
+            <td class="py-2.5 pr-2 font-medium whitespace-nowrap">${escapeHtml(name)}</td>
+            <td class="py-2.5 px-2 w-full">
+              <div class="seg-bar h-1.5">
+                <div class="seg-item" style="width:${(g.s / g.total) * 100}%; background-color: var(--c-selesai);" data-tip="Selesai ${gFmt(g.s, g.total)} (${g.s})"></div>
+                <div class="seg-item" style="width:${(g.b / g.total) * 100}%; background-color: var(--c-progress);" data-tip="Berjalan ${gFmt(g.b, g.total)} (${g.b})"></div>
+                <div class="seg-item" style="width:${(g.m / g.total) * 100}%; background-color: var(--c-belum);" data-tip="Menunggu ${gFmt(g.m, g.total)} (${g.m})"></div>
+                <div class="seg-item" style="width:${(g.t / g.total) * 100}%; background-color: var(--c-ditolak);" data-tip="Ditolak ${gFmt(g.t, g.total)} (${g.t})"></div>
               </div>
-            </div>
-            <div class="loc-card-bottom">
-              <span class="tag ${loc.isClosed ? 'tag-closed' : 'tag-running'}"><span class="tag-dot"></span>${loc.isClosed ? 'Selesai' : 'Berjalan'}</span>
-              <span class="loc-date">${dateRange}</span>
-              ${dur ? `<span class="duration-pill">${dur} hari</span>` : ''}
-            </div>
-          </button>`;
-      }).join('');
-
-      locationList.querySelectorAll('.loc-card').forEach(card => {
-        card.addEventListener('click', () => openDetail(parseInt(card.dataset.locIdx, 10)));
-      });
+            </td>
+            <td class="py-2.5 pl-2 font-semibold text-right whitespace-nowrap" style="color: var(--c-selesai);">${sPct}%</td>
+          </tr>`;
+        }).join('');
+        bindSegmentTooltips(tbody);
+      };
+      renderGroup('kelurahanTableBody', d => cleanStr(d.kelurahan) || 'Tidak Tahu');
+      renderGroup('sumberTableBody', d => cleanStr(d.sumber) || 'LAINNYA');
     }
 
-    function openDetail(idx) {
-      currentLocationIndex = idx;
-      activeMatFilter = '';
-      renderDetailHeader();
-      renderDetailMaterials();
-      session2Overlay.classList.remove('hidden');
-    }
-
-    function renderDetailHeader() {
-      const loc = currentFilteredLocations[currentLocationIndex];
-      if (!loc) return;
-      detailAlamat.textContent = loc.alamat;
-      detailSumber.textContent = currentSourceLabel;
-      const c = ppjuColorMap[loc.ppju] || 0;
-      detailPpjuBadge.textContent = loc.ppju;
-      detailPpjuBadge.className = `mini-badge ppju-color-${c}`;
-      detailMulai.textContent = loc.mulai || '-';
-      detailSelesai.textContent = loc.selesai || '-';
-
-      detailStatus.className = `tag ${loc.isClosed ? 'tag-closed' : 'tag-running'}`;
-      detailStatusText.textContent = loc.isClosed ? 'Selesai' : 'Berjalan';
-
-      const dur = calcDurationDays(loc.mulai, loc.selesai);
-      detailDurasi.textContent = dur ? `${dur} hari` : '';
-      detailDurasi.classList.toggle('hidden', !dur);
-
-      selesaiDateInput.classList.add('hidden', 'is-invalid');
-      saveSelesaiBtn.classList.add('hidden');
-      cancelSelesaiBtn.classList.add('hidden');
-      detailSelesai.classList.remove('hidden');
-      editSelesaiBtn.classList.toggle('hidden', !adminAuth);
-
-      const prevLoc = currentFilteredLocations[currentLocationIndex - 1];
-      const nextLoc = currentFilteredLocations[currentLocationIndex + 1];
-      prevLocBtn.disabled = !prevLoc;
-      prevLocBtn.textContent = prevLoc ? `‹ ${prevLoc.alamat}` : '‹ Sebelumnya';
-      nextLocBtn.disabled = !nextLoc;
-      nextLocBtn.textContent = nextLoc ? `${nextLoc.alamat} ›` : 'Berikutnya ›';
-    }
-
-    function renderDetailMaterials() {
-      const loc = currentFilteredLocations[currentLocationIndex];
-      if (!loc) return;
-      const mats = loc.materials;
-      rowCount.textContent = `${mats.length} item`;
-
-      let utuhC = 0, sisaC = 0, habisC = 0;
-      mats.forEach(m => {
-        const st = getMatState(m);
-        if (st === 'utuh') utuhC++;
-        else if (st === 'sisa') sisaC++;
-        else habisC++;
-      });
-      countUtuh.textContent = utuhC;
-      countSisa.textContent = sisaC;
-      countHabis.textContent = habisC;
-
-      document.querySelectorAll('[data-mat-filter]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.matFilter === activeMatFilter);
-      });
-
-      const stateOrder = { utuh: 0, sisa: 1, habis: 2 };
-      const sortedMats = [...mats].sort((a, b) => {
-        const oa = stateOrder[getMatState(a)] ?? 99;
-        const ob = stateOrder[getMatState(b)] ?? 99;
-        if (oa !== ob) return oa - ob;
-        return String(a.material || '').localeCompare(String(b.material || ''), 'id');
-      });
-
-      const filtered = activeMatFilter ? sortedMats.filter(m => getMatState(m) === activeMatFilter) : sortedMats;
-      if (filtered.length === 0) {
-        materialCards.innerHTML = '';
-        materialTableBody.innerHTML = '';
-        emptyMaterialBox.classList.remove('hidden');
+    function renderDetailList(rows) {
+      document.getElementById('tableCountLabel').textContent = `${rows.length} Usulan`;
+      const list = document.getElementById('detailList');
+      if (!rows.length) {
+        list.innerHTML = `<div class="notion-card p-6 text-center text-xs" style="color: var(--text-muted);">Tidak ada usulan yang cocok dengan filter aktif.</div>`;
         return;
       }
-      emptyMaterialBox.classList.add('hidden');
 
-      const labelMap = { utuh: 'Utuh', sisa: 'Ada Sisa', habis: 'Habis' };
+      list.innerHTML = rows.map((d, idx) => {
+        const b = getStatusBucket(d);
+        const color = b === 'selesai' ? 'var(--c-selesai)' : b === 'berjalan' ? 'var(--c-progress)' : b === 'ditolak' ? 'var(--c-ditolak)' : 'var(--c-belum)';
+        const emText = d.inputEmonev ? 'Sudah Input' : 'Belum Input';
+        const emColor = d.inputEmonev ? '#3b9c6e' : '#8da64c';
+        const rwText = d.rw && d.rw !== '-' ? `RW ${escapeHtml(d.rw)}` : '';
+        const rtText = d.rt && d.rt !== '-' ? `RT ${escapeHtml(d.rt)}` : '';
+        const locMeta = [d.kelurahan, rtText, rwText].filter(Boolean).join(' / ');
+        const dates = (d.start || d.end) ? `${escapeHtml(d.start || '-')} → ${escapeHtml(d.end || '-')}` : '';
 
-      materialCards.innerHTML = filtered.map((m, i) => {
-        const st = getMatState(m);
-        const cls = st === 'habis' ? 'is-habis-item' : 'is-selectable has-tooltip';
-        return `
-          <div class="mat-card state-${st} ${cls}" data-mat-idx="${i}" ${st !== 'habis' ? 'data-tooltip="Ambil Material"' : ''}>
-            <div class="mat-card-top">
-              <div class="mat-card-title">${m.material} <span class="mat-unit-inline">· ${m.satuan}</span></div>
-              <span class="tag tag-${st}"><span class="tag-dot"></span>${labelMap[st]}</span>
-            </div>
-            <div class="mat-metrics">
-              <div class="metric-cell"><span class="metric-label">RAB</span><span class="metric-value">${m.rab || '0'}</span></div>
-              <div class="metric-cell"><span class="metric-label">Diambil</span><span class="metric-value">${m.take || '0'}</span></div>
-              <div class="metric-cell"><span class="metric-label">Sisa</span><span class="metric-value">${m.sisa || '0'}</span></div>
-            </div>
+        return `<article class="notion-card p-3 sm:p-3.5 cursor-pointer hover:opacity-95 transition" data-idx="${idx}" style="border-left: 3px solid ${color};">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-semibold">${escapeHtml(d.kode || '-')}</span>
+            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap" style="color:${emColor}; background-color: rgba(255,255,255,0.05); border: 1px solid ${emColor}44;">● ${emText}</span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium leading-snug mb-1.5 break-words">${escapeHtml(d.alamat || '-')}</p>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]" style="color: var(--text-muted);">
+            <span>${escapeHtml(d.sumber || '-')} · ${escapeHtml(d.tahun || '-')}</span>
+            ${locMeta ? `<span>${locMeta}</span>` : ''}
+          </div>
+          ${dates ? `<div class="text-[10px] mt-1" style="color: var(--text-muted);">${dates}</div>` : ''}
+        </article>`;
+      }).join('');
+
+      list.querySelectorAll('article[data-idx]').forEach(el => {
+        el.addEventListener('click', () => openDetailModal(rows[Number(el.dataset.idx)]));
+      });
+    }
+
+    function applyFiltersAndRender() {
+      const globalRows = getGlobalFiltered();
+      renderSubTabs(globalRows);
+
+      const preLocRows = globalRows.filter(d => {
+        if (state.activeSubTabs.size > 0) {
+          const ok = [...state.activeSubTabs].some(k => matchSubTab(d, k));
+          if (!ok) return false;
+        }
+        if (state.filters.search) {
+          const hay = `${d.kode} ${d.alamat} ${d.kelurahan} ${d.rw} ${d.rt} ${d.ppju} ${d.jenisPekerjaan}`.toLowerCase();
+          if (!hay.includes(state.filters.search.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      populateRwRtOptions(preLocRows);
+
+      const finalDetailRows = preLocRows.filter(d => {
+        if (!matchesMultiNumFilter(d.rt, state.filters.rt)) return false;
+        if (!matchesMultiNumFilter(d.rw, state.filters.rw)) return false;
+        return true;
+      });
+
+      renderRingkasan(globalRows);
+      renderDetailList(finalDetailRows);
+      updateResetFilterButtonUI();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const isRingkasan = tab === 'ringkasan';
+      document.getElementById('tabRingkasan').classList.toggle('active', isRingkasan);
+      document.getElementById('tabDetail').classList.toggle('active', !isRingkasan);
+      document.getElementById('viewRingkasan').classList.toggle('hidden', !isRingkasan);
+      document.getElementById('viewTindakLanjut').classList.toggle('hidden', isRingkasan);
+      document.getElementById('detailStickyControls').classList.toggle('hidden', isRingkasan);
+      applyFiltersAndRender();
+    }
+
+    function splitTags(val) {
+      return cleanStr(val).split(',').map(s => s.trim()).filter(s => s && s !== '-');
+    }
+
+    function openDetailModal(item) {
+      state.activeItem = item;
+      state.isEditing = false;
+      state.editDraft = {
+        jenis: splitTags(item.jenisPekerjaan),
+        ppju: splitTags(item.ppju),
+        start: item.start || '',
+        end: item.end || '',
+        note: item.note || ''
+      };
+      renderModalContent();
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function renderModalContent() {
+      const it = state.activeItem;
+      if (!it) return;
+
+      document.getElementById('modalKode').textContent = it.kode || '-';
+      document.getElementById('modalAlamat').textContent = it.alamat || '-';
+
+      const b = getStatusBucket(it);
+      const stLabel = it.statusRaw || (b === 'selesai' ? 'Selesai' : b === 'berjalan' ? 'Berjalan' : b === 'ditolak' ? 'Ditolak' : 'Menunggu');
+      const stColor = b === 'selesai' ? '#529e72' : b === 'berjalan' ? '#527da5' : b === 'ditolak' ? '#b86060' : '#c4914a';
+      const stBadge = document.getElementById('modalStatusBadge');
+      stBadge.textContent = `● ${stLabel}`;
+      stBadge.style.color = stColor;
+      stBadge.style.backgroundColor = `${stColor}22`;
+
+      const emBadge = document.getElementById('modalEmonevBadge');
+      emBadge.textContent = it.inputEmonev ? '● e-Monev: Sudah' : '● e-Monev: Belum';
+      emBadge.style.color = it.inputEmonev ? '#3b9c6e' : '#9b9b9b';
+      emBadge.style.backgroundColor = 'var(--bg-hover)';
+
+      const editBtn = document.getElementById('modalEditBtn');
+      const saveBtn = document.getElementById('modalSaveBtn');
+      const cancelBtn = document.getElementById('modalCancelBtn');
+
+      editBtn.classList.toggle('hidden', !(state.admin.loggedIn && !state.isEditing));
+      saveBtn.classList.toggle('hidden', !(state.admin.loggedIn && state.isEditing));
+      cancelBtn.classList.toggle('hidden', !(state.admin.loggedIn && state.isEditing));
+
+      const body = document.getElementById('modalBody');
+      if (!state.isEditing) {
+        const field = (label, val) => `
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider mb-0.5" style="color: var(--text-muted);">${label}</div>
+            <div class="font-medium break-words">${escapeHtml(val || '-')}</div>
           </div>`;
-      }).join('');
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            ${field('Sumber Usulan', it.sumber)}
+            ${field('Tahun', it.tahun)}
+            ${field('Kelurahan', it.kelurahan)}
+            ${field('RT / RW', `${it.rt || '-'} / ${it.rw || '-'}`)}
+            ${field('Dimensi (P / L / T)', `${it.p || '-'} · ${it.l || '-'} · ${it.t || '-'}`)}
+            ${field('Jenis Saluran', it.jenisSaluran)}
+            ${field('Jenis Pekerjaan', it.jenisPekerjaan)}
+            ${field('PPJU', it.ppju)}
+            ${field('Tanggal Mulai', it.start)}
+            ${field('Tanggal Selesai', it.end)}
+          </div>
+          ${field('Note & Keterangan', it.note)}
+        `;
+        return;
+      }
 
-      materialTableBody.innerHTML = filtered.map((m, i) => {
-        const st = getMatState(m);
-        const cls = st === 'habis' ? 'is-habis-item' : 'is-selectable has-tooltip';
+      const d = state.editDraft;
+      const pickerHtml = (field, options, selected) => {
+        const avail = options.filter(o => !selected.includes(o));
         return `
-          <tr class="state-${st} ${cls}" data-mat-idx="${i}" ${st !== 'habis' ? 'data-tooltip="Ambil Material"' : ''}>
-            <td class="center">${i + 1}</td>
-            <td class="mat-name-cell">${m.material}</td>
-            <td class="num">${m.rab || '0'}</td>
-            <td class="num">${m.take || '0'}</td>
-            <td class="num" style="font-weight:700;">${m.sisa || '0'}</td>
-            <td class="center"><span class="unit-tag">${m.satuan}</span></td>
-            <td class="center"><span class="tag tag-${st}"><span class="tag-dot"></span>${labelMap[st]}</span></td>
-          </tr>`;
-      }).join('');
+          <div class="flex flex-wrap gap-1.5 mb-1.5" data-chips="${field}">
+            ${selected.map(v => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] border" style="background-color: var(--bg-hover); border-color: var(--border-strong);">${escapeHtml(v)} <button type="button" data-rm="${escapeHtml(v)}" class="opacity-70 hover:opacity-100">×</button></span>`).join('')}
+          </div>
+          <select class="notion-select w-full" data-pick="${field}">
+            <option value="">+ Tambah pilihan...</option>
+            ${avail.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}
+          </select>`;
+      };
 
-      const bindSelect = container => {
-        container.querySelectorAll('[data-mat-idx]').forEach(el => {
-          el.addEventListener('click', () => {
-            if (!adminAuth) return;
-            const row = filtered[parseInt(el.dataset.matIdx, 10)];
-            if (getMatState(row) === 'habis') {
-              showToast('Material Sudah Habis', 'error');
-              return;
-            }
-            openTakeModal(row);
+      body.innerHTML = `
+        <div>
+          <label class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Jenis Pekerjaan</label>
+          ${pickerHtml('jenis', state.jenisPekerjaanOptions, d.jenis)}
+        </div>
+        <div>
+          <label class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">PPJU</label>
+          ${pickerHtml('ppju', state.ppjuOptions, d.ppju)}
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editStart" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Tanggal Mulai</label>
+            <input id="editStart" type="date" class="notion-input w-full px-2.5 py-1.5 text-xs" value="${escapeHtml(d.start)}" />
+          </div>
+          <div>
+            <label for="editEnd" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Tanggal Selesai</label>
+            <input id="editEnd" type="date" class="notion-input w-full px-2.5 py-1.5 text-xs" value="${escapeHtml(d.end)}" />
+          </div>
+        </div>
+        <div>
+          <label for="editNote" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-muted);">Note & Keterangan</label>
+          <textarea id="editNote" rows="3" class="notion-input w-full px-3 py-2 text-xs">${escapeHtml(d.note)}</textarea>
+        </div>
+      `;
+
+      body.querySelectorAll('select[data-pick]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          if (!sel.value) return;
+          d[sel.dataset.pick].push(sel.value);
+          renderModalContent();
+        });
+      });
+      body.querySelectorAll('div[data-chips]').forEach(wrap => {
+        const field = wrap.dataset.chips;
+        wrap.querySelectorAll('button[data-rm]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            d[field] = d[field].filter(x => x !== btn.dataset.rm);
+            renderModalContent();
           });
         });
-      };
-      bindSelect(materialCards);
-      bindSelect(materialTableBody);
-    }
-
-    function validateSelesaiDateInput() {
-      const val = selesaiDateInput.value;
-      const min = selesaiDateInput.min;
-      const isInvalid = !val || (min && val < min);
-      selesaiDateInput.classList.toggle('is-invalid', !!(min && val && val < min));
-      saveSelesaiBtn.disabled = !!isInvalid;
-    }
-
-    function updateTakeValidation() {
-      if (!activeTakeRow) return;
-      const sisa = parseNum(activeTakeRow.sisa);
-      const dateVal = takeDateInput.type === 'date' ? takeDateInput.value : '';
-      const qtyRaw = takeQtyInput.value;
-      const qty = parseFloat(qtyRaw);
-      const hasQty = qtyRaw !== '' && !isNaN(qty) && qty > 0;
-      const overStock = hasQty && qty > sisa;
-
-      takeQtyInput.classList.toggle('is-invalid', overStock);
-      if (hasQty) {
-        const rem = sisa - qty;
-        takeSimPill.classList.remove('hidden');
-        if (overStock) {
-          takeSimPill.className = 'sisa-sim-pill is-error';
-          takeSimPill.textContent = `→ Kurang ${fmtNum(qty - sisa)} ${activeTakeRow.satuan}`;
-          takeErrorMsg.textContent = `Jumlah Melebihi Ketersediaan (${fmtNum(sisa)}).`;
-          takeErrorMsg.classList.remove('hidden');
-        } else {
-          takeSimPill.className = 'sisa-sim-pill';
-          takeSimPill.textContent = rem === 0 ? '→ Sisa Nanti: 0 (Habis)' : `→ Sisa Nanti: ${fmtNum(rem)} ${activeTakeRow.satuan}`;
-          takeErrorMsg.classList.add('hidden');
-        }
-      } else {
-        takeSimPill.classList.add('hidden');
-        takeErrorMsg.classList.add('hidden');
-      }
-
-      confirmTakeBtn.disabled = !(dateVal && hasQty && !overStock);
-    }
-
-    function openTakeModal(row) {
-      activeTakeRow = row;
-      takeModalTitle.textContent = row.material;
-      takeSisaHelper.textContent = `Sisa Tersedia: ${row.sisa} ${row.satuan}`;
-      takeSimPill.classList.add('hidden');
-      takeDateInput.type = 'text';
-      takeDateInput.value = '';
-      takeQtyInput.value = '';
-      takeQtyInput.classList.remove('is-invalid');
-      takeErrorMsg.classList.add('hidden');
-      confirmTakeBtn.disabled = true;
-      takeModal.classList.remove('hidden');
-    }
-
-    function updateLoginBtnState() {
-      const ok = adminEmailInput.value.trim() && adminPinInput.value.trim();
-      confirmLoginBtn.disabled = !ok;
-    }
-
-    // Event Listeners
-    sumberSelect.addEventListener('change', () => {
-      if (sumberSelect.value) loadSourceData(sumberSelect.value);
-    });
-    topbarRefreshBtn.addEventListener('click', () => { if (currentSourceKey) loadSourceData(currentSourceKey); });
-
-    themeToggleBtn.addEventListener('click', () => {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const next = isDark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      themeToggleBtn.textContent = next === 'dark' ? '☀️' : '🌙';
-    });
-
-    searchInput.addEventListener('input', applyFilters);
-    clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; applyFilters(); });
-
-    document.querySelectorAll('[data-mat-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeMatFilter = activeMatFilter === btn.dataset.matFilter ? '' : btn.dataset.matFilter;
-        renderDetailMaterials();
       });
-    });
+      document.getElementById('editStart').addEventListener('input', e => { d.start = e.target.value; });
+      document.getElementById('editEnd').addEventListener('input', e => { d.end = e.target.value; });
+      document.getElementById('editNote').addEventListener('input', e => { d.note = e.target.value; });
+    }
 
-    closeDetailBtn.addEventListener('click', () => session2Overlay.classList.add('hidden'));
-    prevLocBtn.addEventListener('click', () => { if (currentLocationIndex > 0) openDetail(currentLocationIndex - 1); });
-    nextLocBtn.addEventListener('click', () => { if (currentLocationIndex < currentFilteredLocations.length - 1) openDetail(currentLocationIndex + 1); });
-
-    // Edit Tanggal Selesai
-    editSelesaiBtn.addEventListener('click', () => {
-      const loc = currentFilteredLocations[currentLocationIndex];
-      if (!loc) return;
-      const minIso = toIsoDate(loc.mulai);
-      if (minIso) {
-        selesaiDateInput.setAttribute('min', minIso);
-      } else {
-        selesaiDateInput.removeAttribute('min');
-      }
-      const existingSelesai = toIsoDate(loc.selesai);
-      selesaiDateInput.value = existingSelesai && (!minIso || existingSelesai >= minIso) ? existingSelesai : (minIso || '');
-      selesaiDateInput.classList.remove('hidden', 'is-invalid');
-      saveSelesaiBtn.classList.remove('hidden');
-      cancelSelesaiBtn.classList.remove('hidden');
-      detailSelesai.classList.add('hidden');
-      editSelesaiBtn.classList.add('hidden');
-      validateSelesaiDateInput();
-    });
-
-    cancelSelesaiBtn.addEventListener('click', () => {
-      selesaiDateInput.classList.add('hidden');
-      saveSelesaiBtn.classList.add('hidden');
-      cancelSelesaiBtn.classList.add('hidden');
-      detailSelesai.classList.remove('hidden');
-      editSelesaiBtn.classList.remove('hidden');
-    });
-
-    selesaiDateInput.addEventListener('input', validateSelesaiDateInput);
-    selesaiDateInput.addEventListener('change', validateSelesaiDateInput);
-    selesaiDateInput.addEventListener('click', () => {
-      try { if (typeof selesaiDateInput.showPicker === 'function') selesaiDateInput.showPicker(); } catch {}
-    });
-
-    saveSelesaiBtn.addEventListener('click', async () => {
-      const loc = currentFilteredLocations[currentLocationIndex];
-      const val = selesaiDateInput.value;
-      if (!loc || !val || saveSelesaiBtn.disabled) return;
-      saveSelesaiBtn.disabled = true;
+    async function fetchData() {
+      const statusText = document.getElementById('statusText');
+      const statusDot = document.getElementById('statusDot');
+      statusText.textContent = 'Memuat data...';
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'updateSelesai',
-            email: adminAuth.email,
-            pin: adminAuth.pin,
-            sumber: currentSourceKey,
-            ppju: loc.ppju,
-            alamat: loc.alamat,
-            selesai: val
-          })
-        });
-        const data = await res.json();
-        if (data.status !== 'ok') throw new Error(data.message);
-        showToast('Tanggal Selesai Disimpan', 'ok');
-        await loadSourceData(currentSourceKey);
-        const newIdx = currentFilteredLocations.findIndex(l => l.ppju === loc.ppju && l.alamat === loc.alamat);
-        if (newIdx !== -1) openDetail(newIdx);
-      } catch (err) {
-        showToast(err.message || 'Gagal Menyimpan', 'error');
-        validateSelesaiDateInput();
-      }
-    });
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL, { cache: 'no-store' });
+        const json = await res.json();
+        if (json.error) throw new Error(json.error);
 
-    // Admin Auth
-    adminAuthBtn.addEventListener('click', () => {
-      if (adminAuth) {
-        localStorage.removeItem(AUTH_KEY);
-        adminAuth = null;
+        state.rawData = Array.isArray(json.data) ? json.data : [];
+        state.ppjuOptions = Array.isArray(json.ppjuOptions) ? json.ppjuOptions : [];
+        state.jenisPekerjaanOptions = Array.isArray(json.jenisPekerjaanOptions) ? json.jenisPekerjaanOptions : [];
+
+        const dt = json.lastModified ? new Date(json.lastModified) : new Date();
+        const jam = dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        statusDot.style.backgroundColor = 'var(--c-sudah-input)';
+        statusText.textContent = `Live · Update terakhir ${jam}`;
+
+        populateFilterOptions();
+        applyFiltersAndRender();
+      } catch (err) {
+        statusDot.style.backgroundColor = 'var(--c-ditolak)';
+        statusText.textContent = `Gagal memuat: ${err.message}`;
+      }
+    }
+
+    async function postApi(payload) {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function setupEvents() {
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+      document.getElementById('refreshBtn').addEventListener('click', fetchData);
+      document.getElementById('tabRingkasan').addEventListener('click', () => switchTab('ringkasan'));
+      document.getElementById('tabDetail').addEventListener('click', () => switchTab('detail'));
+
+      document.getElementById('filterSumber').addEventListener('change', e => {
+        state.filters.sumber = e.target.value;
+        applyFiltersAndRender();
+      });
+      document.getElementById('filterTahun').addEventListener('change', e => {
+        state.filters.tahun = e.target.value;
+        applyFiltersAndRender();
+      });
+      document.getElementById('filterKelurahan').addEventListener('change', e => {
+        state.filters.kelurahan = e.target.value;
+        state.filters.rt.clear();
+        state.filters.rw.clear();
+        applyFiltersAndRender();
+      });
+      document.getElementById('ddRtBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        document.getElementById('ddRwMenu').classList.remove('open');
+        document.getElementById('ddRtMenu').classList.toggle('open');
+      });
+      document.getElementById('ddRwBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        document.getElementById('ddRtMenu').classList.remove('open');
+        document.getElementById('ddRwMenu').classList.toggle('open');
+      });
+      document.addEventListener('click', e => {
+        if (!document.getElementById('ddRtWrap').contains(e.target)) {
+          document.getElementById('ddRtMenu').classList.remove('open');
+        }
+        if (!document.getElementById('ddRwWrap').contains(e.target)) {
+          document.getElementById('ddRwMenu').classList.remove('open');
+        }
+      });
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.filters.search = e.target.value;
+        applyFiltersAndRender();
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        state.filters.sumber = 'ALL';
+        state.filters.tahun = 'ALL';
+        state.filters.kelurahan = 'ALL';
+        document.getElementById('filterSumber').value = 'ALL';
+        document.getElementById('filterTahun').value = 'ALL';
+        document.getElementById('filterKelurahan').value = 'ALL';
+        applyFiltersAndRender();
+      });
+      document.getElementById('resetLocationBtn').addEventListener('click', () => {
+        state.filters.rt.clear();
+        state.filters.rw.clear();
+        applyFiltersAndRender();
+      });
+      document.getElementById('resetDetailFiltersBtn').addEventListener('click', () => {
+        state.activeSubTabs.clear();
+        state.filters.search = '';
+        document.getElementById('searchInput').value = '';
+        applyFiltersAndRender();
+      });
+
+      document.getElementById('authToggleBtn').addEventListener('click', () => {
+        document.getElementById('loginErrorMsg').classList.add('hidden');
+        document.getElementById('loginModal').classList.add('open');
+      });
+      document.getElementById('loginCloseBtn').addEventListener('click', () => {
+        document.getElementById('loginModal').classList.remove('open');
+      });
+      document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
+        const email = document.getElementById('adminEmailInput').value.trim();
+        const pin = document.getElementById('adminPinInput').value.trim();
+        const errEl = document.getElementById('loginErrorMsg');
+        errEl.classList.add('hidden');
+        if (!email || !pin) {
+          errEl.textContent = 'Email dan PIN wajib diisi.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        try {
+          const res = await postApi({ action: 'login', email, pin });
+          if (!res.success) {
+            errEl.textContent = res.error || 'Login gagal.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          state.admin = { loggedIn: true, email: res.email, token: res.token };
+          saveAdminSession(res.email, res.token);
+          updateAuthUI();
+          document.getElementById('loginModal').classList.remove('open');
+          showToast('Berhasil login sebagai Admin.');
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+        }
+      });
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        if (state.admin.token) {
+          try { await postApi({ action: 'logout', token: state.admin.token }); } catch (_) {}
+        }
+        clearAdminSession();
+        state.admin = { loggedIn: false, email: '', token: '' };
+        state.isEditing = false;
         updateAuthUI();
-        showToast('Keluar Dari Mode Admin');
-      } else {
-        adminEmailInput.value = '';
-        adminPinInput.value = '';
-        loginErrorMsg.classList.add('hidden');
-        updateLoginBtnState();
-        adminLoginModal.classList.remove('hidden');
-      }
-    });
-    closeLoginModal.addEventListener('click', () => adminLoginModal.classList.add('hidden'));
-    adminEmailInput.addEventListener('input', updateLoginBtnState);
-    adminPinInput.addEventListener('input', updateLoginBtnState);
+        document.getElementById('loginModal').classList.remove('open');
+        showToast('Berhasil logout.');
+      });
 
-    confirmLoginBtn.addEventListener('click', async () => {
-      const email = adminEmailInput.value.trim();
-      const pin = adminPinInput.value.trim();
-      confirmLoginBtn.disabled = true;
-      loginErrorMsg.classList.add('hidden');
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'login', email, pin })
-        });
-        const data = await res.json();
-        if (data.status !== 'ok') throw new Error(data.message || 'Email Atau PIN Salah.');
-        adminAuth = { email: data.email, pin };
-        localStorage.setItem(AUTH_KEY, JSON.stringify(adminAuth));
-        adminLoginModal.classList.add('hidden');
-        updateAuthUI();
-        showToast('Login Admin Berhasil', 'ok');
-      } catch (err) {
-        loginErrorMsg.textContent = err.message;
-        loginErrorMsg.classList.remove('hidden');
-        updateLoginBtnState();
-      }
-    });
+      document.getElementById('modalCloseBtn').addEventListener('click', () => {
+        state.activeItem = null;
+        state.isEditing = false;
+        document.getElementById('detailModal').classList.remove('open');
+      });
+      document.getElementById('modalEditBtn').addEventListener('click', () => {
+        state.isEditing = true;
+        renderModalContent();
+      });
+      document.getElementById('modalCancelBtn').addEventListener('click', () => {
+        state.isEditing = false;
+        renderModalContent();
+      });
+      document.getElementById('modalSaveBtn').addEventListener('click', async () => {
+        const it = state.activeItem;
+        const d = state.editDraft;
+        if (!it) return;
+        try {
+          const res = await postApi({
+            action: 'save',
+            email: state.admin.email,
+            token: state.admin.token,
+            kode: it.kode,
+            sumber: it.sumber,
+            jenisPekerjaan: d.jenis.join(', '),
+            ppju: d.ppju.join(', '),
+            start: d.start,
+            end: d.end,
+            note: d.note
+          });
+          if (!res.success) return showToast(res.error || 'Gagal menyimpan.');
+          it.jenisPekerjaan = d.jenis.join(', ');
+          it.ppju = d.ppju.join(', ');
+          it.start = d.start;
+          it.end = d.end;
+          it.note = d.note;
+          state.isEditing = false;
+          renderModalContent();
+          applyFiltersAndRender();
+          showToast(`Perubahan tersimpan ke sheet ${res.sheet || 'sumber'}.`);
+        } catch (err) {
+          showToast(`Error: ${err.message}`);
+        }
+      });
+    }
 
-    // Take Modal Events
-    closeTakeModal.addEventListener('click', () => takeModal.classList.add('hidden'));
-    takeDateInput.addEventListener('focus', () => {
-      if (takeDateInput.type !== 'date') {
-        takeDateInput.type = 'date';
-        if (!takeDateInput.value) takeDateInput.value = todayIso();
-        updateTakeValidation();
+    (function init() {
+      initTheme();
+      const savedSession = loadAdminSession();
+      if (savedSession) {
+        state.admin = { loggedIn: true, email: savedSession.email, token: savedSession.token };
       }
-      try { if (typeof takeDateInput.showPicker === 'function') takeDateInput.showPicker(); } catch {}
-    });
-    takeDateInput.addEventListener('click', () => {
-      try { if (takeDateInput.type === 'date' && typeof takeDateInput.showPicker === 'function') takeDateInput.showPicker(); } catch {}
-    });
-    takeDateInput.addEventListener('blur', () => {
-      if (!takeDateInput.value) takeDateInput.type = 'text';
-    });
-    takeDateInput.addEventListener('input', updateTakeValidation);
-    takeDateInput.addEventListener('change', updateTakeValidation);
-    takeQtyInput.addEventListener('input', updateTakeValidation);
-
-    confirmTakeBtn.addEventListener('click', async () => {
-      const loc = currentFilteredLocations[currentLocationIndex];
-      if (!loc || !activeTakeRow || confirmTakeBtn.disabled) return;
-      const tanggal = takeDateInput.value;
-      const qty = parseFloat(takeQtyInput.value);
-      confirmTakeBtn.disabled = true;
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'updateTakeDaily',
-            email: adminAuth.email,
-            pin: adminAuth.pin,
-            sumber: currentSourceKey,
-            ppju: loc.ppju,
-            alamat: loc.alamat,
-            material: activeTakeRow.material,
-            tanggal,
-            qty
-          })
-        });
-        const data = await res.json();
-        if (data.status !== 'ok') throw new Error(data.message);
-        takeModal.classList.add('hidden');
-        showToast('Pengambilan Disimpan', 'ok');
-        await loadSourceData(currentSourceKey);
-        const newIdx = currentFilteredLocations.findIndex(l => l.ppju === loc.ppju && l.alamat === loc.alamat);
-        if (newIdx !== -1) openDetail(newIdx);
-      } catch (err) {
-        takeErrorMsg.textContent = err.message;
-        takeErrorMsg.classList.remove('hidden');
-        updateTakeValidation();
-      }
-    });
-
-    updateAuthUI();
-    loadSources();
+      setupEvents();
+      updateAuthUI();
+      fetchData();
+    })();
   </script>
 </body>
 </html>
