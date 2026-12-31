@@ -865,19 +865,19 @@
   <!-- ============================
        DETAIL MODAL (Notion Style)
        ============================ -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden mx-auto">
       <!-- Modal Header -->
-      <div class="flex items-start justify-between gap-4 px-5 sm:px-6 pt-5 pb-4" style="border-bottom: 1px solid var(--border);">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+      <div class="flex items-start justify-between gap-3 sm:gap-4 px-4 sm:px-6 pt-4 sm:pt-5 pb-3 sm:pb-4" style="border-bottom: 1px solid var(--border);">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5">
             <span id="modalCode" class="text-xs font-mono px-2 py-0.5 rounded" style="background-color: var(--card); color: var(--text-muted); border: 1px solid var(--border);"></span>
             <span id="modalStatusBadge"></span>
             <span id="modalEmonevBadge"></span>
           </div>
-          <h3 id="modalTitle" class="text-base sm:text-lg font-semibold leading-snug">Detail Usulan</h3>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-semibold leading-snug break-words">Detail Usulan</h3>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Tombol Edit & Simpan khusus Admin di header modal -->
           <button id="modalEditToggleBtn" class="icon-btn hidden" title="Aktifkan mode edit" aria-label="Edit data">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -897,15 +897,15 @@
       </div>
 
       <!-- Modal Body -->
-      <div id="modalBody" class="modal-body px-5 sm:px-6 py-4 overflow-y-auto space-y-4 text-sm"></div>
+      <div id="modalBody" class="modal-body px-4 sm:px-6 py-4 overflow-y-auto space-y-4 text-sm"></div>
     </div>
   </div>
 
   <!-- ============================
        ADMIN LOGIN MODAL
        ============================ -->
-  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="modal-panel w-full max-w-sm p-5 sm:p-6">
+  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-panel w-full max-w-sm p-4 sm:p-6 mx-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 id="loginModalTitle" class="text-base font-semibold">Login Admin</h3>
         <button id="closeLoginBtn" class="icon-btn" aria-label="Tutup login">
