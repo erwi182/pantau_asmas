@@ -827,7 +827,7 @@
     const CONFIG = {
       SPREADSHEET_ID: '1irxArQKutqdGhCkrmNtl5vLJG6PSX1keZI9jbNfsrRs',
       SHEET_NAME: 'emonev',
-      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyVcY1TTTFjOJFcfRmY47j42TSL2h69dlsFpHxwRvVP8V7HdTz_alzJ8Gg1-TmCLVWr/exec'
+      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxbz24fWquJprHHsrCycEDm3uYDBjomSGEJwOXxD6a8JtZrL-s5J3mHLTHpNK368zuR/exec'
     };
 
     /* ================================================================
@@ -1209,7 +1209,12 @@
           if (Array.isArray(json)) {
             state.rawData = json;
             state.dataSource = 'live';
+          } else if (json && json.error) {
+            throw new Error('Server: ' + json.error);
           } else if (json && Array.isArray(json.data)) {
+            if (json.data.length === 0) {
+              throw new Error('Sheet emonev mengembalikan 0 baris data (cek mulai baris 5)');
+            }
             state.rawData = json.data;
             state.dataSource = 'live';
             if (Array.isArray(json.ppjuOptions) && json.ppjuOptions.length > 0) {
@@ -1259,7 +1264,7 @@
         state.lastSync = new Date();
         setStatusIndicator(
           'fallback',
-          'Data Cadangan · Sheet emonev belum dapat diakses langsung'
+          `Data Cadangan · ${err.message || 'Sheet emonev belum dapat diakses langsung'}`
         );
       } finally {
         refreshIcon.classList.remove('spin');
