@@ -1054,6 +1054,40 @@
       return 'menunggu';
     }
 
+    function getDurationDaysText(d) {
+      const b = getStatusBucket(d);
+      if (b !== 'selesai' && b !== 'berjalan') return '';
+
+      // 1. Gunakan kolom days dari sheet jika berupa angka valid
+      const rawDays = cleanStr(d.days);
+      if (rawDays && rawDays !== '-') {
+        const num = parseInt(rawDays.replace(/[^\d\-]/g, ''), 10);
+        if (!isNaN(num) && num >= 0) {
+          return `${num} hari`;
+        }
+      }
+
+      // 2. Fallback: hitung selisih dari tanggal mulai ke tanggal selesai / hari ini
+      const startIso = toIsoDateInput(d.start);
+      if (!startIso) return '';
+      const endIso = toIsoDateInput(d.end);
+      const startDate = new Date(startIso + 'T00:00:00');
+      let endDate;
+      if (endIso) {
+        endDate = new Date(endIso + 'T00:00:00');
+      } else if (b === 'berjalan') {
+        const now = new Date();
+        endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      } else {
+        return '';
+      }
+
+      if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) return '';
+      const diffDays = Math.floor((endDate.getTime() - startDate.getTime()) / 86400000);
+      if (diffDays < 0) return '';
+      return `${diffDays} hari`;
+    }
+
     function matchSubTab(d, key) {
       const b = getStatusBucket(d);
       const checked = Boolean(d.inputEmonev);
@@ -1514,7 +1548,10 @@
         const rwText = d.rw && d.rw !== '-' ? `RW ${escapeHtml(d.rw)}` : '';
         const rtText = d.rt && d.rt !== '-' ? `RT ${escapeHtml(d.rt)}` : '';
         const locMeta = [d.kelurahan, rtText, rwText].filter(Boolean).join(' / ');
-        const dates = (d.start || d.end) ? `${escapeHtml(d.start || '-')} → ${escapeHtml(d.end || '-')}` : '';
+        const durText = getDurationDaysText(d);
+        const dates = (d.start || d.end)
+          ? `${escapeHtml(d.start || '-')} → ${escapeHtml(d.end || '-')}${durText ? ` <span class="opacity-80">(${escapeHtml(durText)})</span>` : ''}`
+          : '';
 
         return `<article class="notion-card p-3 sm:p-3.5 cursor-pointer hover:opacity-95 transition" data-idx="${idx}" style="border-left: 3px solid ${color};">
           <div class="flex items-center justify-between gap-2 mb-1">
@@ -1680,7 +1717,8 @@
       if (!it) return;
 
       document.getElementById('modalKode').textContent = it.kode || '-';
-      document.getElementById('modalAlamat').textContent = it.alamat || '-';
+      const durText = getDurationDaysText(it);
+      document.getElementById('modalAlamat').innerHTML = `${escapeHtml(it.alamat || '-')}${durText ? ` <span class="text-xs font-normal opacity-75">(${escapeHtml(durText)})</span>` : ''}`;
 
       const b = getStatusBucket(it);
       const stLabel = it.statusRaw || (b === 'selesai' ? 'Selesai' : b === 'berjalan' ? 'Berjalan' : b === 'ditolak' ? 'Ditolak' : 'Menunggu');
