@@ -630,11 +630,11 @@
             </svg>
           </button>
         </div>
-
-        <!-- Baris: Jumlah Usulan + Filter RW (multi) + Filter RT (multi) + Reset -->
-        <div class="flex items-center justify-between gap-2 pb-2">
-          <div id="tableCountLabel" class="text-[11px] sm:text-xs font-medium whitespace-nowrap" style="color: var(--text-muted);">0 Usulan</div>
-          <div class="flex items-center gap-1.5">
+        <!-- Baris: Jumlah Usulan + Line Indikator + Filter RW (multi) + Filter RT (multi) + Reset -->
+        <div class="flex items-center justify-between gap-2.5 pb-2">
+          <div id="tableCountLabel" class="text-[11px] sm:text-xs font-medium whitespace-nowrap shrink-0" style="color: var(--text-muted);">0 Usulan</div>
+          <div id="detailFilterBar" class="seg-bar h-2.5 sm:h-3 flex-1 min-w-[60px] max-w-full" aria-label="Indikator status data terfilter"></div>
+          <div class="flex items-center gap-1.5 shrink-0">
             <div class="multi-dd" id="ddRwWrap">
               <button type="button" id="ddRwBtn" class="multi-dd-btn is-placeholder" aria-label="Filter RW">
                 <span id="ddRwLabel">RW</span>
@@ -1353,7 +1353,7 @@
 
       const renderGroup = (bodyId, getter, filterField) => {
         const map = new Map();
-        rows.forEach(d => {
+        state.rawData.forEach(d => {
           const k = getter(d);
           if (!map.has(k)) map.set(k, { total: 0, s: 0, b: 0, m: 0, t: 0 });
           const g = map.get(k);
@@ -1576,6 +1576,27 @@
 
     function renderDetailList(rows) {
       document.getElementById('tableCountLabel').textContent = `${rows.length} Usulan`;
+      const detailBar = document.getElementById('detailFilterBar');
+      if (detailBar) {
+        const tot = rows.length;
+        if (!tot) {
+          detailBar.innerHTML = '';
+        } else {
+          const s = rows.filter(d => getStatusBucket(d) === 'selesai').length;
+          const b = rows.filter(d => getStatusBucket(d) === 'berjalan').length;
+          const m = rows.filter(d => getStatusBucket(d) === 'menunggu').length;
+          const t = rows.filter(d => getStatusBucket(d) === 'ditolak').length;
+          const pct = v => (v / tot) * 100;
+          const fmtPct = v => pct(v).toFixed(1).replace('.', ',').replace(/,0$/, '') + '%';
+          detailBar.innerHTML = `
+            <div class="seg-item" style="width:${pct(s)}%; background-color: rgba(82, 158, 114, 0.72);" data-tip="Selesai ${fmtPct(s)} (${s})"></div>
+            <div class="seg-item" style="width:${pct(b)}%; background-color: rgba(82, 125, 165, 0.72);" data-tip="Berjalan ${fmtPct(b)} (${b})"></div>
+            <div class="seg-item" style="width:${pct(m)}%; background-color: rgba(196, 145, 74, 0.72);" data-tip="Menunggu ${fmtPct(m)} (${m})"></div>
+            <div class="seg-item" style="width:${pct(t)}%; background-color: rgba(184, 96, 96, 0.72);" data-tip="Ditolak ${fmtPct(t)} (${t})"></div>
+          `;
+          bindSegmentTooltips(detailBar);
+        }
+      }
       const list = document.getElementById('detailList');
       if (!rows.length) {
         list.innerHTML = `<div class="notion-card p-6 text-center text-xs" style="color: var(--text-muted);">Tidak ada usulan yang cocok dengan filter aktif.</div>`;
