@@ -1300,12 +1300,19 @@
 
       const headlineBar = document.getElementById('headlineBar');
       headlineBar.innerHTML = `
-        <div class="seg-item" style="width:${pct(selesai)}%; background-color: var(--c-selesai);" data-tip="Selesai ${fmtPct(selesai)} (${selesai})"></div>
-        <div class="seg-item" style="width:${pct(berjalan)}%; background-color: var(--c-progress);" data-tip="Berjalan ${fmtPct(berjalan)} (${berjalan})"></div>
-        <div class="seg-item" style="width:${pct(menunggu)}%; background-color: var(--c-belum);" data-tip="Menunggu ${fmtPct(menunggu)} (${menunggu})"></div>
-        <div class="seg-item" style="width:${pct(ditolak)}%; background-color: var(--c-ditolak);" data-tip="Ditolak ${fmtPct(ditolak)} (${ditolak})"></div>
+        <div class="seg-item" style="width:${pct(selesai)}%; background-color: var(--c-selesai);" data-status="selesai" data-tip="Selesai ${fmtPct(selesai)} (${selesai}) · Klik untuk lihat data"></div>
+        <div class="seg-item" style="width:${pct(berjalan)}%; background-color: var(--c-progress);" data-status="berjalan" data-tip="Berjalan ${fmtPct(berjalan)} (${berjalan}) · Klik untuk lihat data"></div>
+        <div class="seg-item" style="width:${pct(menunggu)}%; background-color: var(--c-belum);" data-status="menunggu" data-tip="Menunggu ${fmtPct(menunggu)} (${menunggu}) · Klik untuk lihat data"></div>
+        <div class="seg-item" style="width:${pct(ditolak)}%; background-color: var(--c-ditolak);" data-status="ditolak" data-tip="Ditolak ${fmtPct(ditolak)} (${ditolak}) · Klik untuk lihat data"></div>
       `;
       bindSegmentTooltips(headlineBar);
+      headlineBar.querySelectorAll('.seg-item').forEach(seg => {
+        seg.addEventListener('click', () => {
+          hideProgressTooltip();
+          state.activeSubTabs = new Set([seg.dataset.status]);
+          switchTab('detail');
+        });
+      });
 
       const kpis = [
         { key: 'selesai', label: 'Selesai', val: selesai, color: 'var(--c-selesai)', bg: 'rgba(82, 158, 114, 0.12)', bd: 'rgba(82, 158, 114, 0.32)' },
@@ -1313,36 +1320,38 @@
         { key: 'menunggu', label: 'Menunggu', val: menunggu, color: 'var(--c-belum)', bg: 'rgba(196, 145, 74, 0.12)', bd: 'rgba(196, 145, 74, 0.32)' },
         { key: 'ditolak', label: 'Ditolak', val: ditolak, color: 'var(--c-ditolak)', bg: 'rgba(184, 96, 96, 0.12)', bd: 'rgba(184, 96, 96, 0.32)' }
       ];
-      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
-        <div class="kpi-card" data-key="${k.key}" style="background-color:${k.bg}; border-color:${k.bd};">
-          <div class="flex items-baseline justify-between gap-1.5">
+
+      const kpiGrid = document.getElementById('kpiGrid');
+      kpiGrid.innerHTML = kpis.map(k => {
+        const pTxt = pct(k.val).toFixed(1).replace('.', ',') + '%';
+        return `<div class="kpi-card" data-key="${k.key}" style="background-color:${k.bg}; border-color:${k.bd};">
+          <div class="flex items-baseline justify-between gap-2">
             <div class="text-lg sm:text-xl font-bold leading-tight">${k.val}</div>
-            <span class="text-xs sm:text-sm font-bold" style="color:${k.color};">${fmtPct(k.val)}</span>
+            <div class="text-xs sm:text-sm font-bold" style="color:${k.color};">${pTxt}</div>
           </div>
-          <div class="flex items-center justify-between gap-1.5 mt-1">
-            <span class="text-[11px] sm:text-xs font-medium" style="color: var(--text-muted);">${k.label}</span>
-            <span class="text-[10px] sm:text-[11px] font-bold" style="color:${k.color};">Lihat Data →</span>
+          <div class="text-[11px] font-medium mt-0.5 mb-1.5" style="color: var(--text-muted);">${k.label}</div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block w-6 h-1 rounded-full" style="background-color:${k.color};"></span>
+            <span class="text-[11px] font-semibold" style="color:${k.color};">Lihat Data →</span>
           </div>
-        </div>
-      `).join('');
-      document.querySelectorAll('#kpiGrid .kpi-card').forEach(card => {
+        </div>`;
+      }).join('');
+
+      kpiGrid.querySelectorAll('.kpi-card').forEach(card => {
         card.addEventListener('click', () => {
           state.activeSubTabs = new Set([card.dataset.key]);
           switchTab('detail');
         });
       });
 
-      document.getElementById('emonevPctLabel').textContent = `${pctInput.toString().replace('.', ',')}%`;
-      const fill = document.getElementById('emonevBarFill');
-      fill.style.width = `${pctInput}%`;
-      fill.style.background = pctInput >= 75
-        ? 'var(--c-sudah-input)'
-        : pctInput >= 40
-          ? 'linear-gradient(90deg, var(--c-ditolak), var(--c-belum))'
-          : 'var(--c-ditolak)';
+      const pctInputStr = pctInput.toFixed(1).replace('.', ',') + '%';
+      document.getElementById('emonevPctLabel').textContent = pctInputStr;
+      const barFill = document.getElementById('emonevBarFill');
+      barFill.style.width = `${pctInput}%`;
+      barFill.style.backgroundColor = pctInput >= 75 ? 'var(--c-sudah-input)' : pctInput >= 40 ? 'var(--c-belum)' : 'var(--c-ditolak)';
       document.getElementById('emonevSubLabel').textContent = `${sudahInput} sudah diinput, ${total - sudahInput} belum.`;
 
-      const renderGroup = (bodyId, getter) => {
+      const renderGroup = (bodyId, getter, filterField) => {
         const map = new Map();
         rows.forEach(d => {
           const k = getter(d);
@@ -1363,20 +1372,53 @@
             <td class="py-2.5 pr-2 font-medium whitespace-nowrap">${escapeHtml(name)}</td>
             <td class="py-2.5 px-2 w-full">
               <div class="seg-bar h-1.5">
-                <div class="seg-item" style="width:${(g.s / g.total) * 100}%; background-color: var(--c-selesai);" data-tip="Selesai ${gFmt(g.s, g.total)} (${g.s})"></div>
-                <div class="seg-item" style="width:${(g.b / g.total) * 100}%; background-color: var(--c-progress);" data-tip="Berjalan ${gFmt(g.b, g.total)} (${g.b})"></div>
-                <div class="seg-item" style="width:${(g.m / g.total) * 100}%; background-color: var(--c-belum);" data-tip="Menunggu ${gFmt(g.m, g.total)} (${g.m})"></div>
-                <div class="seg-item" style="width:${(g.t / g.total) * 100}%; background-color: var(--c-ditolak);" data-tip="Ditolak ${gFmt(g.t, g.total)} (${g.t})"></div>
+                <div class="seg-item" style="width:${(g.s / g.total) * 100}%; background-color: var(--c-selesai);" data-group-field="${filterField}" data-group-val="${escapeHtml(name)}" data-status="selesai" data-tip="Selesai ${gFmt(g.s, g.total)} (${g.s}) · Klik untuk lihat"></div>
+                <div class="seg-item" style="width:${(g.b / g.total) * 100}%; background-color: var(--c-progress);" data-group-field="${filterField}" data-group-val="${escapeHtml(name)}" data-status="berjalan" data-tip="Berjalan ${gFmt(g.b, g.total)} (${g.b}) · Klik untuk lihat"></div>
+                <div class="seg-item" style="width:${(g.m / g.total) * 100}%; background-color: var(--c-belum);" data-group-field="${filterField}" data-group-val="${escapeHtml(name)}" data-status="menunggu" data-tip="Menunggu ${gFmt(g.m, g.total)} (${g.m}) · Klik untuk lihat"></div>
+                <div class="seg-item" style="width:${(g.t / g.total) * 100}%; background-color: var(--c-ditolak);" data-group-field="${filterField}" data-group-val="${escapeHtml(name)}" data-status="ditolak" data-tip="Ditolak ${gFmt(g.t, g.total)} (${g.t}) · Klik untuk lihat"></div>
               </div>
             </td>
             <td class="py-2.5 pl-2 font-semibold text-right whitespace-nowrap" style="color: var(--c-selesai);">${sPct}%</td>
           </tr>`;
         }).join('');
         bindSegmentTooltips(tbody);
+        tbody.querySelectorAll('.seg-item').forEach(seg => {
+          seg.addEventListener('click', () => {
+            hideProgressTooltip();
+            const field = seg.dataset.groupField;
+            const val = seg.dataset.groupVal;
+            const status = seg.dataset.status;
+
+            if (field === 'tahun') {
+              const sel = document.getElementById('filterTahun');
+              if (val && val !== '-' && [...sel.options].some(o => o.value === val)) {
+                state.filters.tahun = val;
+                sel.value = val;
+              }
+            } else if (field === 'sumber') {
+              const sel = document.getElementById('filterSumber');
+              if (val && [...sel.options].some(o => o.value === val)) {
+                state.filters.sumber = val;
+                sel.value = val;
+              }
+            } else if (field === 'kelurahan') {
+              const sel = document.getElementById('filterKelurahan');
+              if (val && [...sel.options].some(o => o.value === val)) {
+                state.filters.kelurahan = val;
+                sel.value = val;
+              }
+            }
+
+            state.filters.rt.clear();
+            state.filters.rw.clear();
+            state.activeSubTabs = new Set([status]);
+            switchTab('detail');
+          });
+        });
       };
-      renderGroup('kelurahanTableBody', d => cleanStr(d.kelurahan) || 'Tidak Tahu');
-      renderGroup('sumberTableBody', d => cleanStr(d.sumber) || 'LAINNYA');
-      renderGroup('tahunTableBody', d => cleanStr(d.tahun) || '-');
+      renderGroup('kelurahanTableBody', d => cleanStr(d.kelurahan) || 'Tidak Tahu', 'kelurahan');
+      renderGroup('sumberTableBody', d => cleanStr(d.sumber) || 'LAINNYA', 'sumber');
+      renderGroup('tahunTableBody', d => cleanStr(d.tahun) || '-', 'tahun');
       updateRingkasanStickyOffset();
     }
 
