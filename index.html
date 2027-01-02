@@ -59,8 +59,15 @@
       position: sticky;
       z-index: 20;
       background-color: var(--bg);
-      padding-bottom: 0.65rem;
-      margin-bottom: 0.65rem;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .swipe-card-sticky-head {
+      position: sticky;
+      z-index: 15;
+      background-color: var(--bg-elevated);
       border-bottom: 1px solid var(--border);
     }
 
@@ -319,7 +326,7 @@
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.65rem 0.75rem;
+      padding: 0.48rem 0.65rem;
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.15s ease;
     }
@@ -380,6 +387,34 @@
     .page-btn:disabled {
       opacity: 0.35;
       cursor: not-allowed;
+    }
+
+    .page-num-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 0.45rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .page-num-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text);
+      border-color: #60a5fa;
+    }
+    .page-num-btn.active {
+      background-color: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+      font-weight: 700;
     }
 
     .progress-tooltip {
@@ -474,9 +509,9 @@
 
   <div class="max-w-5xl mx-auto px-3 sm:px-4 pb-14">
     <!-- ============================
-         STICKY TOP AREA
+         STICKY FREEZE AREA (HEADER, SUMBER, DATABASE · TAHUN · KELURAHAN · RESET)
          ============================ -->
-    <div id="stickyTopArea" class="sticky-freeze-area pt-3 pb-2.5">
+    <div id="stickyTopArea" class="sticky-freeze-area pt-3 pb-2">
       <header class="flex items-center justify-between gap-2 mb-2.5">
         <button id="brandHomeBtn" type="button" class="flex items-center gap-2 text-left cursor-pointer hover:opacity-85 transition min-w-0">
           <span class="text-xl sm:text-2xl leading-none">🔭</span>
@@ -503,7 +538,7 @@
       </header>
 
       <!-- Baris 1: Toggle Pill Sumber -->
-      <section class="mb-2" aria-label="Filter Sumber Data">
+      <section aria-label="Filter Sumber Data" class="mb-2.5">
         <div id="sourcePillsWrap" class="flex flex-wrap items-center gap-1.5">
           <button type="button" class="source-pill" data-sumber="MUSRENBANG">MUSRENBANG</button>
           <button type="button" class="source-pill" data-sumber="RESES">RESES</button>
@@ -575,51 +610,58 @@
     <!-- ============================
          VIEW: RINGKASAN (BERANDA)
          ============================ -->
-    <section id="viewRingkasan" class="mt-3">
-      <div id="ringkasanStickyTop" class="ringkasan-sticky-top space-y-2.5">
-        <div class="notion-card p-3 sm:p-3.5">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <h2 id="headlineTitle" class="text-sm sm:text-base font-bold">0 Usulan, Sampai di Mana?</h2>
+    <section id="viewRingkasan" class="mt-2.5">
+      <div id="ringkasanStickyTop" class="ringkasan-sticky-top space-y-1.5">
+        <div class="notion-card p-2.5 sm:p-3">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h2 id="headlineTitle" class="text-xs sm:text-sm font-bold">0 Usulan, Sampai di Mana?</h2>
           </div>
-          <div id="headlineBar" class="seg-bar h-2.5 mb-2.5"></div>
-          <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          <div id="headlineBar" class="seg-bar h-2 mb-2"></div>
+          <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
         </div>
 
-        <div class="notion-card p-3 sm:p-3.5">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs font-semibold">Input e-Monev</span>
-            <span id="emonevPct" class="text-xs font-bold">0,0%</span>
+        <div class="notion-card px-2.5 py-2 sm:px-3 sm:py-2.5">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-semibold">Input e-Monev</span>
+            <span id="emonevPct" class="text-[11px] font-bold">0,0%</span>
           </div>
-          <div class="seg-bar h-2 mb-1">
+          <div class="seg-bar h-1.5 mb-1">
             <div id="emonevBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--c-ditolak);"></div>
           </div>
-          <div id="emonevSub" class="text-[11px]" style="color: var(--text-muted);">0 sudah diinput, 0 belum.</div>
+          <div id="emonevSub" class="text-[10px]" style="color: var(--text-muted);">0 sudah diinput, 0 belum.</div>
         </div>
       </div>
 
       <!-- 1 Kartu Swipeable Per Tahun (Swipe Atas/Bawah untuk ganti Sumber) -->
-      <div id="swipeSummaryCard" class="notion-card p-3.5 sm:p-4 swipe-stack-wrap">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2 min-w-0">
-            <button id="swipePrevBtn" type="button" class="icon-btn !w-7 !h-7" title="Sumber sebelumnya" aria-label="Sumber sebelumnya">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <h3 id="swipeCardTitle" class="text-sm font-semibold truncate">Semua Sumber</h3>
-            <button id="swipeNextBtn" type="button" class="icon-btn !w-7 !h-7" title="Sumber berikutnya" aria-label="Sumber berikutnya">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      <div id="swipeSummaryCard" class="notion-card px-3.5 pb-3.5 sm:px-4 sm:pb-4 swipe-stack-wrap">
+        <div id="swipeCardStickyHead" class="swipe-card-sticky-head pt-2.5 pb-2 -mx-3.5 px-3.5 sm:-mx-4 sm:px-4 rounded-t-[12px]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <button id="swipePrevBtn" type="button" class="icon-btn !w-7 !h-7" title="Sumber sebelumnya" aria-label="Sumber sebelumnya">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <h3 id="swipeCardTitle" class="text-sm font-semibold truncate">Semua Sumber</h3>
+              <button id="swipeNextBtn" type="button" class="icon-btn !w-7 !h-7" title="Sumber berikutnya" aria-label="Sumber berikutnya">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+            <button id="inlineChartToggleBtn" type="button" class="chart-type-btn !py-1 !px-2.5 !text-[11px]" title="Ganti jenis tampilan grafik (Bar / Line / Column)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span id="inlineChartToggleLabel">Bar</span>
             </button>
           </div>
-          <button id="inlineChartToggleBtn" type="button" class="chart-type-btn !py-1 !px-2.5 !text-[11px]" title="Ganti jenis tampilan grafik (Bar / Line / Column)">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"></line>
-              <line x1="12" y1="20" x2="12" y2="4"></line>
-              <line x1="6" y1="20" x2="6" y2="14"></line>
-            </svg>
-            <span id="inlineChartToggleLabel">Bar</span>
-          </button>
+          <div id="swipeTableHeaderRow" class="grid grid-cols-[54px_1fr_54px] items-center gap-2 mt-2 pt-1.5 text-xs font-semibold border-t" style="border-color: var(--border); color: var(--text-muted);">
+            <div>Tahun</div>
+            <div>Distribusi</div>
+            <div class="text-right" style="color: var(--c-selesai);">Selesai</div>
+          </div>
         </div>
 
-        <div id="swipeCardContent" class="overflow-x-auto"></div>
+        <div id="swipeCardContent" class="overflow-x-auto pt-1"></div>
 
         <div class="flex items-center justify-center gap-1.5 mt-3 pt-2 border-t" style="border-color: var(--border);">
           <button type="button" class="swipe-dot active" data-slide="0" aria-label="Semua Sumber"></button>
@@ -635,15 +677,13 @@
          ============================ -->
     <section id="viewTindakLanjut" class="hidden mt-3 overflow-x-hidden">
       <div id="detailList" class="space-y-2"></div>
-      <div id="detailPagination" class="hidden items-center justify-between gap-2 mt-4 pt-3 border-t" style="border-color: var(--border);">
-        <button id="pagePrevBtn" type="button" class="page-btn">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      <div id="detailPagination" class="hidden flex-nowrap items-center justify-center gap-1 mt-4 pt-3 border-t overflow-x-auto" style="border-color: var(--border); scrollbar-width: none;">
+        <button id="pagePrevBtn" type="button" class="page-btn !h-[28px] !px-2 !text-[11px] shrink-0">
           <span>Prev</span>
         </button>
-        <span id="pageInfoLabel" class="text-[11px] sm:text-xs font-medium" style="color: var(--text-muted);">1 dari 1</span>
-        <button id="pageNextBtn" type="button" class="page-btn">
+        <div id="pageNumbersWrap" class="flex flex-nowrap items-center justify-center gap-1 shrink-0"></div>
+        <button id="pageNextBtn" type="button" class="page-btn !h-[28px] !px-2 !text-[11px] shrink-0">
           <span>Next</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </button>
       </div>
     </section>
@@ -1000,35 +1040,144 @@
     function updateRingkasanStickyOffset() {
       const stickyHead = document.getElementById('stickyTopArea');
       const ringTop = document.getElementById('ringkasanStickyTop');
-      if (stickyHead && ringTop) {
-        ringTop.style.top = `${stickyHead.offsetHeight}px`;
+      const swipeHead = document.getElementById('swipeCardStickyHead');
+      const headH = stickyHead ? stickyHead.offsetHeight : 0;
+      if (ringTop) {
+        ringTop.style.position = 'static';
+        ringTop.style.top = '';
+      }
+      if (swipeHead) {
+        swipeHead.style.position = 'sticky';
+        swipeHead.style.top = `${headH}px`;
       }
     }
 
-    function renderRingkasan(data) {
-      const total = data.length;
-      const selesai = data.filter(d => getStatusBucket(d) === 'selesai').length;
-      const berjalan = data.filter(d => getStatusBucket(d) === 'berjalan').length;
-      const menunggu = data.filter(d => getStatusBucket(d) === 'menunggu').length;
-      const ditolak = data.filter(d => getStatusBucket(d) === 'ditolak').length;
-      const sudahInput = data.filter(d => Boolean(d.inputEmonev)).length;
+    function pctColor(pct) {
+      if (pct >= 90) return '#3b82f6';
+      if (pct >= 70) return '#22c55e';
+      if (pct >= 50) return '#eab308';
+      if (pct >= 25) return '#f97316';
+      return '#ef4444';
+    }
+
+    function renderSwipeSummaryCard() {
+      const slides = [
+        { title: 'Semua Sumber', sumber: 'ALL' },
+        { title: 'MUSRENBANG', sumber: 'MUSRENBANG' },
+        { title: 'RESES', sumber: 'RESES' },
+        { title: 'USLA', sumber: 'USLA' }
+      ];
+      const slide = slides[state.swipe.index] || slides[0];
+      document.getElementById('swipeCardTitle').textContent = slide.title;
+      document.querySelectorAll('#swipeSummaryCard .swipe-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === state.swipe.index);
+      });
+
+      const modeLabel = state.swipe.chartMode === 'line' ? 'Line' : state.swipe.chartMode === 'column' ? 'Column' : 'Bar';
+      document.getElementById('inlineChartToggleLabel').textContent = modeLabel;
+      document.getElementById('swipeTableHeaderRow').classList.toggle('hidden', state.swipe.chartMode !== 'bar');
+
+      const srcRows = slide.sumber === 'ALL'
+        ? state.rawData
+        : state.rawData.filter(d => d.sumber === slide.sumber);
+      const groups = buildGroupStats(srcRows, 'tahun');
+      const wrap = document.getElementById('swipeCardContent');
+
+      if (!groups.length) {
+        wrap.innerHTML = `<div class="text-xs py-6 text-center" style="color: var(--text-muted);">Belum ada data untuk sumber ini.</div>`;
+        return;
+      }
+
+      if (state.swipe.chartMode === 'bar') {
+        wrap.innerHTML = groups.map(g => {
+          const pct = g.total ? ((g.s / g.total) * 100) : 0;
+          const seg = (cnt, status, label, color) => cnt > 0
+            ? `<div class="seg-item" data-group-field="tahun" data-sumber-val="${escapeHtml(slide.sumber)}" data-group-val="${escapeHtml(g.name)}" data-status="${status}" data-tip="${label} ${(cnt / g.total * 100).toFixed(1).replace('.', ',')}% (${cnt})" style="width:${(cnt / g.total * 100)}%; background-color:${color};"></div>`
+            : '';
+          return `
+            <div class="grid grid-cols-[54px_1fr_54px] items-center gap-2 py-2 border-b last:border-b-0" style="border-color: var(--border);">
+              <div class="text-xs font-semibold truncate">${escapeHtml(g.name)}</div>
+              <div class="seg-bar h-2">
+                ${seg(g.s, 'selesai', 'Selesai', 'var(--c-selesai)')}
+                ${seg(g.b, 'berjalan', 'Berjalan', 'var(--c-progress)')}
+                ${seg(g.m, 'menunggu', 'Menunggu', 'var(--c-belum)')}
+                ${seg(g.t, 'ditolak', 'Ditolak', 'var(--c-ditolak)')}
+              </div>
+              <div class="text-xs font-semibold text-right" style="color: var(--c-selesai);">${pct.toFixed(1).replace('.', ',')}%</div>
+            </div>
+          `;
+        }).join('');
+        bindSegmentTooltips(wrap);
+      } else if (state.swipe.chartMode === 'column') {
+        wrap.innerHTML = `
+          <div class="flex items-end justify-around gap-2 h-44 pt-6 pb-2 px-2">
+            ${groups.map(g => {
+              const pct = g.total ? Math.round((g.s / g.total) * 100) : 0;
+              return `
+                <div class="flex flex-col items-center justify-end flex-1 h-full min-w-[36px]">
+                  <span class="text-[10px] font-semibold mb-1" style="color: ${pctColor(pct)};">${pct}%</span>
+                  <div class="w-full max-w-[38px] rounded-t-md transition-all duration-300" style="height:${Math.max(pct, 4)}%; background-color:${pctColor(pct)};"></div>
+                  <span class="text-[11px] font-medium mt-1.5" style="color: var(--text-muted);">${escapeHtml(g.name)}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const w = 560, h = 160, padX = 36, padY = 24;
+        const pts = groups.map((g, i) => {
+          const pct = g.total ? (g.s / g.total) * 100 : 0;
+          const x = groups.length === 1 ? w / 2 : padX + (i * (w - padX * 2)) / (groups.length - 1);
+          const y = h - padY - ((pct / 100) * (h - padY * 2));
+          return { x, y, pct, name: g.name };
+        });
+        const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        wrap.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-44">
+            <defs>
+              <linearGradient id="progGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#ef4444" />
+                <stop offset="30%" stop-color="#f97316" />
+                <stop offset="55%" stop-color="#eab308" />
+                <stop offset="80%" stop-color="#22c55e" />
+                <stop offset="100%" stop-color="#3b82f6" />
+              </linearGradient>
+            </defs>
+            <path d="${pathD}" fill="none" stroke="url(#progGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            ${pts.map(p => `
+              <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${pctColor(p.pct)}" stroke="var(--bg-elevated)" stroke-width="1.5" />
+              <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" font-size="10" font-weight="600" fill="${pctColor(p.pct)}">${Math.round(p.pct)}%</text>
+              <text x="${p.x}" y="${h - 6}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${escapeHtml(p.name)}</text>
+            `).join('')}
+          </svg>
+        `;
+      }
+      updateRingkasanStickyOffset();
+    }
+
+    function renderRingkasan(rows) {
+      const total = rows.length;
+      const selesai = rows.filter(d => getStatusBucket(d) === 'selesai').length;
+      const berjalan = rows.filter(d => getStatusBucket(d) === 'berjalan').length;
+      const menunggu = rows.filter(d => getStatusBucket(d) === 'menunggu').length;
+      const ditolak = rows.filter(d => getStatusBucket(d) === 'ditolak').length;
+      const inputOk = rows.filter(d => Boolean(d.inputEmonev)).length;
 
       document.getElementById('headlineTitle').textContent = `${total} Usulan, Sampai di Mana?`;
-      const pct = v => (total ? (v / total) * 100 : 0);
-      const fmtPct = v => pct(v).toFixed(1).replace('.', ',') + '%';
-
-      const hb = document.getElementById('headlineBar');
-      hb.innerHTML = total ? `
-        <div class="seg-item" style="width:${pct(selesai)}%; background-color: var(--c-selesai);" data-status="selesai" data-tip="Selesai ${fmtPct(selesai)} (${selesai})"></div>
-        <div class="seg-item" style="width:${pct(berjalan)}%; background-color: var(--c-progress);" data-status="berjalan" data-tip="Berjalan ${fmtPct(berjalan)} (${berjalan})"></div>
-        <div class="seg-item" style="width:${pct(menunggu)}%; background-color: var(--c-belum);" data-status="menunggu" data-tip="Menunggu ${fmtPct(menunggu)} (${menunggu})"></div>
-        <div class="seg-item" style="width:${pct(ditolak)}%; background-color: var(--c-ditolak);" data-status="ditolak" data-tip="Ditolak ${fmtPct(ditolak)} (${ditolak})"></div>
-      ` : '';
-      bindSegmentTooltips(hb);
-      hb.querySelectorAll('.seg-item').forEach(seg => {
-        seg.addEventListener('click', () => {
+      const hBar = document.getElementById('headlineBar');
+      const seg = (cnt, status, label, color) => (total > 0 && cnt > 0)
+        ? `<div class="seg-item" data-status="${status}" data-tip="${label} ${(cnt / total * 100).toFixed(1).replace('.', ',')}% (${cnt})" style="width:${cnt / total * 100}%; background-color:${color};"></div>`
+        : '';
+      hBar.innerHTML =
+        seg(selesai, 'selesai', 'Selesai', 'var(--c-selesai)') +
+        seg(berjalan, 'berjalan', 'Berjalan', 'var(--c-progress)') +
+        seg(menunggu, 'menunggu', 'Menunggu', 'var(--c-belum)') +
+        seg(ditolak, 'ditolak', 'Ditolak', 'var(--c-ditolak)');
+      bindSegmentTooltips(hBar);
+      hBar.querySelectorAll('.seg-item').forEach(el => {
+        el.addEventListener('click', () => {
           hideProgressTooltip();
-          state.activeSubTabs = new Set([seg.dataset.status]);
+          state.activeSubTabs = new Set([el.dataset.status]);
           state.pagination.page = 1;
           switchTab('detail');
         });
@@ -1041,197 +1190,53 @@
         { key: 'ditolak', label: 'Ditolak', val: ditolak, color: 'var(--c-ditolak)' }
       ];
       const kpiGrid = document.getElementById('kpiGrid');
-      kpiGrid.innerHTML = kpis.map(k => `
-        <div class="kpi-card" data-status="${k.key}">
-          <div class="flex items-baseline justify-between gap-2">
-            <span class="text-xl sm:text-2xl font-bold leading-none">${k.val}</span>
-            <span class="text-xs font-semibold" style="color:${k.color};">${fmtPct(k.val)}</span>
+      kpiGrid.innerHTML = kpis.map(k => {
+        const pct = total ? ((k.val / total) * 100).toFixed(1).replace('.', ',') : '0,0';
+        return `
+          <div class="kpi-card" data-key="${k.key}">
+            <div class="flex items-baseline justify-between gap-1">
+              <span class="text-lg sm:text-xl font-bold leading-none">${k.val}</span>
+              <span class="text-[11px] font-semibold" style="color:${k.color};">${pct}%</span>
+            </div>
+            <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${k.label}</div>
+            <div class="flex items-center justify-between mt-1.5">
+              <span class="inline-block w-6 h-1 rounded-full" style="background-color:${k.color};"></span>
+              <span class="text-[10px] font-medium" style="color:${k.color};">Lihat Data →</span>
+            </div>
           </div>
-          <div class="text-[11px] mt-1" style="color: var(--text-muted);">${k.label}</div>
-          <div class="flex items-center justify-between gap-2 mt-2">
-            <span class="inline-block w-6 h-1 rounded-full" style="background-color:${k.color};"></span>
-            <span class="text-[10px] font-semibold" style="color:${k.color};">Lihat Data →</span>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
       kpiGrid.querySelectorAll('.kpi-card').forEach(card => {
         card.addEventListener('click', () => {
-          state.activeSubTabs = new Set([card.dataset.status]);
+          state.activeSubTabs = new Set([card.dataset.key]);
           state.pagination.page = 1;
           switchTab('detail');
         });
       });
 
-      const emPctVal = total ? (sudahInput / total) * 100 : 0;
-      const emBar = document.getElementById('emonevBar');
-      document.getElementById('emonevPct').textContent = emPctVal.toFixed(1).replace('.', ',') + '%';
-      emBar.style.width = `${emPctVal}%`;
-      emBar.style.backgroundColor = emPctVal >= 75 ? 'var(--c-sudah-input)' : emPctVal >= 40 ? 'var(--c-belum)' : 'var(--c-ditolak)';
-      document.getElementById('emonevSub').textContent = `${sudahInput} sudah diinput, ${total - sudahInput} belum.`;
+      const ePct = total ? (inputOk / total) * 100 : 0;
+      document.getElementById('emonevPct').textContent = `${ePct.toFixed(1).replace('.', ',')}%`;
+      const eBar = document.getElementById('emonevBar');
+      eBar.style.width = `${ePct}%`;
+      eBar.style.backgroundColor = ePct >= 75 ? 'var(--c-sudah-input)' : ePct >= 40 ? 'var(--c-belum)' : 'var(--c-ditolak)';
+      document.getElementById('emonevSub').textContent = `${inputOk} sudah diinput, ${Math.max(0, total - inputOk)} belum.`;
 
       renderSwipeSummaryCard();
-      updateRingkasanStickyOffset();
-    }
-
-    function pctToGradientColor(pct) {
-      if (pct >= 90) return '#3b82f6'; // biru
-      if (pct >= 70) return '#22c55e'; // hijau
-      if (pct >= 50) return '#eab308'; // kuning
-      if (pct >= 30) return '#f97316'; // orange
-      return '#ef4444';                // merah
-    }
-
-    function renderSwipeSummaryCard() {
-      const slides = [
-        { key: 'ALL', title: 'Semua Sumber' },
-        { key: 'MUSRENBANG', title: 'MUSRENBANG' },
-        { key: 'RESES', title: 'RESES' },
-        { key: 'USLA', title: 'USLA' }
-      ];
-      const slide = slides[state.swipe.index] || slides[0];
-      const modeLabel = state.swipe.chartMode === 'bar' ? 'Bar' : state.swipe.chartMode === 'line' ? 'Line' : 'Column';
-      document.getElementById('swipeCardTitle').textContent = slide.title;
-      document.getElementById('inlineChartToggleLabel').textContent = modeLabel;
-      document.querySelectorAll('#swipeSummaryCard .swipe-dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === state.swipe.index);
-      });
-
-      const sourceRows = slide.key === 'ALL'
-        ? state.rawData
-        : state.rawData.filter(d => d.sumber === slide.key);
-      const stats = buildGroupStats(sourceRows, 'tahun');
-      const wrap = document.getElementById('swipeCardContent');
-      if (!stats.length) {
-        wrap.innerHTML = `<div class="text-xs text-center py-4" style="color: var(--text-muted);">Tidak ada data.</div>`;
-        return;
-      }
-
-      if (state.swipe.chartMode === 'line') {
-        const w = 520, h = 195, padL = 36, padR = 20, padT = 18, padB = 32;
-        const plotW = w - padL - padR, plotH = h - padT - padB;
-        const pts = stats.map((g, i) => {
-          const p = g.total ? (g.s / g.total) * 100 : 0;
-          const x = stats.length === 1 ? padL + plotW / 2 : padL + (i / (stats.length - 1)) * plotW;
-          const y = padT + (1 - p / 100) * plotH;
-          return { x, y, pct: p, name: g.name };
-        });
-        const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-        const gridLines = [0, 25, 50, 75, 100].map(val => {
-          const y = padT + (1 - val / 100) * plotH;
-          return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
-                  <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="#9b9b9b">${val}%</text>`;
-        }).join('');
-        const dots = pts.map(p => `
-          <circle cx="${p.x}" cy="${p.y}" r="5" fill="${pctToGradientColor(p.pct)}" stroke="#141414" stroke-width="1.5"></circle>
-          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" font-weight="600" fill="#ededed">${Math.round(p.pct)}%</text>
-          <text x="${p.x}" y="${h - 10}" text-anchor="middle" font-size="10" fill="#9b9b9b">${escapeHtml(p.name)}</text>
-        `).join('');
-        wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[300px] h-auto">
-          <defs>
-            <linearGradient id="progressLineGrad" x1="0" y1="${padT + plotH}" x2="0" y2="${padT}" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ef4444" />
-              <stop offset="28%" stop-color="#f97316" />
-              <stop offset="52%" stop-color="#eab308" />
-              <stop offset="76%" stop-color="#22c55e" />
-              <stop offset="100%" stop-color="#3b82f6" />
-            </linearGradient>
-          </defs>
-          ${gridLines}
-          <polyline fill="none" stroke="url(#progressLineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly}"></polyline>
-          ${dots}
-        </svg>`;
-        return;
-      }
-
-      if (state.swipe.chartMode === 'column') {
-        const w = 520, h = 195, padL = 36, padR = 16, padT = 20, padB = 32;
-        const plotW = w - padL - padR, plotH = h - padT - padB;
-        const step = plotW / stats.length;
-        const colW = Math.min(44, step * 0.56);
-        const gridLines = [0, 25, 50, 75, 100].map(val => {
-          const y = padT + (1 - val / 100) * plotH;
-          return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
-                  <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="#9b9b9b">${val}%</text>`;
-        }).join('');
-        const bars = stats.map((g, i) => {
-          const p = g.total ? (g.s / g.total) * 100 : 0;
-          const bh = (p / 100) * plotH;
-          const cx = padL + step * i + step / 2;
-          const x = cx - colW / 2;
-          const y = padT + (plotH - bh);
-          const colColor = pctToGradientColor(p);
-          return `<g>
-            <rect x="${x}" y="${y}" width="${colW}" height="${Math.max(2, bh)}" rx="5" fill="${colColor}" fill-opacity="0.88"></rect>
-            <text x="${cx}" y="${Math.max(12, y - 6)}" text-anchor="middle" font-size="10" font-weight="600" fill="#ededed">${Math.round(p)}%</text>
-            <text x="${cx}" y="${h - 10}" text-anchor="middle" font-size="10" fill="#9b9b9b">${escapeHtml(g.name)}</text>
-          </g>`;
-        }).join('');
-        wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[300px] h-auto">${gridLines}${bars}</svg>`;
-        return;
-      }
-
-      const gFmt = (v, tot) => (tot ? ((v / tot) * 100).toFixed(1).replace('.', ',').replace(/,0$/, '') : '0') + '%';
-      wrap.innerHTML = `
-        <table class="w-full text-xs text-left border-collapse">
-          <thead>
-            <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
-              <th class="py-2 pr-2 font-semibold">Tahun</th>
-              <th class="py-2 px-2 font-semibold">Distribusi</th>
-              <th class="py-2 pl-2 font-semibold text-right" style="color: var(--c-selesai);">Selesai</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${stats.map(g => {
-              const sPct = g.total ? ((g.s / g.total) * 100).toFixed(1).replace('.', ',') : '0,0';
-              return `<tr style="border-bottom: 1px solid var(--border);">
-                <td class="py-2.5 pr-2 font-medium whitespace-nowrap">${escapeHtml(g.name)}</td>
-                <td class="py-2.5 px-2 w-full">
-                  <div class="seg-bar h-2">
-                    <div class="seg-item" style="width:${(g.s / g.total) * 100}%; background-color: var(--c-selesai);" data-group-field="tahun" data-group-val="${escapeHtml(g.name)}" data-sumber-val="${slide.key}" data-status="selesai" data-tip="Selesai ${gFmt(g.s, g.total)} (${g.s})"></div>
-                    <div class="seg-item" style="width:${(g.b / g.total) * 100}%; background-color: var(--c-progress);" data-group-field="tahun" data-group-val="${escapeHtml(g.name)}" data-sumber-val="${slide.key}" data-status="berjalan" data-tip="Berjalan ${gFmt(g.b, g.total)} (${g.b})"></div>
-                    <div class="seg-item" style="width:${(g.m / g.total) * 100}%; background-color: var(--c-belum);" data-group-field="tahun" data-group-val="${escapeHtml(g.name)}" data-sumber-val="${slide.key}" data-status="menunggu" data-tip="Menunggu ${gFmt(g.m, g.total)} (${g.m})"></div>
-                    <div class="seg-item" style="width:${(g.t / g.total) * 100}%; background-color: var(--c-ditolak);" data-group-field="tahun" data-group-val="${escapeHtml(g.name)}" data-sumber-val="${slide.key}" data-status="ditolak" data-tip="Ditolak ${gFmt(g.t, g.total)} (${g.t})"></div>
-                  </div>
-                </td>
-                <td class="py-2.5 pl-2 font-semibold text-right whitespace-nowrap" style="color: var(--c-selesai);">${sPct}%</td>
-              </tr>`;
-            }).join('')}
-          </tbody>
-        </table>`;
-      bindSegmentTooltips(wrap);
-      wrap.querySelectorAll('.seg-item').forEach(seg => {
-        seg.addEventListener('click', () => {
-          hideProgressTooltip();
-          const val = seg.dataset.groupVal;
-          const sumberVal = seg.dataset.sumberVal;
-          const status = seg.dataset.status;
-          const sel = document.getElementById('filterTahun');
-          if (val && val !== '-' && [...sel.options].some(o => o.value === val)) {
-            state.filters.tahun = val; sel.value = val;
-          }
-          if (sumberVal) state.filters.sumber = sumberVal;
-          state.filters.rt.clear();
-          state.filters.rw.clear();
-          state.pagination.page = 1;
-          state.activeSubTabs = new Set([status]);
-          switchTab('detail');
-        });
-      });
     }
 
     function renderSubTabs(baseData) {
-      const container = document.getElementById('subTabContainer');
-      container.innerHTML = SUB_TABS.map(t => {
-        const count = baseData.filter(d => matchSubTab(d, t.key)).length;
-        if (count === 0 && state.activeSubTabs.has(t.key)) state.activeSubTabs.delete(t.key);
-        const active = state.activeSubTabs.has(t.key);
-        return `<button type="button" class="subtab-chip ${active ? 'active' : ''}" data-key="${t.key}" style="--chip-color:${t.color};" ${count === 0 ? 'disabled' : ''}>
-          <span class="inline-block w-2 h-2 rounded-full" style="background-color:${t.color};"></span>
-          <span>${t.label} (${count})</span>
-        </button>`;
+      const wrap = document.getElementById('subTabContainer');
+      wrap.innerHTML = SUB_TABS.map(st => {
+        const cnt = baseData.filter(d => matchSubTab(d, st.key)).length;
+        const active = state.activeSubTabs.has(st.key);
+        return `
+          <button type="button" class="subtab-chip ${active ? 'active' : ''}" data-key="${st.key}" style="--chip-color:${st.color};" ${cnt === 0 && !active ? 'disabled' : ''}>
+            <span class="inline-block w-2 h-2 rounded-full" style="background-color:${st.color};"></span>
+            <span>${st.label} (${cnt})</span>
+          </button>
+        `;
       }).join('');
-
-      container.querySelectorAll('.subtab-chip:not(:disabled)').forEach(btn => {
+      wrap.querySelectorAll('.subtab-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           const k = btn.dataset.key;
           if (state.activeSubTabs.has(k)) state.activeSubTabs.delete(k);
@@ -1242,117 +1247,141 @@
       });
     }
 
-    function getAdaptivePageSize() {
-      const topH = document.getElementById('stickyTopArea')?.offsetHeight || 200;
-      const availH = Math.max(320, window.innerHeight - topH - 110);
-      return Math.max(5, Math.min(15, Math.floor(availH / 108)));
+    function getDetailFilteredData(baseData) {
+      const q = cleanStr(state.filters.q).toLowerCase();
+      return baseData.filter(d => {
+        if (state.activeSubTabs.size > 0 && ![...state.activeSubTabs].some(k => matchSubTab(d, k))) return false;
+        if (state.filters.rw.size > 0 && !extractNumbers(d.rw).some(n => state.filters.rw.has(n))) return false;
+        if (state.filters.rt.size > 0 && !extractNumbers(d.rt).some(n => state.filters.rt.has(n))) return false;
+        if (q) {
+          const hay = `${d.kode} ${d.alamat} ${d.kelurahan} ${d.rw} ${d.rt} ${d.ppju} ${d.jenisPekerjaan}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
     }
 
-    function renderDetailList(rows) {
-      document.getElementById('tableCountLabel').textContent = `${rows.length} Usulan`;
-      const detailBar = document.getElementById('detailFilterBar');
-      if (detailBar) {
-        const tot = rows.length;
-        if (!tot) {
-          detailBar.innerHTML = '';
-        } else {
-          const s = rows.filter(d => getStatusBucket(d) === 'selesai').length;
-          const b = rows.filter(d => getStatusBucket(d) === 'berjalan').length;
-          const m = rows.filter(d => getStatusBucket(d) === 'menunggu').length;
-          const t = rows.filter(d => getStatusBucket(d) === 'ditolak').length;
-          const pct = v => (v / tot) * 100;
-          const fmtPct = v => pct(v).toFixed(1).replace('.', ',').replace(/,0$/, '') + '%';
-          detailBar.innerHTML = `
-            <div class="seg-item" style="width:${pct(s)}%; background-color: rgba(82,158,114,0.72);" data-tip="Selesai ${fmtPct(s)} (${s})"></div>
-            <div class="seg-item" style="width:${pct(b)}%; background-color: rgba(82,125,165,0.72);" data-tip="Berjalan ${fmtPct(b)} (${b})"></div>
-            <div class="seg-item" style="width:${pct(m)}%; background-color: rgba(196,145,74,0.72);" data-tip="Menunggu ${fmtPct(m)} (${m})"></div>
-            <div class="seg-item" style="width:${pct(t)}%; background-color: rgba(184,96,96,0.72);" data-tip="Ditolak ${fmtPct(t)} (${t})"></div>`;
-          bindSegmentTooltips(detailBar);
-        }
-      }
+    function getItemsPerPage() {
+      const h = window.innerHeight || 800;
+      if (h < 680) return 5;
+      if (h < 820) return 8;
+      if (h < 980) return 10;
+      return 12;
+    }
 
-      const list = document.getElementById('detailList');
-      const pager = document.getElementById('detailPagination');
-      if (!rows.length) {
-        list.innerHTML = `<div class="notion-card p-6 text-center text-xs" style="color: var(--text-muted);">Tidak ada usulan yang cocok dengan filter aktif.</div>`;
-        pager.classList.add('hidden');
-        pager.classList.remove('flex');
-        return;
-      }
+    function renderDetail(rows) {
+      const total = rows.length;
+      document.getElementById('tableCountLabel').textContent = `${total} Usulan`;
 
-      const pageSize = getAdaptivePageSize();
-      const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+      const fBar = document.getElementById('detailFilterBar');
+      const sCnt = rows.filter(d => getStatusBucket(d) === 'selesai').length;
+      const bCnt = rows.filter(d => getStatusBucket(d) === 'berjalan').length;
+      const mCnt = rows.filter(d => getStatusBucket(d) === 'menunggu').length;
+      const tCnt = rows.filter(d => getStatusBucket(d) === 'ditolak').length;
+      const mkSeg = (cnt, label, color) => (total > 0 && cnt > 0)
+        ? `<div class="seg-item" data-tip="${label} ${(cnt / total * 100).toFixed(1).replace('.', ',')}% (${cnt})" style="width:${cnt / total * 100}%; background-color:${color}; opacity:0.85;"></div>`
+        : '';
+      fBar.innerHTML =
+        mkSeg(sCnt, 'Selesai', 'var(--c-selesai)') +
+        mkSeg(bCnt, 'Berjalan', 'var(--c-progress)') +
+        mkSeg(mCnt, 'Menunggu', 'var(--c-belum)') +
+        mkSeg(tCnt, 'Ditolak', 'var(--c-ditolak)');
+      bindSegmentTooltips(fBar);
+
+      const perPage = getItemsPerPage();
+      const totalPages = Math.max(1, Math.ceil(total / perPage));
       if (state.pagination.page > totalPages) state.pagination.page = totalPages;
       if (state.pagination.page < 1) state.pagination.page = 1;
-      const startIdx = (state.pagination.page - 1) * pageSize;
-      const pageRows = rows.slice(startIdx, startIdx + pageSize);
+      const startIdx = (state.pagination.page - 1) * perPage;
+      const pageRows = rows.slice(startIdx, startIdx + perPage);
 
-      pager.classList.toggle('hidden', totalPages <= 1);
-      pager.classList.toggle('flex', totalPages > 1);
-      document.getElementById('pageInfoLabel').textContent = `${state.pagination.page} dari ${totalPages}`;
-      document.getElementById('pagePrevBtn').disabled = state.pagination.page <= 1;
-      document.getElementById('pageNextBtn').disabled = state.pagination.page >= totalPages;
+      const list = document.getElementById('detailList');
+      if (!pageRows.length) {
+        list.innerHTML = `<div class="notion-card p-6 text-center text-xs" style="color: var(--text-muted);">Tidak ada usulan yang cocok dengan filter saat ini.</div>`;
+      } else {
+        list.innerHTML = pageRows.map((d, i) => {
+          const st = getStatusBucket(d);
+          const color = st === 'selesai' ? 'var(--c-selesai)' : st === 'berjalan' ? 'var(--c-progress)' : st === 'ditolak' ? 'var(--c-ditolak)' : 'var(--c-belum)';
+          const dur = getDurationDaysText(d);
+          const dateRange = `${cleanStr(d.start) || '-'} → ${cleanStr(d.end) || '-'}${dur ? ` (${dur})` : ''}`;
+          return `
+            <div class="notion-card p-3 cursor-pointer hover:brightness-110 transition" data-idx="${i}" style="border-left: 3px solid ${color};">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-[11px] font-bold">${escapeHtml(d.kode)}</span>
+                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border shrink-0" style="border-color: var(--border-strong); color:${d.inputEmonev ? 'var(--c-sudah-input)' : 'var(--c-belum-input)'};">● ${d.inputEmonev ? 'Sudah Input' : 'Belum Input'}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold mt-1 break-words">${escapeHtml(d.alamat)}</div>
+              <div class="text-[11px] mt-1" style="color: var(--text-muted);">${escapeHtml(d.sumber)} · ${escapeHtml(d.tahun)} &nbsp; ${escapeHtml(d.kelurahan)}${cleanStr(d.rt) && cleanStr(d.rt) !== '-' ? ` / RT ${escapeHtml(d.rt)}` : ''}${cleanStr(d.rw) && cleanStr(d.rw) !== '-' ? ` / RW ${escapeHtml(d.rw)}` : ''}</div>
+              <div class="text-[10px] mt-0.5" style="color: var(--text-muted);">${escapeHtml(dateRange)}</div>
+            </div>
+          `;
+        }).join('');
+        list.querySelectorAll('[data-idx]').forEach(card => {
+          card.addEventListener('click', () => openDetailModal(pageRows[Number(card.dataset.idx)]));
+        });
+      }
 
-      list.innerHTML = pageRows.map((d, idx) => {
-        const b = getStatusBucket(d);
-        const color = b === 'selesai' ? 'var(--c-selesai)' : b === 'berjalan' ? 'var(--c-progress)' : b === 'ditolak' ? 'var(--c-ditolak)' : 'var(--c-belum)';
-        const emText = d.inputEmonev ? 'Sudah Input' : 'Belum Input';
-        const emColor = d.inputEmonev ? '#3b9c6e' : '#8da64c';
-        const locMeta = [
-          d.kelurahan,
-          d.rt && d.rt !== '-' ? `RT ${escapeHtml(d.rt)}` : '',
-          d.rw && d.rw !== '-' ? `RW ${escapeHtml(d.rw)}` : ''
-        ].filter(Boolean).join(' / ');
-        const durText = getDurationDaysText(d);
-        const dates = (d.start || d.end)
-          ? `${escapeHtml(d.start || '-')} → ${escapeHtml(d.end || '-')}${durText ? ` <span class="opacity-80">(${escapeHtml(durText)})</span>` : ''}`
-          : '';
+      const pag = document.getElementById('detailPagination');
+      const numsWrap = document.getElementById('pageNumbersWrap');
+      if (total > perPage) {
+        pag.classList.remove('hidden');
+        pag.classList.add('flex');
+        const prevBtn = document.getElementById('pagePrevBtn');
+        const nextBtn = document.getElementById('pageNextBtn');
+        prevBtn.disabled = state.pagination.page <= 1;
+        nextBtn.disabled = state.pagination.page >= totalPages;
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
 
-        return `<article class="notion-card p-3 sm:p-3.5 cursor-pointer hover:opacity-95 transition" data-idx="${idx}" style="border-left: 3px solid ${color};">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="text-[11px] font-semibold">${escapeHtml(d.kode || '-')}</span>
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full whitespace-nowrap" style="color:${emColor}; background-color: rgba(255,255,255,0.05); border: 1px solid ${emColor}44;">● ${emText}</span>
-          </div>
-          <p class="text-xs sm:text-sm font-medium leading-snug mb-1.5 break-words">${escapeHtml(d.alamat || '-')}</p>
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]" style="color: var(--text-muted);">
-            <span>${escapeHtml(d.sumber || '-')} · ${escapeHtml(d.tahun || '-')}</span>
-            ${locMeta ? `<span>${locMeta}</span>` : ''}
-          </div>
-          ${dates ? `<div class="text-[10px] mt-1" style="color: var(--text-muted);">${dates}</div>` : ''}
-        </article>`;
-      }).join('');
+        const cur = state.pagination.page;
+        const isMobile = (window.innerWidth || 800) < 640;
+        const items = [];
+        const addPage = p => {
+          if (p >= 1 && p <= totalPages && !items.includes(p)) items.push(p);
+        };
 
-      list.querySelectorAll('article[data-idx]').forEach(el => {
-        el.addEventListener('click', () => openDetailModal(pageRows[Number(el.dataset.idx)]));
-      });
+        // Selalu tampilkan halaman 1, halaman sekitar aktif, dan halaman terakhir dalam 1 baris
+        addPage(1);
+        const radius = isMobile ? 1 : 2;
+        const start = Math.max(2, cur - radius);
+        const end = Math.min(totalPages - 1, cur + radius);
+        if (start > 2) items.push('...');
+        for (let p = start; p <= end; p++) addPage(p);
+        if (end < totalPages - 1) items.push('...');
+        if (totalPages > 1) addPage(totalPages);
+
+        numsWrap.innerHTML = items.map(it => {
+          if (it === '...') {
+            return `<span class="px-0.5 text-[11px] shrink-0" style="color: var(--text-muted);">…</span>`;
+          }
+          return `<button type="button" class="page-num-btn shrink-0 !min-w-[28px] !h-[28px] !px-1.5 !text-[11px] ${it === cur ? 'active' : ''}" data-page="${it}" aria-label="Halaman ${it}">${it}</button>`;
+        }).join('');
+
+        numsWrap.querySelectorAll('.page-num-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = Number(btn.dataset.page);
+            if (p && p !== state.pagination.page) {
+              state.pagination.page = p;
+              applyFiltersAndRender();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+      } else {
+        pag.classList.add('hidden');
+        pag.classList.remove('flex');
+        if (numsWrap) numsWrap.innerHTML = '';
+      }
     }
 
     function applyFiltersAndRender() {
       syncPlaceholderState();
-      const globalData = getGlobalFilteredData();
-      renderRingkasan(globalData);
-      populateRwRtOptions(globalData);
-      renderSubTabs(globalData);
-
-      let detailRows = globalData.slice();
-      if (state.filters.rw.size > 0) {
-        detailRows = detailRows.filter(d => extractNumbers(d.rw).some(n => state.filters.rw.has(n)));
-      }
-      if (state.filters.rt.size > 0) {
-        detailRows = detailRows.filter(d => extractNumbers(d.rt).some(n => state.filters.rt.has(n)));
-      }
-      if (state.activeSubTabs.size > 0) {
-        detailRows = detailRows.filter(d => [...state.activeSubTabs].some(k => matchSubTab(d, k)));
-      }
-      const q = cleanStr(state.filters.q).toLowerCase();
-      if (q) {
-        detailRows = detailRows.filter(d =>
-          `${d.kode} ${d.alamat} ${d.kelurahan} ${d.rt} ${d.rw} ${d.ppju} ${d.jenisPekerjaan}`.toLowerCase().includes(q)
-        );
-      }
-
-      renderDetailList(detailRows);
+      const baseData = getGlobalFilteredData();
+      populateRwRtOptions(baseData);
       updateResetButtonsUI();
+      renderRingkasan(baseData);
+      renderSubTabs(baseData);
+      renderDetail(getDetailFilteredData(baseData));
     }
 
     function switchTab(tab) {
@@ -1362,6 +1391,7 @@
       document.getElementById('viewTindakLanjut').classList.toggle('hidden', tab !== 'detail');
       document.getElementById('detailStickyControls').classList.toggle('hidden', tab !== 'detail');
       applyFiltersAndRender();
+      updateRingkasanStickyOffset();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1383,64 +1413,54 @@
       document.getElementById('detailModal').classList.add('open');
     }
 
-    function hasEditChanges() {
-      const it = state.activeItem;
-      if (!it) return false;
-      const d = state.editDraft;
-      const origJenis = splitTags(it.jenisPekerjaan).join(', ');
-      const origPpju = splitTags(it.ppju).join(', ');
-      return (
-        d.jenis.join(', ') !== origJenis ||
-        d.ppju.join(', ') !== origPpju ||
-        d.start !== toIsoDateInput(it.start) ||
-        d.end !== toIsoDateInput(it.end) ||
-        d.note !== cleanStr(it.note)
-      );
-    }
-
     function validateEditDates() {
-      const saveBtn = document.getElementById('modalSaveBtn');
-      const endErr = document.getElementById('editEndErr');
       const s = state.editDraft.start;
       const e = state.editDraft.end;
-      const invalidDate = Boolean(s && e && e < s);
-      if (endErr) endErr.classList.toggle('hidden', !invalidDate);
-      if (saveBtn) saveBtn.disabled = invalidDate || !hasEditChanges();
-      return !invalidDate;
+      const endEl = document.getElementById('editEndInput');
+      const errEl = document.getElementById('editEndError');
+      const saveBtn = document.getElementById('modalSaveBtn');
+      if (!saveBtn) return true;
+      const invalid = Boolean(s && e && e < s);
+      if (endEl) {
+        endEl.min = s || '';
+        endEl.classList.toggle('border-red-500', invalid);
+      }
+      if (errEl) errEl.classList.toggle('hidden', !invalid);
+      saveBtn.disabled = invalid;
+      return !invalid;
     }
 
     function renderModalContent() {
       const it = state.activeItem;
       if (!it) return;
-      const b = getStatusBucket(it);
-      const stLabel = b === 'selesai' ? 'Selesai' : b === 'berjalan' ? 'On Progress' : b === 'ditolak' ? 'Ditolak' : 'Menunggu';
-      const stColor = b === 'selesai' ? 'var(--c-selesai)' : b === 'berjalan' ? 'var(--c-progress)' : b === 'ditolak' ? 'var(--c-ditolak)' : 'var(--c-belum)';
-      const emText = it.inputEmonev ? 'e-Monev: Sudah' : 'e-Monev: Belum';
+      const st = getStatusBucket(it);
+      const stLabel = st === 'selesai' ? 'Selesai' : st === 'berjalan' ? 'Berjalan' : st === 'ditolak' ? 'Ditolak' : 'Menunggu';
+      const stColor = st === 'selesai' ? 'var(--c-selesai)' : st === 'berjalan' ? 'var(--c-progress)' : st === 'ditolak' ? 'var(--c-ditolak)' : 'var(--c-belum)';
+      const dur = getDurationDaysText(it);
 
       document.getElementById('modalBadges').innerHTML = `
-        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border" style="border-color: var(--border-strong);">${escapeHtml(it.kode || '-')}</span>
-        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="color:${stColor}; background-color: rgba(255,255,255,0.06);">● ${stLabel}</span>
-        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="color: var(--text-muted); background-color: rgba(255,255,255,0.05);">● ${emText}</span>`;
-
-      const durText = getDurationDaysText(it);
-      document.getElementById('modalAlamat').innerHTML = `${escapeHtml(it.alamat || '-')}${durText ? ` <span class="text-xs font-normal opacity-75">(${escapeHtml(durText)})</span>` : ''}`;
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border" style="border-color: var(--border-strong);">${escapeHtml(it.kode)}</span>
+        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border" style="border-color: ${stColor}66; color: ${stColor};">● ${stLabel}</span>
+        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border" style="border-color: var(--border-strong); color: var(--text-muted);">● e-Monev: ${it.inputEmonev ? 'Sudah' : 'Belum'}</span>
+      `;
+      document.getElementById('modalAlamat').innerHTML = `${escapeHtml(it.alamat)}${dur ? ` <span class="text-xs font-normal opacity-70">(${escapeHtml(dur)})</span>` : ''}`;
 
       const canEdit = state.admin.loggedIn;
-      document.getElementById('modalEditBtn').classList.toggle('hidden', !(canEdit && !state.isEditing));
-      document.getElementById('modalSaveBtn').classList.toggle('hidden', !(canEdit && state.isEditing));
-      document.getElementById('modalCancelBtn').classList.toggle('hidden', !(canEdit && state.isEditing));
-      document.getElementById('modalCloseBtn').classList.toggle('hidden', canEdit && state.isEditing);
+      document.getElementById('modalEditBtn').classList.toggle('hidden', !canEdit || state.isEditing);
+      document.getElementById('modalSaveBtn').classList.toggle('hidden', !canEdit || !state.isEditing);
+      document.getElementById('modalCancelBtn').classList.toggle('hidden', !canEdit || !state.isEditing);
 
+      const dim = `${cleanStr(it.p) || '-'} · ${cleanStr(it.l) || '-'} · ${cleanStr(it.t) || '-'}`;
       const body = document.getElementById('modalBody');
+
       if (!state.isEditing) {
-        const field = (label, val) => `<div><div class="text-[10px] font-semibold uppercase tracking-wide mb-0.5" style="color: var(--text-muted);">${label}</div><div class="text-xs sm:text-sm font-medium break-words">${escapeHtml(val || '-')}</div></div>`;
-        const dim = [it.p ? `${it.p}` : '', it.l ? `${it.l}` : '', it.t ? `${it.t}` : ''].filter(Boolean).join(' · ') || '-';
+        const field = (label, val) => `<div><div class="text-[10px] font-semibold uppercase tracking-wide" style="color: var(--text-muted);">${label}</div><div class="text-xs sm:text-sm font-medium mt-0.5 break-words">${escapeHtml(cleanStr(val) || '-')}</div></div>`;
         body.innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="grid grid-cols-2 gap-3.5">
             ${field('Sumber Usulan', it.sumber)}
             ${field('Tahun', it.tahun)}
             ${field('Kelurahan', it.kelurahan)}
-            ${field('RT / RW', `${it.rt || '-'} / ${it.rw || '-'}`)}
+            ${field('RT / RW', `${cleanStr(it.rt) || '-'} / ${cleanStr(it.rw) || '-'}`)}
             ${field('Dimensi (P / L / T)', dim)}
             ${field('Jenis Saluran', it.jenisSaluran)}
             ${field('Jenis Pekerjaan', it.jenisPekerjaan)}
@@ -1450,84 +1470,85 @@
             ${field('Fraksi / Partai', it.fraksi)}
             ${field('Anggota Dewan', it.anggotaDewan)}
           </div>
-          <div class="space-y-3 mt-4 pt-3 border-t" style="border-color: var(--border);">
+          <div class="mt-4 space-y-3 pt-3 border-t" style="border-color: var(--border);">
             ${field('Permasalahan', it.permasalahan)}
             ${field('Permintaan Pekerjaan', it.permintaan)}
             ${field('Note & Keterangan', it.note)}
-          </div>`;
+          </div>
+        `;
         return;
       }
 
       const d = state.editDraft;
-      const renderPicker = (field, opts, selected) => {
-        const avail = opts.filter(o => !selected.includes(o));
+      const renderPicker = (key, options, selected) => {
+        const avail = options.filter(o => !selected.includes(o));
         return `
-          <div class="flex flex-wrap gap-1.5 mb-1.5" data-chips="${field}">
-            ${selected.map(v => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] border" style="border-color: var(--border-strong); background-color: var(--bg-hover);">${escapeHtml(v)}<button type="button" data-rm="${escapeHtml(v)}" class="opacity-70 hover:opacity-100">×</button></span>`).join('')}
+          <div class="flex flex-wrap gap-1.5 mb-1.5">
+            ${selected.map(v => `<span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full border" style="border-color: var(--border-strong); background-color: var(--bg-hover);">${escapeHtml(v)}<button type="button" data-rm-field="${key}" data-rm-val="${escapeHtml(v)}" class="text-red-400 font-bold leading-none">×</button></span>`).join('')}
           </div>
-          <select class="notion-select w-full" data-pick="${field}">
-            <option value="">+ Tambah pilihan...</option>
+          <select class="notion-select w-full" data-add-field="${key}">
+            <option value="">+ Tambah...</option>
             ${avail.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}
-          </select>`;
+          </select>
+        `;
       };
 
       body.innerHTML = `
-        <div class="space-y-3.5">
+        <div class="space-y-3">
           <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">Jenis Pekerjaan</label>
+            <div class="text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">Jenis Pekerjaan</div>
             ${renderPicker('jenis', state.jenisPekerjaanOptions, d.jenis)}
-            <div class="hint-old">Awal: ${escapeHtml(it.jenisPekerjaan || '-')}</div>
+            <div class="hint-old">Awal: ${escapeHtml(cleanStr(it.jenisPekerjaan) || '-')}</div>
           </div>
           <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">PPJU</label>
+            <div class="text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">PPJU</div>
             ${renderPicker('ppju', state.ppjuOptions, d.ppju)}
-            <div class="hint-old">Awal: ${escapeHtml(it.ppju || '-')}</div>
+            <div class="hint-old">Awal: ${escapeHtml(cleanStr(it.ppju) || '-')}</div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">Tanggal Mulai</label>
-              <input id="editStart" type="date" class="notion-input" value="${escapeHtml(d.start)}" />
-              <div class="hint-old">Awal: ${escapeHtml(it.start || '-')}</div>
+              <div class="text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">Tanggal Mulai</div>
+              <input id="editStartInput" type="date" class="notion-input" value="${escapeHtml(d.start)}" />
+              <div class="hint-old">Awal: ${escapeHtml(cleanStr(it.start) || '-')}</div>
             </div>
             <div>
-              <label class="block text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">Tanggal Selesai</label>
-              <input id="editEnd" type="date" class="notion-input" value="${escapeHtml(d.end)}" />
-              <div id="editEndErr" class="hidden text-[11px] text-red-400 mt-1">Tanggal selesai tidak boleh sebelum tanggal mulai.</div>
-              <div class="hint-old">Awal: ${escapeHtml(it.end || '-')}</div>
+              <div class="text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">Tanggal Selesai</div>
+              <input id="editEndInput" type="date" class="notion-input" value="${escapeHtml(d.end)}" />
+              <div id="editEndError" class="hidden text-[11px] text-red-400 mt-1">Tanggal selesai tidak boleh sebelum tanggal mulai.</div>
+              <div class="hint-old">Awal: ${escapeHtml(cleanStr(it.end) || '-')}</div>
             </div>
           </div>
           <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">Note & Keterangan</label>
-            <textarea id="editNote" rows="3" class="notion-input">${escapeHtml(d.note)}</textarea>
-            <div class="hint-old">Awal: ${escapeHtml(it.note || '-')}</div>
+            <div class="text-[10px] font-semibold uppercase tracking-wide mb-1" style="color: var(--text-muted);">Note & Keterangan</div>
+            <textarea id="editNoteInput" rows="3" class="notion-input">${escapeHtml(d.note)}</textarea>
+            <div class="hint-old">Awal: ${escapeHtml(cleanStr(it.note) || '-')}</div>
           </div>
-        </div>`;
+        </div>
+      `;
 
-      body.querySelectorAll('select[data-pick]').forEach(sel => {
+      body.querySelectorAll('select[data-add-field]').forEach(sel => {
         sel.addEventListener('change', () => {
           if (!sel.value) return;
-          d[sel.dataset.pick].push(sel.value);
+          d[sel.dataset.addField].push(sel.value);
           renderModalContent();
         });
       });
-      body.querySelectorAll('[data-chips]').forEach(wrap => {
-        const f = wrap.dataset.chips;
-        wrap.querySelectorAll('button[data-rm]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            d[f] = d[f].filter(x => x !== btn.dataset.rm);
-            renderModalContent();
-          });
+      body.querySelectorAll('button[data-rm-field]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.rmField;
+          const v = btn.dataset.rmVal;
+          d[f] = d[f].filter(x => x !== v);
+          renderModalContent();
         });
       });
-
-      const es = document.getElementById('editStart');
-      const ee = document.getElementById('editEnd');
-      const en = document.getElementById('editNote');
-      es.addEventListener('input', () => { d.start = es.value; validateEditDates(); });
-      es.addEventListener('change', () => { d.start = es.value; validateEditDates(); });
-      ee.addEventListener('input', () => { d.end = ee.value; validateEditDates(); });
-      ee.addEventListener('change', () => { d.end = ee.value; validateEditDates(); });
-      en.addEventListener('input', () => { d.note = en.value; validateEditDates(); });
+      const sEl = document.getElementById('editStartInput');
+      const eEl = document.getElementById('editEndInput');
+      const nEl = document.getElementById('editNoteInput');
+      sEl.addEventListener('input', () => { d.start = sEl.value; validateEditDates(); });
+      sEl.addEventListener('change', () => { d.start = sEl.value; validateEditDates(); });
+      eEl.addEventListener('input', () => { d.end = eEl.value; validateEditDates(); });
+      eEl.addEventListener('change', () => { d.end = eEl.value; validateEditDates(); });
+      nEl.addEventListener('input', () => { d.note = nEl.value; });
       validateEditDates();
     }
 
@@ -1538,9 +1559,9 @@
         const res = await fetch(CONFIG.APPS_SCRIPT_URL, { cache: 'no-store' });
         const json = await res.json();
         if (json.error) throw new Error(json.error);
-        state.rawData = json.data || [];
-        state.ppjuOptions = json.ppjuOptions || [];
-        state.jenisPekerjaanOptions = json.jenisPekerjaanOptions || [];
+        state.rawData = Array.isArray(json.data) ? json.data : [];
+        state.ppjuOptions = Array.isArray(json.ppjuOptions) ? json.ppjuOptions : [];
+        state.jenisPekerjaanOptions = Array.isArray(json.jenisPekerjaanOptions) ? json.jenisPekerjaanOptions : [];
         const dt = json.lastModified ? new Date(json.lastModified) : new Date();
         const hhmm = dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         syncEl.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Live · Update terakhir ${hhmm}</span>`;
@@ -1548,29 +1569,19 @@
         applyFiltersAndRender();
       } catch (err) {
         syncEl.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-red-500"></span><span>Gagal memuat data</span>`;
-        showToast(`Error: ${err.message}`);
+        showToast('Gagal memuat: ' + err.message);
       }
-    }
-
-    async function postApi(payload) {
-      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return res.json();
-    }
-
-    function updateLoginSubmitState() {
-      const em = cleanStr(document.getElementById('adminEmailInput').value);
-      const pn = cleanStr(document.getElementById('adminPinInput').value);
-      document.getElementById('loginSubmitBtn').disabled = !(em && pn);
     }
 
     function setupEvents() {
       document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('ringkasan'));
       document.getElementById('tabDetail').addEventListener('click', () => {
         switchTab(state.activeTab === 'detail' ? 'ringkasan' : 'detail');
+      });
+      document.getElementById('refreshBtn').addEventListener('click', fetchData);
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const html = document.documentElement;
+        html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       });
 
       document.querySelectorAll('#sourcePillsWrap .source-pill').forEach(btn => {
@@ -1589,33 +1600,15 @@
       });
       document.getElementById('filterKelurahan').addEventListener('change', e => {
         state.filters.kelurahan = e.target.value;
-        state.filters.rt.clear();
-        state.filters.rw.clear();
         state.pagination.page = 1;
         applyFiltersAndRender();
       });
-
       document.getElementById('resetFilterBtn').addEventListener('click', () => {
         state.filters.tahun = 'ALL';
         state.filters.kelurahan = 'ALL';
-        state.pagination.page = 1;
         document.getElementById('filterTahun').value = 'ALL';
         document.getElementById('filterKelurahan').value = 'ALL';
-        applyFiltersAndRender();
-      });
-
-      document.getElementById('resetLocationBtn').addEventListener('click', () => {
-        state.filters.rw.clear();
-        state.filters.rt.clear();
         state.pagination.page = 1;
-        applyFiltersAndRender();
-      });
-
-      document.getElementById('resetDetailFiltersBtn').addEventListener('click', () => {
-        state.activeSubTabs.clear();
-        state.filters.q = '';
-        state.pagination.page = 1;
-        document.getElementById('searchInput').value = '';
         applyFiltersAndRender();
       });
 
@@ -1624,130 +1617,84 @@
         state.pagination.page = 1;
         applyFiltersAndRender();
       });
-
-      // Multi-dropdown toggle RW / RT
-      const toggleDd = (btnId, panelId, otherPanelId) => {
-        document.getElementById(btnId).addEventListener('click', e => {
-          e.stopPropagation();
-          document.getElementById(otherPanelId).classList.add('hidden');
-          document.getElementById(panelId).classList.toggle('hidden');
-        });
-      };
-      toggleDd('ddRwBtn', 'ddRwPanel', 'ddRtPanel');
-      toggleDd('ddRtBtn', 'ddRtPanel', 'ddRwPanel');
-      document.addEventListener('click', () => {
-        document.getElementById('ddRwPanel').classList.add('hidden');
-        document.getElementById('ddRtPanel').classList.add('hidden');
+      document.getElementById('resetDetailFiltersBtn').addEventListener('click', () => {
+        state.activeSubTabs.clear();
+        state.filters.q = '';
+        document.getElementById('searchInput').value = '';
+        state.pagination.page = 1;
+        applyFiltersAndRender();
+      });
+      document.getElementById('resetLocationBtn').addEventListener('click', () => {
+        state.filters.rw.clear();
+        state.filters.rt.clear();
+        state.pagination.page = 1;
+        applyFiltersAndRender();
       });
 
-      // Swipeable summary card (vertical swipe loop untuk ganti Sumber)
-      const totalSlides = 4;
-      const shiftSlide = delta => {
-        state.swipe.index = (state.swipe.index + delta + totalSlides) % totalSlides;
+      const toggleDd = (panelId, otherId) => {
+        document.getElementById(otherId).classList.add('hidden');
+        document.getElementById(panelId).classList.toggle('hidden');
+      };
+      document.getElementById('ddRwBtn').addEventListener('click', e => { e.stopPropagation(); toggleDd('ddRwPanel', 'ddRtPanel'); });
+      document.getElementById('ddRtBtn').addEventListener('click', e => { e.stopPropagation(); toggleDd('ddRtPanel', 'ddRwPanel'); });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#ddRwWrap')) document.getElementById('ddRwPanel').classList.add('hidden');
+        if (!e.target.closest('#ddRtWrap')) document.getElementById('ddRtPanel').classList.add('hidden');
+      });
+
+      // Swipe summary card (loop 4 slides: Semua Sumber, MUSRENBANG, RESES, USLA)
+      const changeSlide = delta => {
+        state.swipe.index = (state.swipe.index + delta + 4) % 4;
         renderSwipeSummaryCard();
       };
-      document.getElementById('swipePrevBtn').addEventListener('click', () => shiftSlide(-1));
-      document.getElementById('swipeNextBtn').addEventListener('click', () => shiftSlide(1));
+      document.getElementById('swipePrevBtn').addEventListener('click', () => changeSlide(-1));
+      document.getElementById('swipeNextBtn').addEventListener('click', () => changeSlide(1));
       document.querySelectorAll('#swipeSummaryCard .swipe-dot').forEach(dot => {
         dot.addEventListener('click', () => {
-          state.swipe.index = Number(dot.dataset.slide);
+          state.swipe.index = Number(dot.dataset.slide || 0);
           renderSwipeSummaryCard();
         });
       });
       document.getElementById('inlineChartToggleBtn').addEventListener('click', () => {
         const order = ['bar', 'line', 'column'];
-        const nextIdx = (order.indexOf(state.swipe.chartMode) + 1) % order.length;
-        state.swipe.chartMode = order[nextIdx];
+        state.swipe.chartMode = order[(order.indexOf(state.swipe.chartMode) + 1) % order.length];
         renderSwipeSummaryCard();
       });
-      let touchStartY = 0;
-      const swipeEl = document.getElementById('swipeSummaryCard');
-      swipeEl.addEventListener('touchstart', e => {
-        touchStartY = e.touches && e.touches[0] ? e.touches[0].clientY : 0;
-      }, { passive: true });
-      swipeEl.addEventListener('touchend', e => {
-        const endY = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : 0;
-        const dy = endY - touchStartY;
-        if (Math.abs(dy) > 40) shiftSlide(dy < 0 ? 1 : -1);
-      }, { passive: true });
+
+      // Clickable segments inside swipe summary card -> jump to filtered Database
+      document.getElementById('swipeCardContent').addEventListener('click', e => {
+        const seg = e.target.closest('.seg-item[data-group-field="tahun"]');
+        if (!seg) return;
+        hideProgressTooltip();
+        const sVal = seg.dataset.sumberVal;
+        const gVal = seg.dataset.groupVal;
+        state.filters.sumber = sVal || 'ALL';
+        state.filters.tahun = (gVal && gVal !== '-') ? gVal : 'ALL';
+        document.getElementById('filterTahun').value = state.filters.tahun;
+        state.activeSubTabs = new Set([seg.dataset.status]);
+        state.pagination.page = 1;
+        switchTab('detail');
+      });
 
       // Pagination
       document.getElementById('pagePrevBtn').addEventListener('click', () => {
-        state.pagination.page = Math.max(1, state.pagination.page - 1);
-        applyFiltersAndRender();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (state.pagination.page > 1) {
+          state.pagination.page--;
+          applyFiltersAndRender();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       });
       document.getElementById('pageNextBtn').addEventListener('click', () => {
-        state.pagination.page += 1;
+        state.pagination.page++;
         applyFiltersAndRender();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // Header actions
-      document.getElementById('refreshBtn').addEventListener('click', fetchData);
-      document.getElementById('themeToggleBtn').addEventListener('click', () => {
-        const html = document.documentElement;
-        html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      });
-
-      // Modal Login
-      document.getElementById('authBtn').addEventListener('click', () => {
-        document.getElementById('loginErrorMsg').classList.add('hidden');
-        document.getElementById('loginModal').classList.add('open');
-        updateLoginSubmitState();
-      });
-      document.getElementById('loginCloseBtn').addEventListener('click', () => {
-        document.getElementById('loginModal').classList.remove('open');
-      });
-      document.getElementById('adminEmailInput').addEventListener('input', updateLoginSubmitState);
-      document.getElementById('adminPinInput').addEventListener('input', updateLoginSubmitState);
-
-      document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
-        const email = cleanStr(document.getElementById('adminEmailInput').value);
-        const pin = cleanStr(document.getElementById('adminPinInput').value);
-        const errEl = document.getElementById('loginErrorMsg');
-        errEl.classList.add('hidden');
-        const btn = document.getElementById('loginSubmitBtn');
-        btn.disabled = true;
-        btn.textContent = 'Memverifikasi...';
-        try {
-          const res = await postApi({ action: 'login', email, pin });
-          if (!res.success) {
-            errEl.textContent = res.error || 'Login gagal.';
-            errEl.classList.remove('hidden');
-          } else {
-            state.admin = { loggedIn: true, email: res.email, token: res.token };
-            saveAdminSession(res.email, res.token);
-            updateAdminUI();
-            document.getElementById('loginModal').classList.remove('open');
-            showToast('Login Admin berhasil.');
-          }
-        } catch (err) {
-          errEl.textContent = err.message;
-          errEl.classList.remove('hidden');
-        } finally {
-          btn.textContent = 'Masuk sebagai Admin';
-          updateLoginSubmitState();
-        }
-      });
-
-      document.getElementById('logoutBtn').addEventListener('click', async () => {
-        if (state.admin.token) {
-          try { await postApi({ action: 'logout', token: state.admin.token }); } catch (_) {}
-        }
-        clearAdminSession();
-        state.admin = { loggedIn: false, email: '', token: '' };
-        state.isEditing = false;
-        updateAdminUI();
-        document.getElementById('loginModal').classList.remove('open');
-        showToast('Logout berhasil.');
-      });
-
-      // Modal Detail & Edit
+      // Modal detail & edit
       document.getElementById('modalCloseBtn').addEventListener('click', () => {
+        document.getElementById('detailModal').classList.remove('open');
         state.activeItem = null;
         state.isEditing = false;
-        document.getElementById('detailModal').classList.remove('open');
       });
       document.getElementById('modalEditBtn').addEventListener('click', () => {
         state.isEditing = true;
@@ -1755,57 +1702,106 @@
       });
       document.getElementById('modalCancelBtn').addEventListener('click', () => {
         state.isEditing = false;
-        const it = state.activeItem;
-        if (it) {
-          state.editDraft = {
-            jenis: splitTags(it.jenisPekerjaan),
-            ppju: splitTags(it.ppju),
-            start: toIsoDateInput(it.start),
-            end: toIsoDateInput(it.end),
-            note: cleanStr(it.note)
-          };
-        }
         renderModalContent();
       });
-
       document.getElementById('modalSaveBtn').addEventListener('click', async () => {
-        if (!validateEditDates()) return;
+        if (!validateEditDates() || !state.activeItem) return;
         const it = state.activeItem;
         const d = state.editDraft;
         const btn = document.getElementById('modalSaveBtn');
         btn.disabled = true;
         btn.textContent = 'Menyimpan...';
         try {
-          const res = await postApi({
-            email: state.admin.email,
-            token: state.admin.token,
-            kode: it.kode,
-            sumber: it.sumber,
-            jenisPekerjaan: d.jenis.join(', '),
-            ppju: d.ppju.join(', '),
-            start: d.start,
-            end: d.end,
-            note: d.note
+          const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              email: state.admin.email,
+              token: state.admin.token,
+              kode: it.kode,
+              sumber: it.sumber,
+              jenisPekerjaan: d.jenis.join(', '),
+              ppju: d.ppju.join(', '),
+              start: d.start,
+              end: d.end,
+              note: d.note
+            })
           });
-          if (!res.success) {
-            showToast(res.error || 'Gagal menyimpan perubahan.');
-          } else {
-            it.jenisPekerjaan = d.jenis.join(', ');
-            it.ppju = d.ppju.join(', ');
-            it.start = d.start;
-            it.end = d.end;
-            it.note = d.note;
-            state.isEditing = false;
-            renderModalContent();
-            applyFiltersAndRender();
-            showToast('Perubahan berhasil disimpan.');
-          }
+          const json = await res.json();
+          if (!json.success) throw new Error(json.error || 'Gagal menyimpan');
+          it.jenisPekerjaan = d.jenis.join(', ');
+          it.ppju = d.ppju.join(', ') || '-';
+          it.start = d.start;
+          it.end = d.end;
+          it.note = d.note;
+          state.isEditing = false;
+          renderModalContent();
+          applyFiltersAndRender();
+          showToast('Perubahan berhasil disimpan.');
         } catch (err) {
-          showToast(`Error: ${err.message}`);
+          showToast(err.message);
         } finally {
+          btn.disabled = false;
           btn.textContent = 'Simpan';
-          validateEditDates();
         }
+      });
+
+      // Auth modal
+      document.getElementById('authBtn').addEventListener('click', () => {
+        document.getElementById('loginModal').classList.add('open');
+      });
+      document.getElementById('loginCloseBtn').addEventListener('click', () => {
+        document.getElementById('loginModal').classList.remove('open');
+      });
+      const emailIn = document.getElementById('adminEmailInput');
+      const pinIn = document.getElementById('adminPinInput');
+      const loginBtn = document.getElementById('loginSubmitBtn');
+      const syncLoginBtn = () => { loginBtn.disabled = !(cleanStr(emailIn.value) && cleanStr(pinIn.value)); };
+      emailIn.addEventListener('input', syncLoginBtn);
+      pinIn.addEventListener('input', syncLoginBtn);
+
+      loginBtn.addEventListener('click', async () => {
+        const errEl = document.getElementById('loginErrorMsg');
+        errEl.classList.add('hidden');
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Memeriksa...';
+        try {
+          const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'login', email: cleanStr(emailIn.value), pin: cleanStr(pinIn.value) })
+          });
+          const json = await res.json();
+          if (!json.success) throw new Error(json.error || 'Login gagal');
+          state.admin = { loggedIn: true, email: json.email, token: json.token };
+          saveAdminSession(json.email, json.token);
+          updateAdminUI();
+          document.getElementById('loginModal').classList.remove('open');
+          showToast('Login admin berhasil.');
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+        } finally {
+          loginBtn.textContent = 'Masuk sebagai Admin';
+          syncLoginBtn();
+        }
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        if (state.admin.token) {
+          try {
+            await fetch(CONFIG.APPS_SCRIPT_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'logout', email: state.admin.email, token: state.admin.token })
+            });
+          } catch (_) {}
+        }
+        clearAdminSession();
+        state.admin = { loggedIn: false, email: '', token: '' };
+        updateAdminUI();
+        document.getElementById('loginModal').classList.remove('open');
+        showToast('Logout berhasil.');
       });
 
       window.addEventListener('resize', () => {
