@@ -328,9 +328,37 @@
       border-radius: 10px;
       padding: 0.48rem 0.65rem;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .kpi-card:hover { transform: translateY(-1px); }
+    .kpi-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--kpi-border, var(--border-strong));
+      box-shadow: 0 4px 16px var(--kpi-glow, rgba(0, 0, 0, 0.25));
+    }
+    .kpi-card--selesai {
+      background-color: rgba(82, 158, 114, 0.12);
+      border-color: rgba(82, 158, 114, 0.28);
+      --kpi-border: rgba(82, 158, 114, 0.6);
+      --kpi-glow: rgba(82, 158, 114, 0.18);
+    }
+    .kpi-card--berjalan {
+      background-color: rgba(82, 125, 165, 0.12);
+      border-color: rgba(82, 125, 165, 0.28);
+      --kpi-border: rgba(82, 125, 165, 0.6);
+      --kpi-glow: rgba(82, 125, 165, 0.18);
+    }
+    .kpi-card--menunggu {
+      background-color: rgba(196, 145, 74, 0.12);
+      border-color: rgba(196, 145, 74, 0.28);
+      --kpi-border: rgba(196, 145, 74, 0.6);
+      --kpi-glow: rgba(196, 145, 74, 0.18);
+    }
+    .kpi-card--ditolak {
+      background-color: rgba(184, 96, 96, 0.12);
+      border-color: rgba(184, 96, 96, 0.28);
+      --kpi-border: rgba(184, 96, 96, 0.6);
+      --kpi-glow: rgba(184, 96, 96, 0.18);
+    }
 
     .swipe-stack-wrap {
       touch-action: pan-x;
@@ -661,7 +689,7 @@
           </div>
         </div>
 
-        <div id="swipeCardContent" class="overflow-x-auto pt-1"></div>
+        <div id="swipeCardContent" class="overflow-x-hidden pt-1"></div>
 
         <div class="flex items-center justify-center gap-1.5 mt-3 pt-2 border-t" style="border-color: var(--border);">
           <button type="button" class="swipe-dot active" data-slide="0" aria-label="Semua Sumber"></button>
@@ -1193,7 +1221,7 @@
       kpiGrid.innerHTML = kpis.map(k => {
         const pct = total ? ((k.val / total) * 100).toFixed(1).replace('.', ',') : '0,0';
         return `
-          <div class="kpi-card" data-key="${k.key}">
+          <div class="kpi-card kpi-card--${k.key}" data-key="${k.key}">
             <div class="flex items-baseline justify-between gap-1">
               <span class="text-lg sm:text-xl font-bold leading-none">${k.val}</span>
               <span class="text-[11px] font-semibold" style="color:${k.color};">${pct}%</span>
